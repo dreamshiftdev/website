@@ -1,0 +1,184 @@
+/* The story (story.html, story-v.html): one task in the app's own interface. Everything inside .td is the app drawn
+   with its own tokens (app repository, design/tokens.json, dark theme, like the page around it) and sizes in the app's
+   pixels, shown at 2x on the film's stage. story.js moves it. The stage has the page's own color and no frame, and
+   nothing in it can be selected (stage.css): it sits in the page like a video. One token is the film's own: the app's dark
+   primary (--action) is near white, which glares in a dark page, so primary buttons and options are a mid gray here. */
+html, body { background: var(--dark); }
+.td { --bg: #09090b; --hover: #18181b; --strong: #27272a; --sidebar: #0c0c0e; --line: #27272a; --line-soft: #3f3f46; --ring: #52525b; --bubble: #27272a;
+  --ink: #fafafa; --muted: #a1a1aa; --faint: #8b8b94; --action: #3f3f46; --on-action: #fafafa; --live: #4ade80; --add: #4ade80; --del: #f87171;
+  --ask: #2f7cf6; --key: #8b5cf6;
+  position: absolute; left: 0; top: 8px; width: 960px; height: 466px; transform: scale(2); transform-origin: 0 0;
+  display: flex; overflow: hidden; border-radius: 10px; background: var(--bg); color: var(--ink); font: 14px/20px var(--sans); }
+/* The window's edge (the app's dark dialog ring), drawn inside so the stage's edge cannot cut it */
+.td::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 .75px rgb(255 255 255 / .12); pointer-events: none; }
+.td svg { display: block; flex: none; }
+.td kbd { all: unset; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 1px; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px;
+  font: 500 11px/1 var(--sans); letter-spacing: .01em; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; box-shadow: inset 0 -1px 0 var(--line); }
+.td kbd svg { width: 11px; height: 11px; stroke-width: 2.2; }
+.td .ib { width: 30px; height: 30px; display: grid; place-items: center; color: var(--muted); flex: none; }
+
+/* Sidebar */
+.side { width: 232px; flex: none; display: flex; flex-direction: column; background: var(--sidebar); border-right: 1px solid var(--line); }
+.side-top { height: 44px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+.lights { display: flex; gap: 6px; margin-right: 4px; }
+.lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-soft); }
+.side-top .ib { width: 28px; height: 28px; }
+.brand { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; margin-left: 2px; }
+.side-actions { display: flex; gap: 4px; padding: 0 10px 4px; }
+.search { flex: 1; height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--faint); }
+.search svg { color: var(--muted); }
+.plus { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--action); color: var(--on-action); }
+.nav { height: 30px; margin: 4px 10px 0; padding: 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.nav svg { color: var(--muted); }
+.seg-row { display: flex; align-items: center; gap: 2px; margin: 8px 10px 6px; }
+.seg { flex: 1; display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--hover); }
+.seg span { flex: 1; height: 26px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.seg .on { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .05); }
+.seg b { min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; background: var(--action); color: var(--on-action); font: 600 11px/14px var(--sans); text-align: center; }
+.seg-row .ib { width: 26px; height: 26px; }
+.side-list { flex: 1; padding: 2px 8px 8px; }
+.srow { height: 34px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 7px 8px; border-radius: 8px; }
+.srow.sel { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.srow.sel span:last-child { font-weight: 500; }
+.srow span:last-child { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rmark { width: 18px; height: 18px; flex: none; display: grid; place-items: center; color: var(--faint); }
+.rmark svg { stroke-width: 2.2; }
+.rmark.working { color: var(--live); } .rmark.question { color: var(--ask); }
+/* The working dots follow the film's time (--t, from story.js), so they stand still when the film is paused or frozen */
+.rmark circle[class] { transform-box: fill-box; transform-origin: center; animation: rmwave 1.6s ease-in-out infinite paused; animation-delay: calc(var(--t, 0) * -1s); }
+.rmark circle.w2 { animation-delay: calc((var(--t, 0) - .2) * -1s); } .rmark circle.w3 { animation-delay: calc((var(--t, 0) - .4) * -1s); }
+@keyframes rmwave { 0%, 100% { transform: translateY(0); opacity: .3; } 50% { transform: translateY(-3px); opacity: 1; } }
+.side-foot { height: 49px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 500; }
+.side-foot i { width: 22px; height: 22px; border-radius: 50%; background: #14b8a6; color: #fff; font: 600 12px/22px var(--sans); text-align: center; }
+.side-foot svg { margin-left: auto; color: var(--faint); }
+
+/* Main column: the New task page, then the chat */
+.main { flex: 1; min-width: 0; position: relative; }
+.ns, .chat { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.ns-head { padding: 14px 28px 0; font-size: 13px; color: var(--muted); }
+.ns-stack { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 28px 44px; max-width: 620px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+.ns-title { margin-bottom: 4px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-align: center; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chips span { height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.chips .cv { border: solid transparent; border-width: 4px 3.5px 0; border-top-color: currentColor; opacity: .7; }
+.chips .on { background: var(--action); border-color: var(--action); color: var(--on-action); }
+.composer { border: 1px solid var(--ring); border-radius: 10px; padding: 14px 12px 10px 18px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent); }
+.composer .txt { min-height: 23px; font-size: 15px; line-height: 23px; padding: 2px 0 6px; }
+.caret { display: inline-block; width: 1.5px; height: 18px; margin-left: 1px; vertical-align: -3px; background: var(--ink); }
+.composer-bar { height: 30px; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.composer-bar .sp { flex: 1; }
+.send { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--action); color: var(--on-action); }
+.hint { display: flex; justify-content: center; gap: 16px; margin-top: -4px; font-size: 12px; line-height: 18px; color: var(--muted); }
+.hint span { display: inline-flex; align-items: center; gap: 5px; }
+.td .hint kbd { height: 18px; min-width: 18px; letter-spacing: .04em; color: var(--ink); }
+
+.chat-head { height: 44px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); }
+.chat-title { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.td .only-v { display: none; }
+/* What scrolls up out of the chat fades under the header instead of being cut through a line */
+.chat-head .ib + .ib { margin-left: -6px; }
+.chat-scroll { flex: 1; min-height: 0; position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(#0000, #000 16px); mask-image: linear-gradient(#0000, #000 16px); }
+.chat-body { position: absolute; left: 0; right: 0; top: 0; max-width: 760px; margin: 0 auto; padding: 28px 28px 14px; box-sizing: border-box; }
+.it { overflow: hidden; }
+.chat-body .it > div { padding-bottom: 16px; }
+.chat-body .it > .tight { padding-bottom: 12px; }
+.chat-body .it > .user { display: flex; justify-content: flex-end; padding-bottom: 26px; }
+.msg-user { max-width: 86%; padding: 8px 14px; border-radius: 12px; background: var(--bubble); line-height: 23px; }
+.tline { display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 13px; color: var(--faint); }
+.tline .ds { display: inline-flex; gap: 5px; font-size: 12px; }
+.tline .add { color: var(--add); } .tline .del { color: var(--del); }
+.tline b { font-weight: 500; color: var(--ink); }
+.tline .k { color: var(--key); }
+.agent { line-height: 23px; }
+.work { display: inline-block; font-size: 13px; color: transparent; background: linear-gradient(90deg, var(--muted) 0%, var(--muted) 35%, var(--faint) 50%, var(--muted) 65%, var(--muted) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; }
+
+/* Cards (the app's dock card: question and done) */
+.card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--bg); box-shadow: 0 4px 20px rgb(9 9 11 / .035); }
+.card .q { font-weight: 600; line-height: 23px; }
+.card .sum { line-height: 23px; } .card .sum b { font-weight: 600; }
+.opts { border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; }
+.opt { display: flex; gap: 10px; padding: 10px 12px; }
+.opt + .opt { border-top: 1px solid var(--line-soft); }
+.opt.first { background: var(--action); color: var(--on-action); }
+.opt.first + .opt { border-top-color: transparent; }
+.opt.solo { border: 1px solid transparent; border-radius: 6px; padding: 9px 12px; }
+.opt-text { display: flex; flex-direction: column; min-width: 0; }
+.opt-label { font-weight: 500; }
+.opt-desc { font-size: 12px; line-height: 18px; opacity: .72; }
+.td .opt kbd { margin-top: 1px; background: transparent; color: var(--faint); border-color: var(--line-soft); }
+.td .opt.first kbd { color: inherit; border-color: color-mix(in srgb, var(--on-action) 30%, transparent); }
+.card-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding-top: 2px; }
+.archive { height: 34px; display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 8px; background: var(--hover); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
+.linkchip { height: 28px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.linkchip svg { color: var(--muted); }
+.fold { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.fold-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+.fold-head i { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--strong); color: var(--muted); }
+.fold-head > svg { margin-left: auto; color: var(--faint); }
+.fold-opt { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; background: var(--hover); font-size: 13px; }
+.fold-opt > b { width: 22px; height: 22px; flex: none; border-radius: 6px; background: var(--strong); color: var(--muted); font: 600 12px/22px var(--sans); text-align: center; }
+.fold-opt .opt-text { flex: 1; gap: 2px; }
+.fold-opt > svg { color: var(--muted); }
+
+/* The agent's browser signing in. The app shows this as a line in the chat; the film opens it up, as the README's story does. */
+.bro { gap: 8px; padding: 12px; }
+.bro-url { height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; background: var(--hover); font-size: 13px; color: var(--muted); }
+.bro-url span { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--faint); }
+.bro-url i { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
+.bro-ok { height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--key) 40%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--key) 14%, transparent); font-size: 13px; }
+.bro-ok svg { color: var(--key); }
+.bro-f { display: grid; grid-template-columns: 76px 1fr; align-items: center; font-size: 13px; color: var(--muted); }
+.bro-f div { height: 32px; box-sizing: border-box; display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.bro-f div.on { border-color: var(--key); box-shadow: 0 0 0 3px rgb(139 92 246 / .25); }
+.bro-foot { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.bro-foot svg { color: var(--key); } .bro-foot b { font-weight: 600; color: var(--ink); }
+
+.chat-foot { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 28px 14px; max-width: 760px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+.reply { flex: 1; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 14px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); color: var(--faint); }
+.askq { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 13px; color: var(--muted); }
+
+/* The laptop's lid, closed */
+.lid { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #fafaf8; box-shadow: 0 1px 0 rgb(255 255 255 / .16); }
+.lid > svg { color: #a8a29e; }
+.lid h3 { margin: 10px 0 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.lid p { margin: 12px 0 0; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #2f2b28; border-radius: 999px; background: #1c1917; font-size: 13px; }
+.lid p i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+.lid p svg { color: #a8a29e; }
+.lid .work { margin-top: 14px; background-image: linear-gradient(90deg, #8a837c 0%, #8a837c 35%, #fafaf8 50%, #8a837c 65%, #8a837c 100%); }
+.cursor { position: absolute; left: 0; top: 0; z-index: 2; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); }
+
+/* The five steps under the window (the stage's own dark colors). Each is a button that plays the film from its step:
+   its padding reaches up to the window, down to the stage's edge and halfway to its neighbors, so it is easy to hit
+   and no click falls between two (padding, not a height: a button centers what is in it). */
+.steps { position: absolute; left: -6px; right: -6px; top: 940px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.steps .step { all: unset; display: block; padding: 22px 6px 58px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.steps .step:focus-visible .bar { outline: 2px solid var(--muted); outline-offset: 4px; }
+.steps .step:focus-visible .h { text-decoration: underline; text-underline-offset: 6px; }
+.steps .bar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.steps .bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--faint); }
+.steps .on .bar i { background: var(--muted); }
+.steps .n, .steps .h { display: inline-block; margin-top: 22px; }
+.steps .n { margin-right: 14px; font: 26px/34px var(--mono); color: #8a837c; }
+.steps .h { font-size: 30px; line-height: 34px; font-weight: 550; letter-spacing: -.02em; color: #8a837c; }
+@media (hover: hover) { .steps .step:hover .h { color: var(--muted); } }
+.steps .step.on .h { color: var(--bg); } .steps .on .n { color: var(--muted); }
+.fade { position: absolute; inset: 0; background: var(--dark); pointer-events: none; }
+
+/* Portrait (story-v.html): the app's phone layout, one step's words at a time */
+.v .td { width: 390px; height: 586px; transform: scale(2.7692); border-radius: 14px; }
+.v .side, .v .next, .v .head-wide, .v .askq, .v .hint, .v .archive kbd { display: none; }
+.v .td .only-v { display: grid; }
+.v .chat-head { padding: 0 6px 0 4px; gap: 4px; }
+.v .chat-body { padding: 18px 16px 14px; }
+.v .chat-foot { padding: 0 16px 14px; }
+.v .ns-stack { padding: 0 16px 40px; }
+/* Every number stays under its bar and is the button; only the running step's name shows, across the whole width. */
+.v .steps { top: 1632px; }
+.v .steps .step { padding: 36px 6px 20px; text-align: center; }
+.v .steps .bar { height: 6px; border-radius: 3px; }
+.v .steps .n { display: block; margin: 18px 0 0; font-size: 30px; line-height: 34px; }
+.v .steps .h { position: absolute; left: 0; right: 0; top: 126px; margin: 0; font-size: 64px; line-height: 72px; letter-spacing: -.035em; opacity: 0; pointer-events: none; }
+.v .steps .on .h { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .rmark circle[class] { animation: none; } }

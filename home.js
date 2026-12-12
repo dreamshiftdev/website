@@ -78,7 +78,7 @@
   // The film's animations run in frames, only while they are on screen (they loop by themselves).
   const io = new IntersectionObserver(es => es.forEach(e => {
     const f = e.target;
-    if (e.isIntersecting && !f.firstChild) { const i = document.createElement('iframe'); i.src = f.dataset.anim; i.title = f.dataset.title || 'Animation'; i.tabIndex = -1; f.append(i); }
+    if (e.isIntersecting && !f.firstChild) { const i = document.createElement('iframe'); i.src = f.dataset.anim; i.title = f.dataset.title || 'Animation'; if (!('keys' in f.dataset)) i.tabIndex = -1; f.append(i); }
     else if (!e.isIntersecting && f.firstChild) f.firstChild.remove();
   }), { rootMargin: '200px 0px' });
   document.querySelectorAll('[data-anim]').forEach(f => io.observe(f));
