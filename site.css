@@ -133,6 +133,12 @@ h2 { font-size: var(--fs-h2); line-height: 1.12; max-width: 20em; }
 .cols > div { border-top: 1px solid var(--line-strong); padding-top: 18px; }
 .cols h3 { font-size: var(--fs-h3); }
 .cols p { margin-top: 8px; color: var(--muted); }
+.cols-2 { grid-template-columns: repeat(2, 1fr); }
+/* One category over the whole width: its title, its line, then its logos. */
+.mcp { margin-top: 48px; border-top: 1px solid var(--line-strong); padding-top: 18px; }
+.mcp h3 { font-size: var(--fs-h3); }
+.mcp > p:not(.fine) { margin-top: 8px; color: var(--muted); }
+.mcp .logo-strip { margin-top: 24px; }
 
 /* Logos (Simple Icons, CC0): brand color where it reads on both themes, else the text color */
 .lg { width: 18px; height: 18px; fill: currentColor; flex: none; color: var(--ink); }
