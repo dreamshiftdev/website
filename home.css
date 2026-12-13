@@ -1,5 +1,5 @@
 /* The home page (launch, 12.2026): the film's two animations in the page,
-   the ring-head Bots and the one-click server setup. Only index.html loads this; everything shared stays in site.css. */
+   the Bots and the one-click server setup. Only index.html loads this; everything shared stays in site.css. */
 
 /* Hero: one line, one sentence, one button. The film is a quiet link. */
 .hero2 { min-height: calc(100svh - var(--top-h) - 33px); display: grid; place-items: center; padding: 24px 20px max(8vh, 76px); }

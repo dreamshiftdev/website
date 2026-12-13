@@ -1,5 +1,5 @@
 // Bot helpers for the film options: an SVG Bot that wakes, works, blinks and sleeps by time (no CSS animation, so frames are exact).
-window.botSvg = (id, cls = '') => BOTDATA.dirs['a-ring'][id].replace('<svg ', `<svg class="bot ${cls}" `);
+window.botSvg = (id, cls = '') => BOTDATA.dirs.flat[id].replace('<svg ', `<svg class="bot ${cls}" `);
 window.botEl = (parent, id, size) => { const w = el(parent, 'abs'); w.innerHTML = botSvg(id); const svg = w.firstChild; css(w, { width: size + 'px', height: size + 'px' }); css(svg, { width: '100%', height: '100%' });
   return { w, svg, act: svg.querySelector('.act'), halo: svg.querySelector('.halo'), eo: svg.querySelector('.eo'), zz: svg.querySelector('.zz') }; };
 // state: awake (bool), work (0..1 bounce phase or null), blink (bool), halo (0..1)

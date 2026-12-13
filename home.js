@@ -36,12 +36,12 @@
   }), { rootMargin: '200px 0px' });
   document.querySelectorAll('[data-anim]').forEach(f => io.observe(f));
 
-  // The Bot crew: the ring heads from the film.
+  // The Bot crew: their flat heads from bots-data.js.
   const crew = document.getElementById('crew');
   if (crew && window.BOTDATA) ['bookkeeper', 'release', 'inbox', 'support', 'errors', 'social', 'sales', 'assistant'].forEach(id => {
     const b = BOTDATA.bots.find(x => x.id === id); if (!b) return;
     const d = document.createElement('div'); d.className = 'mate';
-    d.innerHTML = `<span class="f" aria-hidden="true">${BOTDATA.dirs['a-ring'][id].replace('<svg ', '<svg class="bot" ')}</span><b></b><span></span>`;
+    d.innerHTML = `<span class="f" aria-hidden="true">${BOTDATA.dirs.flat[id].replace('<svg ', '<svg class="bot" ')}</span><b></b><span></span>`;
     d.querySelector('b').textContent = b.name; d.querySelector('span:last-child').textContent = b.job;
     crew.append(d);
   });

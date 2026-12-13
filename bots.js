@@ -1,7 +1,7 @@
 // The Bots page: the faces, the crew that wakes up one by one, the catalog filter and the trust levels.
 (function () {
   var D = window.BOTDATA; if (!D) return;
-  var face = function (id) { var f = D.dirs['a-ring'][id]; return f ? f.replace('<svg ', '<svg class="bot" ') : ''; };
+  var face = function (id) { var f = D.dirs.flat[id]; return f ? f.replace('<svg ', '<svg class="bot" ') : ''; };
   var byId = {}; D.bots.forEach(function (b) { byId[b.id] = b; });
   document.querySelectorAll('[data-face]').forEach(function (el) { el.innerHTML = face(el.dataset.face); });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
