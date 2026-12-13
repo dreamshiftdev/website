@@ -6,86 +6,19 @@ window.tdTouched = false;
 });
 window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
 
-// Shared by every page: the top bar (its line once the page scrolls, the color of the sections behind it), the GitHub stars,
+// Shared by every page: the top bar (dark on every page, frosted once the page scrolls), the GitHub stars,
 // the Copy buttons and the reveal of [data-in] parts.
 (function () {
   var top = document.getElementById('top');
-  // The page's blocks and their colors as "r, g, b" (a block without a color of its own shows the page's).
-  var DARK = '20, 18, 16';
-  var color = function (el) { var c = getComputedStyle(el).backgroundColor, m = c.match(/[\d.]+/g) || [], k = /^color/.test(c) ? 255 : 1; return m.length < 3 || m[3] < .5 ? '' : [m[0] * k, m[1] * k, m[2] * k].map(Math.round).join(', '); };
-  var isDark = function (c) { c = c.split(','); return c[0] * .299 + c[1] * .587 + c[2] * .114 < 128; };
-  // Also the dark cards and phones inside light sections, while they fill at least half the bar's width.
-  var blocks = [].slice.call(document.querySelectorAll('main > *, body > footer, main .vs-card.bot-side, main .phone')), page, cols;
-  var read = function () { page = color(document.body) || '250, 250, 248'; cols = blocks.map(function (b) { return color(b) || page; }); };
-  read();
-  // A page that starts dark (its first block) has the bar's own place at its top dark too (site.css).
-  var darkTop = blocks[0] && blocks[0].parentNode.tagName === 'MAIN' && isDark(cols[0]);
   if (top) {
-    // Once per frame, reads before writes: a scroll event fires several times a frame while a finger or a trackpad
-    // flings (Safari most), and every read of a rectangle after a write forces the page to lay out again.
+    // Once per frame: a scroll event fires several times a frame while a finger or a trackpad flings (Safari most).
     var onRaf = 0;
     var on = function () {
       onRaf = 0;
-      // What is behind the bar: the page's blocks that reach into it, each with its color, and on a page whose top is
-      // dark the bar's own place at the top of the page.
-      var H = top.offsetHeight, iv = [], half = innerWidth / 2;
-      if (darkTop) iv.push([-scrollY, H - scrollY, DARK]);
-      blocks.forEach(function (b, i) { var r = b.getBoundingClientRect(); if (r.bottom > 0 && r.top < H && r.width >= half) iv.push([r.top, r.bottom, cols[i]]); });
-      var at = function (y) { for (var i = iv.length; i--;) if (iv[i][0] <= y && iv[i][1] > y) return iv[i][2]; return page; };
-      // One frosted bar for the whole page: its tint is the mix of what is under it, each color as much as it covers,
-      // so it shades over gradually while an edge passes.
-      var c = [0, 0, 0], y = 0;
-      while (y < H) {
-        var next = H, col = at(y + .25);
-        iv.forEach(function (r) { [r[0], r[1]].forEach(function (e) { if (e > y && e < next) next = e; }); });
-        col.split(',').forEach(function (v, k) { c[k] += v * (next - y) / H; });
-        y = next;
-      }
-      c = c.map(Math.round).join(', ');
-      // Its words and buttons split exactly where an edge passes under the bar: the bar's own content shows its light
-      // look on the light side, a copy in its dark look (dk) shows on the dark side. Nothing switches color all at once.
-      var d0 = isDark(at(.5)), end = isDark(at(H - .5)), edge = -1, scrolled = scrollY > 4;
-      if (d0 !== end && !top.classList.contains('open')) {
-        var cuts = [];
-        iv.forEach(function (r) { [r[0], r[1]].forEach(function (e) { if (e > 0 && e < H) cuts.push(e); }); });
-        cuts.sort(function (a, b) { return a - b; });
-        for (var n = 0; n < cuts.length && edge < 0; n++) if (isDark(at(cuts[n] + .25)) !== d0) edge = cuts[n];
-      }
-      var split = edge >= 0, dark = split ? false : isDark(at(H / 2));
+      var scrolled = scrollY > 4;
       if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
-      if (dark !== top.classList.contains('ondark')) top.classList.toggle('ondark', dark);
-      if (end !== top.classList.contains('dkend')) top.classList.toggle('dkend', end); // no bottom line over a dark block
-      if (top.style.getPropertyValue('--tint') !== c) top.style.setProperty('--tint', c);
-      var wrap = top.querySelector('.wrap');
-      if (!wrap) return;
-      if (split && (!dk || dirty)) {
-        if (dk) dk.remove();
-        dk = top.cloneNode(true); dirty = false;
-        [dk].concat([].slice.call(dk.querySelectorAll('[id]'))).forEach(function (x) { x.removeAttribute('id'); });
-        dk.setAttribute('aria-hidden', 'true'); dk.inert = true;
-        document.body.append(dk); // at the end: put before the page, the browser would scroll to keep its place
-      }
-      var w = edge - wrap.offsetTop + 'px', hide = 'linear-gradient(transparent ' + w + ', #000 ' + w + ')', show = 'linear-gradient(#000 ' + w + ', transparent ' + w + ')';
-      mask(wrap, split ? (d0 ? hide : show) : '');
-      if (dk) {
-        dk.hidden = !split;
-        if (split) {
-          dk.className = top.className + ' ondark top-dk';
-          dk.style.top = top.getBoundingClientRect().top + 'px';
-          mask(dk.querySelector('.wrap'), d0 ? show : hide);
-        }
-      }
     };
-    var dk = null, dirty = false;
-    var mask = function (el, m) { if (el.style.webkitMaskImage !== m) { el.style.webkitMaskImage = m; el.style.maskImage = m; } };
-    // The copy is made again when the bar's content changes (the star count arrives, the menu is built, a button moves).
-    if ('MutationObserver' in window) new MutationObserver(function (rs) {
-      if (rs.some(function (r) { return r.target !== top && !(r.attributeName === 'style' && r.target.classList.contains('wrap')); })) { dirty = true; if (!onRaf) onRaf = requestAnimationFrame(on); }
-    }).observe(top, { subtree: true, childList: true, attributes: true, characterData: true });
     addEventListener('scroll', function () { if (!onRaf) onRaf = requestAnimationFrame(on); }, { passive: true }); on();
-    // The colors follow the system's light or dark theme.
-    var scheme = matchMedia('(prefers-color-scheme: dark)');
-    if (scheme.addEventListener) scheme.addEventListener('change', function () { read(); on(); });
     // Phones: the links move into a menu behind a button (built here, so every page gets it).
     var nav = top.querySelector('nav'), wrap = top.querySelector('.wrap');
     if (nav && wrap) {

@@ -50,13 +50,8 @@ code, pre, kbd { font-family: var(--mono); }
 .spacer { flex: 1; }
 
 /* Top bar: the same five links on every page */
-/* One frosted bar over the whole page: its tint is the mix of the colors under it (--tint from site.js, "r, g, b"), so it
-   shades over as an edge glides under it; what is behind shows through blurred. Its words follow the colors under them
-   (.ondark, and .top-dk below while an edge passes). */
-.top { position: sticky; top: 0; z-index: 5; background: rgba(var(--tint, 250, 250, 248), .72); backdrop-filter: saturate(1.5) blur(16px); -webkit-backdrop-filter: saturate(1.5) blur(16px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-/* The bar's dark look, a copy over it (site.js), shown only on the dark side of an edge passing under the bar. */
-.top.top-dk { position: fixed; left: 0; right: 0; background: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; pointer-events: none; }
-.top.top-dk[hidden] { display: none; }
+/* The top bar: dark on every page (.ondark in each page's header), the same color all the way down. */
+.top { position: sticky; top: 0; z-index: 5; background: #141210; border-bottom: 1px solid transparent; }
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
@@ -329,11 +324,7 @@ footer a:hover { color: var(--ink); }
   background: var(--dk); color: var(--dk-ink); }
 .dk + .dk, .dk + section, .band + .dk { border-top: 0 !important; }
 .top.ondark { color: #fafaf8; }
-.top.ondark, .top.dkend { border-bottom-color: transparent; }
-/* A page that starts dark: the bar is dark at rest, and so is its own place at the top of the page (while the first 60 px
-   scroll away, the page's light color would show through the bar as a pale band). */
-body:has(> main > .dk:first-child) { background: linear-gradient(#141210, #141210) top / 100% var(--top-h) no-repeat var(--bg); }
-body:has(> main > .dk:first-child) .top:not(.scrolled) { background: #141210; }
+.top.ondark { border-bottom-color: transparent; }
 .top.ondark nav { color: #a8a29e; }
 .top.ondark nav a:hover { color: #fafaf8; }
 .top.ondark .btn-primary { background: #fafaf8; color: #141210; }
