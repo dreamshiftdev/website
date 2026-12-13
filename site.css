@@ -123,6 +123,10 @@ section + section:not(.band) { border-top: 1px solid var(--line); }
 .eyebrow { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); margin-bottom: 14px; }
 h2 { font-size: var(--fs-h2); line-height: 1.12; max-width: 20em; }
 .sec-lede { margin-top: 14px; color: var(--muted); font-size: var(--fs-lede); max-width: 36em; }
+/* An intro whose sentences each take a line of their own (<br> between them): as wide as the page. */
+p.sec-lede.lines { max-width: none; } /* over .dk .sec-lede too */
+/* An intro whose lines all reach both edges of its column. */
+.sec-lede.even-edges { text-align: justify; text-align-last: justify; }
 .sec-more { margin-top: 28px; font-size: var(--fs-small); }
 .sec-more a { font-weight: 500; text-decoration: none; }
 .sec-more a::after { content: " →"; }
@@ -328,6 +332,9 @@ footer a:hover { color: var(--ink); }
 .pm-logos > * { margin-bottom: 6px; }
 .pm-logos .lg-item { height: 30px; gap: 7px; font-size: var(--fs-xs); padding: 0 9px 0 7px; }
 .pm-logos img.lg { border-radius: 4px; }
+/* Phones: no second name in a pill ("any model", "or Vaultwarden"), so two pills fit side by side and no row holds one alone. */
+@media (max-width: 480px) { .lg-sub { display: none; } }
+@media (max-width: 359px) { .logo-strip .lg-item { gap: 6px; padding: 0 8px; font-size: var(--fs-xs); } }
 
 /* Dark sections (home and every page hero), the top bar over them and the Bot faces */
 .dk { --dk: #141210; --dk-2: #0e0c0b; --dk-s: #1c1917; --dk-line: #2f2b28; --dk-muted: #a8a29e; --dk-faint: #6b645e; --dk-ink: #fafaf8; --go: #4ade80;
