@@ -33,7 +33,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       blocks.forEach(function (b, i) { var r = b.getBoundingClientRect(); if (r.bottom > 0 && r.top < H && r.width >= half) iv.push([r.top, r.bottom, cols[i]]); });
       var at = function (y) { for (var i = iv.length; i--;) if (iv[i][0] <= y && iv[i][1] > y) return iv[i][2]; return page; };
       // One frosted bar for the whole page: its tint is the mix of what is under it, each color as much as it covers,
-      // so it shades over gradually while an edge passes. Its words and line follow that tint.
+      // so it shades over gradually while an edge passes.
       var c = [0, 0, 0], y = 0;
       while (y < H) {
         var next = H, col = at(y + .25);
@@ -42,12 +42,46 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
         y = next;
       }
       c = c.map(Math.round).join(', ');
-      var dark = isDark(c), end = isDark(at(H - .5)), scrolled = scrollY > 4; // no bottom line over a dark block
+      // Its words and buttons split exactly where an edge passes under the bar: the bar's own content shows its light
+      // look on the light side, a copy in its dark look (dk) shows on the dark side. Nothing switches color all at once.
+      var d0 = isDark(at(.5)), end = isDark(at(H - .5)), edge = -1, scrolled = scrollY > 4;
+      if (d0 !== end && !top.classList.contains('open')) {
+        var cuts = [];
+        iv.forEach(function (r) { [r[0], r[1]].forEach(function (e) { if (e > 0 && e < H) cuts.push(e); }); });
+        cuts.sort(function (a, b) { return a - b; });
+        for (var n = 0; n < cuts.length && edge < 0; n++) if (isDark(at(cuts[n] + .25)) !== d0) edge = cuts[n];
+      }
+      var split = edge >= 0, dark = split ? false : isDark(at(H / 2));
       if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
       if (dark !== top.classList.contains('ondark')) top.classList.toggle('ondark', dark);
-      if (end !== top.classList.contains('dkend')) top.classList.toggle('dkend', end);
+      if (end !== top.classList.contains('dkend')) top.classList.toggle('dkend', end); // no bottom line over a dark block
       if (top.style.getPropertyValue('--tint') !== c) top.style.setProperty('--tint', c);
+      var wrap = top.querySelector('.wrap');
+      if (!wrap) return;
+      if (split && (!dk || dirty)) {
+        if (dk) dk.remove();
+        dk = top.cloneNode(true); dirty = false;
+        [dk].concat([].slice.call(dk.querySelectorAll('[id]'))).forEach(function (x) { x.removeAttribute('id'); });
+        dk.setAttribute('aria-hidden', 'true'); dk.inert = true;
+        document.body.append(dk); // at the end: put before the page, the browser would scroll to keep its place
+      }
+      var w = edge - wrap.offsetTop + 'px', hide = 'linear-gradient(transparent ' + w + ', #000 ' + w + ')', show = 'linear-gradient(#000 ' + w + ', transparent ' + w + ')';
+      mask(wrap, split ? (d0 ? hide : show) : '');
+      if (dk) {
+        dk.hidden = !split;
+        if (split) {
+          dk.className = top.className + ' ondark top-dk';
+          dk.style.top = top.getBoundingClientRect().top + 'px';
+          mask(dk.querySelector('.wrap'), d0 ? show : hide);
+        }
+      }
     };
+    var dk = null, dirty = false;
+    var mask = function (el, m) { if (el.style.webkitMaskImage !== m) { el.style.webkitMaskImage = m; el.style.maskImage = m; } };
+    // The copy is made again when the bar's content changes (the star count arrives, the menu is built, a button moves).
+    if ('MutationObserver' in window) new MutationObserver(function (rs) {
+      if (rs.some(function (r) { return r.target !== top && !(r.attributeName === 'style' && r.target.classList.contains('wrap')); })) { dirty = true; if (!onRaf) onRaf = requestAnimationFrame(on); }
+    }).observe(top, { subtree: true, childList: true, attributes: true, characterData: true });
     addEventListener('scroll', function () { if (!onRaf) onRaf = requestAnimationFrame(on); }, { passive: true }); on();
     // The colors follow the system's light or dark theme.
     var scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -374,7 +408,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
   let hero = findHero(), fly = null, home = null;
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
-  if (gh) gh.style.transition = 'background .15s, border-color .2s';
+  if (gh) gh.style.transition = 'background .15s';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
   let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
