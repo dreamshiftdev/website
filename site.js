@@ -38,8 +38,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       var scrolled = scrollY > 4;
       if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
       if (dark !== top.classList.contains('ondark')) {
-        // About as long as the page takes to scroll the bar's height twice: .3 s when slow, down to 60 ms when flung.
-        top.style.setProperty('--fade', Math.round(Math.max(60, Math.min(300, speed ? 4 * mid / speed : 300))) + 'ms');
+        // About as long as the page takes to scroll the bar's height: 150 ms when slow, down to 40 ms when flung.
+        top.style.setProperty('--fade', Math.round(Math.max(40, Math.min(150, speed ? 2 * mid / speed : 150))) + 'ms');
         top.classList.toggle('ondark', dark);
       }
     };
@@ -369,7 +369,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
   let hero = findHero(), fly = null, home = null;
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
-  if (gh) gh.style.transition = 'background .15s, border-color var(--fade, .3s)';
+  if (gh) gh.style.transition = 'background .15s, border-color var(--fade, .15s)';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
   let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so

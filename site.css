@@ -53,15 +53,16 @@ code, pre, kbd { font-family: var(--mono); }
 /* The top bar: light over light parts of the page, dark over dark ones (.ondark, site.js). The background fades; its words
    and buttons switch at once halfway through that fade, so they never pass through the bar's own gray halfway. The faster
    the page scrolls, the shorter the fade (--fade, site.js). */
-.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; --fade: .3s; transition: background-color var(--fade) linear, border-color var(--fade) linear, color 0s calc(var(--fade) / 2); }
-.top nav, .top .gh .stars { transition: color 0s calc(var(--fade) / 2), border-color var(--fade); }
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; --fade: .15s; transition: background-color var(--fade) linear, border-color var(--fade) linear, color 0s calc(var(--fade) / 2); }
+.top nav, .top .gh .stars, .top .burger { transition: color 0s calc(var(--fade) / 2), border-color var(--fade); }
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 .logo img { width: 28px; height: 28px; border-radius: 7px; }
 .logo span { font-family: var(--sans); font-weight: 550; font-size: var(--fs-lede); letter-spacing: -0.035em; }
 .top nav { display: flex; gap: 24px; margin-left: 16px; font-size: var(--fs-small); color: var(--muted); }
-.top nav a { text-decoration: none; transition: color .15s; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { transition: color .15s; } /* only the hover fades: a link follows the bar's own switch at once */
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
 
 /* Phone menu (the links sit behind a button below 900px) */
