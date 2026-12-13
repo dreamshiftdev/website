@@ -387,3 +387,14 @@
   let lastW = innerWidth;
   all(); addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; all(); } }); document.fonts && document.fonts.ready.then(all);
 })();
+
+// Links within the page glide to their section; a reload or Back lands on the spot at once (see site.css, html).
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const to = a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if (!to || to.closest('details:not([open])')) return; // a folded section: the hash opens it (above)
+  e.preventDefault();
+  history.pushState(null, '', a.hash);
+  to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});

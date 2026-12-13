@@ -32,7 +32,9 @@
 } }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--top-h) + 16px); scroll-behavior: smooth; }
+/* No smooth scroll-behavior here: the browser would then glide back to the spot after a reload or Back, slowly and
+   without a way to stop it. site.js glides only for links within the page. */
+html { scroll-padding-top: calc(var(--top-h) + 16px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 /* The arrow over the whole site, as in an app: links and buttons show the hand, fields and the code and commands meant to
    be copied the text cursor. Text still selects. */
@@ -259,7 +261,6 @@ footer a:hover { color: var(--ink); }
 }
 /* Small screens: the lede is body size, so a phone shows three sizes of running text, not four. */
 @media (max-width: 600px) { :root { --fs-lede: 16px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .flow-shot { margin-top: 56px; }
 .flow-shot + .feat { margin-top: 64px; }
 
