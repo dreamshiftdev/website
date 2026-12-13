@@ -149,6 +149,9 @@ h2 { font-size: var(--fs-h2); line-height: 1.12; max-width: 20em; }
 
 /* Engines: the choice on the left, the real settings on the right */
 .split { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+/* The section's title and intro in the left column, the picture next to them from the top. */
+.split-top { margin-top: 0; }
+.split-top .lg-k { margin-top: 40px; }
 
 /* Bots section on the home page */
 .stage-cap { margin-top: 14px; font-size: var(--fs-small); color: var(--muted); }
