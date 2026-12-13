@@ -36,12 +36,12 @@
   }), { rootMargin: '200px 0px' });
   document.querySelectorAll('[data-anim]').forEach(f => io.observe(f));
 
-  // The Bot crew: their flat heads from bots-data.js.
+  // The Bot crew: their flat heads from bots-data.js, framed on the head and its tool (the cards show no status).
   const crew = document.getElementById('crew');
   if (crew && window.BOTDATA) ['bookkeeper', 'release', 'inbox', 'support', 'errors', 'social', 'sales', 'assistant'].forEach(id => {
     const b = BOTDATA.bots.find(x => x.id === id); if (!b) return;
     const d = document.createElement('div'); d.className = 'mate';
-    d.innerHTML = `<span class="f" aria-hidden="true">${BOTDATA.dirs.flat[id].replace('<svg ', '<svg class="bot" ')}</span><b></b><span></span>`;
+    d.innerHTML = `<span class="f" aria-hidden="true">${BOTDATA.dirs.flat[id].replace('<svg ', '<svg class="bot" ').replace('viewBox="0 0 200 200"', 'viewBox="28 32 164 164"')}</span><b></b><span></span>`;
     d.querySelector('b').textContent = b.name; d.querySelector('span:last-child').textContent = b.job;
     crew.append(d);
   });
