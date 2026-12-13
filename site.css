@@ -54,7 +54,8 @@ code, pre, kbd { font-family: var(--mono); }
    and buttons switch at once halfway through that fade, so they never pass through the bar's own gray halfway. The faster
    the page scrolls, the shorter the fade (--fade, site.js). */
 .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; --fade: .15s; transition: background-color var(--fade) linear, border-color var(--fade) linear, color 0s calc(var(--fade) / 2); }
-.top nav, .top .gh .stars, .top .burger { transition: color 0s calc(var(--fade) / 2), border-color var(--fade); }
+.top nav, .top .gh .stars { transition: color 0s calc(var(--fade) / 2), border-color var(--fade); }
+.top .gh, .top .burger { transition: background .15s, border-color var(--fade); } /* their words follow the bar's own switch */
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
@@ -355,14 +356,10 @@ body:has(> main > .dk:first-child) .top:not(.scrolled) { background: #141210; }
 .top.ondark .gh .stars { border-left-color: #3d3834; color: #a8a29e; }
 .dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
 /* Phones: GitHub with the stars stays in the bar, next to the menu button (the logo alone, without the word, below 640 px).
-   Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js). */
+   Below 480 px there is no room for GitHub next to Download: it is in the menu then. */
 @media (max-width: 900px) { .top .gh { display: inline-flex; } }
 @media (max-width: 640px) { .top .gh > span:not(.stars) { display: none; } .top .gh .stars { margin-left: 0; } }
-@media (max-width: 480px) {
-  .top .gh { position: absolute; right: 72px; top: 50%; margin-top: -18px; }
-  .top .gh { transition: opacity .25s, visibility .25s; }
-  .top:not(.cta-seen) .gh { opacity: 0; visibility: hidden; pointer-events: none; }
-}
+@media (max-width: 480px) { .top .gh { display: none; } }
 
 /* Footer: dark, in columns, the same on every page */
 footer.foot { padding: 36px 0 28px; font-size: var(--fs-small); color: var(--dk-muted); border-top: 1px solid var(--dk-line); position: relative; overflow: hidden; }
@@ -498,15 +495,7 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-icons svg { width: 15px; height: 15px; fill: currentColor; }
 .btn.has-dl svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .dl-btn small, .btn.has-dl small { font-weight: 400; opacity: .7; margin-left: 4px; }
-.has-dl .dl-short { display: none; }
-.has-dl.short .dl-long { display: none; }
-.has-dl.short .dl-short { display: inline; }
-/* Download buttons (site.js): the Get started page's first one glides into the bar; the others pulse once. */
-.glide-src { position: relative; z-index: 6; }
-.top.open ~ main .cta-fly, .top.open ~ main .glide-src { z-index: 4; }
-.cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; overflow: hidden; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; transition: background .2s, color .2s; }
-.top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
-.top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
+/* Download buttons on the page pulse once as they come on screen (site.js). */
 .top .btn-primary { transition: opacity .25s, transform .25s, background-color 0s calc(var(--fade) / 2), color 0s calc(var(--fade) / 2); }
 .dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
 @keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }

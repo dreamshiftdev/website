@@ -1,11 +1,3 @@
-// Scroll-linked animations play only while the person scrolls. A page that loads already scrolled down (a reload,
-// back, a #link) starts in their finished state, until the first wheel, touch, key or click.
-window.tdTouched = false;
-['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) {
-  addEventListener(t, function () { window.tdTouched = true; }, { capture: true, passive: true });
-});
-window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
-
 // Shared by every page: the top bar (its line once the page scrolls, dark over dark parts of the page), the GitHub stars,
 // the Copy buttons and the reveal of [data-in] parts.
 (function () {
@@ -301,18 +293,16 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var label = o ? o.label : '';
     // [data-dl-btn] (the home page's hero) and the top bar's main button on every page: only the button, for this
     // platform; the bar's says just "Download" with the platform's icon. Without a download here (Android, unknown)
-    // they stay links to the guide. The hero carries both texts: a button that glides into the bar's slot shows the
-    // short one there (.cta-fly.short).
+    // they stay links to the guide.
     [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
       if (!o || !o.href) return;
       el.href = o.href;
-      el.innerHTML = icon(o.logo) + (el.closest('header') ? '<span>' + o.short + '</span>'
-        : '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span>');
+      el.innerHTML = icon(o.logo) + '<span>' + (el.closest('header') ? o.short : label) + '</span>';
       el.classList.add('has-dl');
       el.removeAttribute('aria-current');
     });
     var main = !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Taskdesk</span></a>'
-      : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
+      : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span>' + label + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
@@ -353,149 +343,19 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   });
 })();
 
-// The download buttons and the top bar.
-// 1. The page's first download button ([data-glide]: the Get started page's download box; the home page's bar has
-//    its button from the start) glides
-//    into the top bar's Download slot, never over the page's text: while it scrolls up to the bar it shrinks to the
-//    bar button's size inside its own outline; once it sits in the bar's line it slides right into the slot as the page
-//    scrolls on. GitHub makes room in step, the bar's items it passes fade out under it. Scroll-linked both ways.
-// 2. Any other download button on the page (the home page's closing section) pulses once when it comes on screen; the
-//    bar keeps its own button.
+// Download buttons that come on screen while the page scrolls (the home page's closing section) pulse once. The top
+// bar keeps its own button and stays as it is.
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar = document.getElementById('top');
-  const slot = bar && bar.querySelector('.btn-primary'), gh = bar && bar.querySelector('.gh');
-  if (!bar || !slot) return;
-  const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
-  let hero = findHero(), fly = null, home = null;
-  const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
-  if (gh) gh.style.transition = 'background .15s, border-color var(--fade, .15s)';
-  const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
-  let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
-  // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
-  // its words keep their places; the colors of its button only change with the bar's class (over dark sections).
-  let barH = 0, passedBox = [], colorKey = '', colors = null;
-  const lastStyle = new WeakMap(); // the last value written per element and property: unchanged ones are not written again
-  const put = (el, props) => {
-    let last = lastStyle.get(el); if (!last) lastStyle.set(el, last = {});
-    for (const k in props) if (last[k] !== props[k]) { last[k] = props[k]; el.style[k] = props[k]; }
-  };
-  const box = (el, y) => { const r = el.getBoundingClientRect(), c = getComputedStyle(el); return { x: r.left, y: r.top + y, w: r.width, h: r.height, f: parseFloat(c.fontSize), pad: parseFloat(c.paddingLeft), r: parseFloat(c.borderTopLeftRadius), bg: c.backgroundColor, fg: c.color }; };
-  const setup = () => {
-    if (fly) fly.remove();
-    fly = null;
-    if (!hero) { bar.classList.remove('cta-seen'); return; }
-    home = hero.closest('section') || document.body;
-    if (getComputedStyle(home).position === 'static') home.style.position = 'relative';
-    hero.classList.add('glide-src');
-    fly = hero.cloneNode(true);
-    fly.classList.add('cta-fly'); fly.classList.remove('glide-src', 'attn'); fly.setAttribute('aria-hidden', 'true'); fly.tabIndex = -1; fly.style.visibility = 'hidden';
-    home.append(fly);
-  };
-  // GitHub sits in the Download button's place while that is on its way in and slides back
-  // as it comes. On narrow phones it is already there (absolute) and fades out under the button instead.
-  const measureShift = () => {
-    shift = gh && getComputedStyle(gh).position === 'absolute' ? 0 : slot.offsetWidth + (parseFloat(getComputedStyle(slot.parentNode).columnGap) || 0);
-    bar.style.setProperty('--gh-shift', shift + 'px');
-  };
-  const ghPos = () => {
-    if (!gh) return;
-    ghX = hero && S ? shift * (1 - p) : 0;
-    put(gh, { transform: `translateX(${ghX}px)` });
-  };
-  const measure = () => {
-    measureShift();
-    if (!hero) { ghPos(); return; }
-    S = box(hero, scrollY); // in the page
-    const b = bar.getBoundingClientRect(); T = box(slot, -b.top); // in the bar, once it is stuck at the top
-    const o = home.getBoundingClientRect(); O = { x: o.left, y: o.top + scrollY };
-    barH = bar.offsetHeight; colorKey = '';
-    passedBox = passed.map(el => { const r = el.getBoundingClientRect(), dx = el === gh ? ghX : 0; return { el, left: r.left - dx, right: r.right - dx, top: r.top - b.top, bottom: r.bottom - b.top, width: r.width, height: r.height }; });
-    cy = T.y + T.h / 2;
-    s1 = S.y + S.h / 2 - cy; // the scroll at which the page's button reaches the bar's line
-    anchor = S.w > T.w ? Math.min(1, Math.max(0, (T.x - S.x) / (S.w - T.w))) : 0; // shrink toward the side the slot is on
-    dist = Math.min(280, Math.max(140, Math.abs(T.x - (S.x + (S.w - T.w) * anchor)) * .8));
-    update();
-  };
-  const overlap = (a, r) => {
-    const pad = 10;
-    const ox = Math.min(a.x + a.w + pad, r.right) - Math.max(a.x - pad, r.left), oy = Math.min(a.y + a.h, r.bottom) - Math.max(a.y, r.top);
-    return ox > 0 && oy > 0 && r.width ? Math.min(1, ox / r.width) * Math.min(1, oy / r.height) : 0;
-  };
-  const lerp = (u, v, t) => u + (v - u) * t;
-  const draw = () => {
-    if (!hero || !S) return;
-    const y = scrollY, landed = p > .999;
-    // Going home from the finished state a page loaded in, while the page's spot is below the bar's line: one straight
-    // flight from the bar to the page's button, growing on the way.
-    const back = free && p > goal && y < s1;
-    const k = back ? p : Math.min(1, Math.max(0, (y - s1 + SHRINK) / SHRINK)), pinned = back || y >= s1;
-    const w = lerp(S.w, T.w, k), h = lerp(S.h, T.h, k);
-    const x = lerp(S.x + (S.w - w) * anchor, T.x, p);
-    const flying = (k > 0 || p > .001) && !landed;
-    // Before the bar's line the copy sits in the page (absolute: it scrolls with the page itself), after it in the bar (fixed).
-    const top = back ? lerp(S.y + (S.h - h) / 2 - y, cy - h / 2, p) : pinned ? cy - h / 2 : S.y + (S.h - h) / 2 - y;
-    if (flying) put(fly, {
-      visibility: 'visible', position: pinned ? 'fixed' : 'absolute',
-      width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
-      // the bar's colors and its short label once the copy is about the bar button's size
-      // (read live: the bar changes color over dark sections)
-      ...(k > .5 ? barColors() : { background: S.bg, color: S.fg }),
-      transform: pinned ? `translate(${x}px, ${top}px)` : `translate(${x - O.x}px, ${top + y - O.y}px)`
-    });
-    else put(fly, { visibility: 'hidden' });
-    const short = w < S.w - 2; // the long label only while the copy still has its full width
-    if (short !== fly.classList.contains('short')) fly.classList.toggle('short', short);
-    put(hero, { visibility: flying || pinned || free ? 'hidden' : '' });
-    if (landed === bar.classList.contains('cta-seen')) bar.classList.toggle('cta-seen', !landed);
-    ghPos();
-    // The button never covers the bar's words: what it passes fades out under it.
-    const on = flying && top < barH ? { x, y: top, w, h } : null;
-    for (const b of passedBox) { const o = on ? overlap(on, b.el === gh ? { ...b, left: b.left + ghX, right: b.right + ghX } : b) : 0; put(b.el, { opacity: o ? String(1 - Math.min(1, o * 2.5)) : '' }); }
-  };
-  // The bar button's colors (read live: the bar changes color over dark sections), looked up again only when the bar's class changes.
-  const barColors = () => {
-    // Read without the slot's own color fade, or a read during it would keep a color halfway (the slot is hidden meanwhile).
-    if (colorKey !== bar.className || !colors) { colorKey = bar.className; slot.style.transition = 'none'; const c = getComputedStyle(slot); colors = { background: c.backgroundColor, color: c.color }; slot.style.transition = ''; }
-    return colors;
-  };
-  // The slide never runs ahead of the page and never lags far behind it: on the way back it follows the scroll exactly
-  // (so it is home, under the page's spot, before it leaves the bar's line and moves down again, the same path as on the way in),
-  // on the way in it eases but stays within a short distance of where the scroll says it should be.
-  const LAG = .25;
-  let free = false; // easing back from the finished state a page loaded in: may be ahead of the scroll until it meets it
-  const bound = () => { if (free && p > goal) return; free = false; p = Math.min(goal, Math.max(goal - LAG, p)); };
-  const tick = () => {
-    p += (goal - p) * (reduce ? 1 : .2);
-    if (Math.abs(goal - p) < .0005) p = goal;
-    bound(); draw(); raf = p === goal ? 0 : requestAnimationFrame(tick);
-  };
-  function update() {
-    if (!hero || !S) return;
-    if (tdAtRest()) { p = goal = 1; free = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } draw(); return; }
-    goal = Math.min(1, Math.max(0, (scrollY - s1) / dist)); bound();
-    // One draw per frame, in the frame: the scroll event itself only says where to go. (It used to draw here and again
-    // in every frame of the easing, twice per frame while the page was flung.)
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-  setup(); measure();
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', measure);
-  document.fonts && document.fonts.ready.then(measure);
-
-  // The other download buttons (the home page's closing section) pulse once when they come on screen; the bar keeps its own.
-  const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.remove('attn'); void e.target.offsetWidth; e.target.classList.add('attn'); }
-  }), { rootMargin: '-64px 0px 0px 0px', threshold: .6 }) : null;
-  const watch = () => {
-    ghPos();
-    if (!io) return;
-    io.disconnect();
-    document.querySelectorAll('main a.dl-btn:not(.cta-fly)').forEach(b => { if (b !== hero) io.observe(b); });
-  };
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let seen = new WeakSet(); // a button already on screen when the page opens does not pulse
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const first = !seen.has(e.target); seen.add(e.target);
+    if (e.isIntersecting && !first) { e.target.classList.remove('attn'); void e.target.offsetWidth; e.target.classList.add('attn'); }
+  }), { rootMargin: '-64px 0px 0px 0px', threshold: .6 });
+  const watch = () => { io.disconnect(); seen = new WeakSet(); document.querySelectorAll('main a.dl-btn').forEach(b => io.observe(b)); };
   watch();
   // site.js draws the download boxes again when the channel changes: the buttons are new elements then.
-  document.addEventListener('td:dl', () => { hero = findHero(); setup(); measure(); watch(); });
+  document.addEventListener('td:dl', watch);
 })();
 
 // A link to a folded section (#ssh on the Get started page, old "Your server" links) opens it.
