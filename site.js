@@ -6,23 +6,52 @@ window.tdTouched = false;
 });
 window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
 
-// Shared by every page: the top bar (its line once the page scrolls, dark over dark sections), the GitHub stars,
+// Shared by every page: the top bar (its line once the page scrolls, the color of the sections behind it), the GitHub stars,
 // the Copy buttons and the reveal of [data-in] parts.
 (function () {
   var top = document.getElementById('top');
-  var darks = [].slice.call(document.querySelectorAll('.dk'));
+  // The page's blocks and their colors as "r, g, b" (a block without a color of its own shows the page's).
+  var DARK = '20, 18, 16';
+  var color = function (el) { var c = getComputedStyle(el).backgroundColor, m = c.match(/[\d.]+/g) || [], k = /^color/.test(c) ? 255 : 1; return m.length < 3 || m[3] < .5 ? '' : [m[0] * k, m[1] * k, m[2] * k].map(Math.round).join(', '); };
+  var isDark = function (c) { c = c.split(','); return c[0] * .299 + c[1] * .587 + c[2] * .114 < 128; };
+  // Also the dark cards and phones inside light sections, while they fill at least half the bar's width.
+  var blocks = [].slice.call(document.querySelectorAll('main > *, body > footer, main .vs-card.bot-side, main .phone')), page, cols;
+  var read = function () { page = color(document.body) || '250, 250, 248'; cols = blocks.map(function (b) { return color(b) || page; }); };
+  read();
+  // A page that starts dark (its first block) has the bar's own place at its top dark too (site.css).
+  var darkTop = blocks[0] && blocks[0].parentNode.tagName === 'MAIN' && isDark(cols[0]);
   if (top) {
     // Once per frame, reads before writes: a scroll event fires several times a frame while a finger or a trackpad
     // flings (Safari most), and every read of a rectangle after a write forces the page to lay out again.
     var onRaf = 0;
     var on = function () {
       onRaf = 0;
-      var dark = darks.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }) || (top.hasAttribute('data-dark-top') && scrollY <= 40);
-      var scrolled = scrollY > 4;
+      // What is behind the bar: the page's blocks that reach into it, each with its color, and on a page whose top is
+      // dark the bar's own place at the top of the page.
+      var H = top.offsetHeight, iv = [], half = innerWidth / 2;
+      if (darkTop) iv.push([-scrollY, H - scrollY, DARK]);
+      blocks.forEach(function (b, i) { var r = b.getBoundingClientRect(); if (r.bottom > 0 && r.top < H && r.width >= half) iv.push([r.top, r.bottom, cols[i]]); });
+      var at = function (y) { for (var i = iv.length; i--;) if (iv[i][0] <= y && iv[i][1] > y) return iv[i][2]; return page; };
+      // One frosted bar for the whole page: its tint is the mix of what is under it, each color as much as it covers,
+      // so it shades over gradually while an edge passes. Its words and line follow that tint.
+      var c = [0, 0, 0], y = 0;
+      while (y < H) {
+        var next = H, col = at(y + .25);
+        iv.forEach(function (r) { [r[0], r[1]].forEach(function (e) { if (e > y && e < next) next = e; }); });
+        col.split(',').forEach(function (v, k) { c[k] += v * (next - y) / H; });
+        y = next;
+      }
+      c = c.map(Math.round).join(', ');
+      var dark = isDark(c), end = isDark(at(H - .5)), scrolled = scrollY > 4; // no bottom line over a dark block
       if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
       if (dark !== top.classList.contains('ondark')) top.classList.toggle('ondark', dark);
+      if (end !== top.classList.contains('dkend')) top.classList.toggle('dkend', end);
+      if (top.style.getPropertyValue('--tint') !== c) top.style.setProperty('--tint', c);
     };
     addEventListener('scroll', function () { if (!onRaf) onRaf = requestAnimationFrame(on); }, { passive: true }); on();
+    // The colors follow the system's light or dark theme.
+    var scheme = matchMedia('(prefers-color-scheme: dark)');
+    if (scheme.addEventListener) scheme.addEventListener('change', function () { read(); on(); });
     // Phones: the links move into a menu behind a button (built here, so every page gets it).
     var nav = top.querySelector('nav'), wrap = top.querySelector('.wrap');
     if (nav && wrap) {
@@ -277,8 +306,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var label = o ? o.label : '';
     // [data-dl-btn] (the home page's hero) and the top bar's main button on every page: only the button, for this
     // platform; the bar's says just "Download" with the platform's icon. Without a download here (Android, unknown)
-    // they stay links to the guide. The hero carries both texts: home.js shows the short one while it glides into
-    // the bar's slot (.cta-fly.short).
+    // they stay links to the guide. The hero carries both texts: a button that glides into the bar's slot shows the
+    // short one there (.cta-fly.short).
     [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
       if (!o || !o.href) return;
       el.href = o.href;
@@ -329,13 +358,14 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   });
 })();
 
-// One download button on screen at a time.
-// 1. The page's first download button ([data-glide]: the home page's hero, the Get started page's download box) glides
+// The download buttons and the top bar.
+// 1. The page's first download button ([data-glide]: the Get started page's download box; the home page's bar has
+//    its button from the start) glides
 //    into the top bar's Download slot, never over the page's text: while it scrolls up to the bar it shrinks to the
 //    bar button's size inside its own outline; once it sits in the bar's line it slides right into the slot as the page
 //    scrolls on. GitHub makes room in step, the bar's items it passes fade out under it. Scroll-linked both ways.
-// 2. Any other download button on the page (the home page's closing section): while it is on screen the bar's button
-//    steps aside, and the page's button pulses once to catch the eye.
+// 2. Any other download button on the page (the home page's closing section) pulses once when it comes on screen; the
+//    bar keeps its own button.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar = document.getElementById('top');
@@ -344,7 +374,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
   let hero = findHero(), fly = null, home = null;
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
-  if (gh) gh.style.transition = 'background .15s';
+  if (gh) gh.style.transition = 'background .15s, border-color .2s';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
   let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
@@ -367,7 +397,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     fly.classList.add('cta-fly'); fly.classList.remove('glide-src', 'attn'); fly.setAttribute('aria-hidden', 'true'); fly.tabIndex = -1; fly.style.visibility = 'hidden';
     home.append(fly);
   };
-  // GitHub sits in the Download button's place while that is away (on its way in, or stepped aside) and slides back
+  // GitHub sits in the Download button's place while that is on its way in and slides back
   // as it comes. On narrow phones it is already there (absolute) and fades out under the button instead.
   const measureShift = () => {
     shift = gh && getComputedStyle(gh).position === 'absolute' ? 0 : slot.offsetWidth + (parseFloat(getComputedStyle(slot.parentNode).columnGap) || 0);
@@ -375,8 +405,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   };
   const ghPos = () => {
     if (!gh) return;
-    const away = bar.classList.contains('dl-near') && !bar.classList.contains('cta-seen') ? shift : 0;
-    ghX = Math.max(hero && S ? shift * (1 - p) : 0, away);
+    ghX = hero && S ? shift * (1 - p) : 0;
     put(gh, { transform: `translateX(${ghX}px)` });
   };
   const measure = () => {
@@ -431,7 +460,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   };
   // The bar button's colors (read live: the bar changes color over dark sections), looked up again only when the bar's class changes.
   const barColors = () => {
-    if (colorKey !== bar.className || !colors) { colorKey = bar.className; const c = getComputedStyle(slot); colors = { background: c.backgroundColor, color: c.color }; }
+    // Read without the slot's own color fade, or a read during it would keep a color halfway (the slot is hidden meanwhile).
+    if (colorKey !== bar.className || !colors) { colorKey = bar.className; slot.style.transition = 'none'; const c = getComputedStyle(slot); colors = { background: c.backgroundColor, color: c.color }; slot.style.transition = ''; }
     return colors;
   };
   // The slide never runs ahead of the page and never lags far behind it: on the way back it follows the scroll exactly
@@ -453,31 +483,19 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     // in every frame of the easing, twice per frame while the page was flung.)
     if (!raf) raf = requestAnimationFrame(tick);
   }
-  // Where the page's button has landed in the bar (the home page's scroll arrow goes there).
-  window.tdGlideEnd = () => (hero && S ? s1 + dist : 0);
   setup(); measure();
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', measure);
   document.fonts && document.fonts.ready.then(measure);
 
-  // The other download buttons: the bar's steps aside while one is on screen, and it pulses once when it comes in.
-  const seen = new Set(); let ghT = 0;
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (e.isIntersecting) {
-        seen.add(e.target);
-        if (!reduce) { e.target.classList.remove('attn'); void e.target.offsetWidth; e.target.classList.add('attn'); }
-      } else seen.delete(e.target);
-    });
-    const near = seen.size > 0;
-    if (near !== bar.classList.contains('dl-near')) {
-      bar.classList.toggle('dl-near', near);
-      if (gh) { gh.style.transition = 'background .15s, transform .3s cubic-bezier(.2, .7, .2, 1), opacity .25s, visibility .25s'; ghPos(); clearTimeout(ghT); ghT = setTimeout(() => { gh.style.transition = 'background .15s'; }, 350); }
-    }
-  }, { rootMargin: '-64px 0px 0px 0px', threshold: .6 }) : null;
+  // The other download buttons (the home page's closing section) pulse once when they come on screen; the bar keeps its own.
+  const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('attn'); void e.target.offsetWidth; e.target.classList.add('attn'); }
+  }), { rootMargin: '-64px 0px 0px 0px', threshold: .6 }) : null;
   const watch = () => {
+    ghPos();
     if (!io) return;
-    io.disconnect(); seen.clear(); bar.classList.remove('dl-near'); ghPos();
+    io.disconnect();
     document.querySelectorAll('main a.dl-btn:not(.cta-fly)').forEach(b => { if (b !== hero) io.observe(b); });
   };
   watch();

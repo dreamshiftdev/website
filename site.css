@@ -43,7 +43,9 @@ code, pre, kbd { font-family: var(--mono); }
 .spacer { flex: 1; }
 
 /* Top bar: the same five links on every page */
-.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+/* One frosted bar over the whole page: its tint is the mix of the colors under it (--tint from site.js, "r, g, b"), so it
+   shades over as an edge glides under it; what is behind shows through blurred. Its words follow the tint (.ondark). */
+.top { position: sticky; top: 0; z-index: 5; background: rgba(var(--tint, 250, 250, 248), .72); backdrop-filter: saturate(1.5) blur(16px); -webkit-backdrop-filter: saturate(1.5) blur(16px); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
@@ -300,7 +302,12 @@ footer a:hover { color: var(--ink); }
 .dk { --dk: #141210; --dk-2: #0e0c0b; --dk-s: #1c1917; --dk-line: #2f2b28; --dk-muted: #a8a29e; --dk-faint: #6b645e; --dk-ink: #fafaf8; --go: #4ade80;
   background: var(--dk); color: var(--dk-ink); }
 .dk + .dk, .dk + section, .band + .dk { border-top: 0 !important; }
-.top.ondark { background: color-mix(in srgb, #141210 86%, transparent); color: #fafaf8; border-bottom-color: transparent; }
+.top.ondark { color: #fafaf8; }
+.top.ondark, .top.dkend { border-bottom-color: transparent; }
+/* A page that starts dark: the bar is dark at rest, and so is its own place at the top of the page (while the first 60 px
+   scroll away, the page's light color would show through the bar as a pale band). */
+body:has(> main > .dk:first-child) { background: linear-gradient(#141210, #141210) top / 100% var(--top-h) no-repeat var(--bg); }
+body:has(> main > .dk:first-child) .top:not(.scrolled) { background: #141210; }
 .top.ondark nav { color: #a8a29e; }
 .top.ondark nav a:hover { color: #fafaf8; }
 .top.ondark .btn-primary { background: #fafaf8; color: #141210; }
@@ -325,13 +332,13 @@ footer a:hover { color: var(--ink); }
 .top.ondark .gh .stars { border-left-color: #3d3834; color: #a8a29e; }
 .dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
 /* Phones: GitHub with the stars stays in the bar, next to the menu button (the logo alone, without the word, below 640 px).
-   Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js), and again while it steps aside for a download button on the page (.dl-near). */
+   Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js). */
 @media (max-width: 900px) { .top .gh { display: inline-flex; } }
 @media (max-width: 640px) { .top .gh > span:not(.stars) { display: none; } .top .gh .stars { margin-left: 0; } }
 @media (max-width: 480px) {
   .top .gh { position: absolute; right: 72px; top: 50%; margin-top: -18px; }
   .top .gh { transition: opacity .25s, visibility .25s; }
-  .top:not(.cta-seen):not(.dl-near) .gh { opacity: 0; visibility: hidden; pointer-events: none; }
+  .top:not(.cta-seen) .gh { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 /* Footer: dark, in columns, the same on every page */
@@ -471,13 +478,13 @@ footer.foot .logo { color: var(--dk-ink); }
 .has-dl .dl-short { display: none; }
 .has-dl.short .dl-long { display: none; }
 .has-dl.short .dl-short { display: inline; }
-/* One download button on screen (site.js): the page's first one glides into the bar, the bar's steps aside for the others. */
+/* Download buttons (site.js): the Get started page's first one glides into the bar; the others pulse once. */
 .glide-src { position: relative; z-index: 6; }
 .top.open ~ main .cta-fly, .top.open ~ main .glide-src { z-index: 4; }
 .cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; overflow: hidden; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; transition: background .2s, color .2s; }
 .top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
 .top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
-.top .btn-primary { transition: opacity .25s, transform .25s; }
-.top.dl-near:not(.cta-seen) .btn-primary { opacity: 0; transform: scale(.92); pointer-events: none; }
+.top .btn-primary { transition: opacity .25s, transform .25s, background-color .2s, color .2s; }
+.top .btn-ghost { transition: background .15s, border-color .2s; }
 .dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
 @keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }
