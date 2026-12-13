@@ -50,8 +50,10 @@ code, pre, kbd { font-family: var(--mono); }
 .spacer { flex: 1; }
 
 /* Top bar: the same five links on every page */
-/* The top bar: dark on every page (.ondark in each page's header), the same color all the way down. */
-.top { position: sticky; top: 0; z-index: 5; background: #141210; border-bottom: 1px solid transparent; }
+/* The top bar: light over light parts of the page, dark over dark ones (.ondark, site.js). The background fades; its words
+   and buttons switch at once halfway through that fade, so they never pass through the bar's own gray halfway. */
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: background-color .3s linear, border-color .3s linear, color 0s .15s; }
+.top nav, .top .gh .stars { transition: color 0s .15s, border-color .3s; }
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
@@ -323,8 +325,11 @@ footer a:hover { color: var(--ink); }
 .dk { --dk: #141210; --dk-2: #0e0c0b; --dk-s: #1c1917; --dk-line: #2f2b28; --dk-muted: #a8a29e; --dk-faint: #6b645e; --dk-ink: #fafaf8; --go: #4ade80;
   background: var(--dk); color: var(--dk-ink); }
 .dk + .dk, .dk + section, .band + .dk { border-top: 0 !important; }
-.top.ondark { color: #fafaf8; }
-.top.ondark { border-bottom-color: transparent; }
+.top.ondark { background: color-mix(in srgb, #141210 86%, transparent); color: #fafaf8; border-bottom-color: transparent; }
+/* A page that starts dark: the bar is dark at rest, and so is its own place at the top of the page (while the first 60 px
+   scroll away, the page's light color would show through the bar as a pale band). */
+body:has(> main > .dk:first-child) { background: linear-gradient(#141210, #141210) top / 100% var(--top-h) no-repeat var(--bg); }
+body:has(> main > .dk:first-child) .top:not(.scrolled) { background: #141210; }
 .top.ondark nav { color: #a8a29e; }
 .top.ondark nav a:hover { color: #fafaf8; }
 .top.ondark .btn-primary { background: #fafaf8; color: #141210; }
@@ -501,6 +506,6 @@ footer.foot .logo { color: var(--dk-ink); }
 .cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; overflow: hidden; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; transition: background .2s, color .2s; }
 .top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
 .top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
-.top .btn-primary { transition: opacity .25s, transform .25s; }
+.top .btn-primary { transition: opacity .25s, transform .25s, background-color 0s .15s, color 0s .15s; }
 .dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
 @keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }

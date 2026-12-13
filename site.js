@@ -6,19 +6,40 @@ window.tdTouched = false;
 });
 window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
 
-// Shared by every page: the top bar (dark on every page, frosted once the page scrolls), the GitHub stars,
+// Shared by every page: the top bar (its line once the page scrolls, dark over dark parts of the page), the GitHub stars,
 // the Copy buttons and the reveal of [data-in] parts.
 (function () {
   var top = document.getElementById('top');
   if (top) {
-    // Once per frame: a scroll event fires several times a frame while a finger or a trackpad flings (Safari most).
+    // The page's blocks, and the dark cards and phones inside light sections, each dark or light by its own background
+    // (none of its own: the page's).
+    var blocks = [].slice.call(document.querySelectorAll('main > *, body > footer, main .vs-card.bot-side, main .phone'));
+    var dkOf = function (el) { var c = getComputedStyle(el).backgroundColor, m = c.match(/[\d.]+/g) || [], k = /^color/.test(c) ? 255 : 1; return m.length < 3 || m[3] < .5 ? null : (m[0] * .299 + m[1] * .587 + m[2] * .114) * k < 128; };
+    var darks, pageDk, read = function () { pageDk = !!dkOf(document.body); darks = blocks.map(function (b) { var d = dkOf(b); return d === null ? pageDk : d; }); };
+    read();
+    // A page that starts dark has the bar's own place at its top dark too (site.css).
+    var darkTop = blocks[0] && blocks[0].parentNode.tagName === 'MAIN' && darks[0];
+    // Once per frame, reads before writes: a scroll event fires several times a frame while a finger or a trackpad
+    // flings (Safari most), and every read of a rectangle after a write forces the page to lay out again.
     var onRaf = 0;
     var on = function () {
       onRaf = 0;
+      // Dark when what is behind the bar's middle is dark: the last block there (a card after its section), at least
+      // half the bar wide.
+      var mid = top.offsetHeight / 2, half = innerWidth / 2, dark = darkTop && scrollY < mid ? true : null;
+      for (var i = blocks.length; dark === null && i--;) {
+        var r = blocks[i].getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid && r.width >= half) dark = darks[i];
+      }
+      if (dark === null) dark = pageDk;
       var scrolled = scrollY > 4;
       if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
+      if (dark !== top.classList.contains('ondark')) top.classList.toggle('ondark', dark);
     };
     addEventListener('scroll', function () { if (!onRaf) onRaf = requestAnimationFrame(on); }, { passive: true }); on();
+    // The colors follow the system's light or dark theme.
+    var scheme = matchMedia('(prefers-color-scheme: dark)');
+    if (scheme.addEventListener) scheme.addEventListener('change', function () { read(); on(); });
     // Phones: the links move into a menu behind a button (built here, so every page gets it).
     var nav = top.querySelector('nav'), wrap = top.querySelector('.wrap');
     if (nav && wrap) {
@@ -341,7 +362,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
   let hero = findHero(), fly = null, home = null;
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
-  if (gh) gh.style.transition = 'background .15s';
+  if (gh) gh.style.transition = 'background .15s, border-color .3s';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
   let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
