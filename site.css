@@ -32,10 +32,19 @@
 } }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--top-h) + 16px); scroll-behavior: smooth; }
+/* No smooth scroll-behavior here: the browser would then glide back to the spot after a reload or Back, slowly and
+   without a way to stop it. site.js glides only for links within the page. */
+html { scroll-padding-top: calc(var(--top-h) + 16px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+/* The arrow over the whole site, as in an app: links and buttons show the hand, fields and the code and commands meant to
+   be copied the text cursor. Text still selects. */
+html { cursor: default; }
+:is(input, textarea, select, [contenteditable]) { cursor: auto; }
+:is(pre, code):not(a *, button *) { cursor: text; }
 h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
+/* Short texts end on a line about as long as the others, not on two or three left-over words. */
+main :is(p, li, dd, figcaption):not(.ui *) { text-wrap: balance; }
 a { color: inherit; text-underline-offset: 3px; }
 code, pre, kbd { font-family: var(--mono); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-sm); }
@@ -43,14 +52,20 @@ code, pre, kbd { font-family: var(--mono); }
 .spacer { flex: 1; }
 
 /* Top bar: the same five links on every page */
-.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+/* The top bar: light over light parts of the page, dark over dark ones (.ondark, site.js). The background fades; its words
+   and buttons switch at once halfway through that fade, so they never pass through the bar's own gray halfway. The faster
+   the page scrolls, the shorter the fade (--fade, site.js). */
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; --fade: .15s; transition: background-color var(--fade) linear, border-color var(--fade) linear, color 0s calc(var(--fade) / 2); }
+.top nav, .top .gh .stars { transition: color 0s calc(var(--fade) / 2), border-color var(--fade); }
+.top .gh, .top .burger { transition: background .15s, border-color var(--fade); } /* their words follow the bar's own switch */
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 .logo img { width: 28px; height: 28px; border-radius: 7px; }
 .logo span { font-family: var(--sans); font-weight: 550; font-size: var(--fs-lede); letter-spacing: -0.035em; }
 .top nav { display: flex; gap: 24px; margin-left: 16px; font-size: var(--fs-small); color: var(--muted); }
-.top nav a { text-decoration: none; transition: color .15s; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { transition: color .15s; } /* only the hover fades: a link follows the bar's own switch at once */
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
 
 /* Phone menu (the links sit behind a button below 900px) */
@@ -110,6 +125,10 @@ section + section:not(.band) { border-top: 1px solid var(--line); }
 .eyebrow { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); margin-bottom: 14px; }
 h2 { font-size: var(--fs-h2); line-height: 1.12; max-width: 20em; }
 .sec-lede { margin-top: 14px; color: var(--muted); font-size: var(--fs-lede); max-width: 36em; }
+/* An intro whose sentences each take a line of their own (<br> between them): as wide as the page. */
+p.sec-lede.lines { max-width: none; } /* over .dk .sec-lede too */
+/* An intro whose lines all reach both edges of its column. */
+.sec-lede.even-edges { text-align: justify; text-align-last: justify; }
 .sec-more { margin-top: 28px; font-size: var(--fs-small); }
 .sec-more a { font-weight: 500; text-decoration: none; }
 .sec-more a::after { content: " →"; }
@@ -120,19 +139,31 @@ h2 { font-size: var(--fs-h2); line-height: 1.12; max-width: 20em; }
 .cols > div { border-top: 1px solid var(--line-strong); padding-top: 18px; }
 .cols h3 { font-size: var(--fs-h3); }
 .cols p { margin-top: 8px; color: var(--muted); }
+.cols-2 { grid-template-columns: repeat(2, 1fr); column-gap: 32px; } /* room for four small pills on one line */
+.cols-2 > div { border-top: 0; padding-top: 0; }
+/* One category over the whole width: its title, its line, then its logos. */
+.mcp { margin-top: 48px; border-top: 1px solid var(--line-strong); padding-top: 18px; }
+.mcp h3 { font-size: var(--fs-h3); }
+.mcp > p:not(.fine) { margin-top: 8px; color: var(--muted); }
+.mcp .logo-strip { margin-top: 24px; }
 
 /* Logos (Simple Icons, CC0): brand color where it reads on both themes, else the text color */
 .lg { width: 18px; height: 18px; fill: currentColor; flex: none; color: var(--ink); }
 .lg.sm { width: 16px; height: 16px; }
-.logo-strip { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Logo rows. With .even (site.js) every row is as wide as the strip: the rows are filled evenly (.lg-br ends one) and the logos grow to close them.
+   The space between rows is a margin, so a .lg-br adds none. */
+.logo-strip { margin-top: 48px; margin-bottom: -8px; display: flex; flex-wrap: wrap; column-gap: 8px; }
+.logo-strip > *, .pm-logos > * { margin-bottom: 8px; }
+.even > .lg-item { flex: 1 1 auto; justify-content: center; }
+.lg-br { flex-basis: 100%; height: 0; margin: 0 !important; }
 .lg-item { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); font-size: var(--fs-small); }
 .lg-sub { font-style: normal; color: var(--muted); }
-.lg-k { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); margin: 28px 0 8px; }
-.lg-k:first-child { margin-top: 0; }
 .r-tools { display: inline-flex; gap: 8px; align-items: center; }
 
 /* Engines: the choice on the left, the real settings on the right */
 .split { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+/* The section's title and intro in the left column, the picture next to them from the top. */
+.split-top { margin-top: 0; }
 
 /* Bots section on the home page */
 .stage-cap { margin-top: 14px; font-size: var(--fs-small); color: var(--muted); }
@@ -230,8 +261,6 @@ footer a:hover { color: var(--ink); }
 }
 /* Small screens: the lede is body size, so a phone shows three sizes of running text, not four. */
 @media (max-width: 600px) { :root { --fs-lede: 16px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.logo-strip.flush { margin-top: 0; }
 .flow-shot { margin-top: 56px; }
 .flow-shot + .feat { margin-top: 64px; }
 
@@ -241,12 +270,19 @@ footer a:hover { color: var(--ink); }
 
 .rec { margin-left: 8px; vertical-align: 2px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--band); background: var(--on-band); border-radius: 999px; padding: 2px 8px; }
 
+/* Not text: buttons, pills, chips, step numbers, logos and pictures of the app are things, not words: they do not select.
+   Running text, code and commands do. */
+:is(.btn, .copy-btn, .copy-c, .dl-btn, .dl-other, .dl-ch button, .store, .dl-row, .chan button, .term-tabs button, .filters button,
+  .lv-pick button, .burger, .hero2 .down, .film .x, .hb-dot, .hb-x, .hb-send, .helpbot .hb-head, .hb-src a, .su-link, .gs-pop-h button,
+  .gs-pop-links a, .logo, .hero2 .brand, .gs-host, .lg-item, .ui, .dcard, .crew, .crewwall, .say, .file-bar, .phone, .tg, .tag, .lvl,
+  .pill, .tpl-meta span, .sx-facts li, .gs-models li, .cl-beta, .gs-over b, .gs-step b, .stp > b, .vs-head .tk, summary) { -webkit-user-select: none; user-select: none; }
+
 /* UI illustrations: the app drawn in HTML and CSS, so it stays sharp, follows the theme and fits a phone */
 .ui { margin: 0; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-float); background: var(--surface); overflow: hidden; font-size: var(--fs-small); }
 .hero .ui { margin-top: 72px; max-width: 720px; margin-inline: auto; }
 .ui-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .ui-bar b { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-meta { flex: none; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.ui-meta { flex: none; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--muted); }
 .ui-meta.ok { color: var(--live); }
 .ui-body { padding: 18px 16px 16px; display: grid; gap: 14px; background: var(--bg); }
 .ui-msg { display: grid; gap: 4px; max-width: 34em; }
@@ -269,15 +305,17 @@ footer a:hover { color: var(--ink); }
 .ui-rows .lg { width: 20px; height: 20px; }
 .ui-name { flex: 1; min-width: 0; font-weight: 500; }
 .ui-name em { display: block; font-style: normal; font-weight: 400; font-size: var(--fs-xs); color: var(--muted); }
-.ui-use { flex: none; width: 88px; height: 6px; border-radius: 3px; background: var(--hover); overflow: hidden; }
+.ui-use { flex: none; width: 96px; height: 6px; border-radius: 3px; background: var(--hover); overflow: hidden; }
 .ui-use i { display: block; height: 100%; border-radius: 3px; background: var(--ink); }
-.ui-badge { flex: none; font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 8px; }
-.ui-badge.ok { color: var(--live); border-color: var(--live-halo); }
+/* A status: a small tinted label (green: fine, amber: waiting), as wide as its text. Not a pill, not mono. */
+.ui-badge { --c: #a35a00; flex: none; height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: color-mix(in srgb, var(--c) 10%, var(--surface)); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--c); white-space: nowrap; }
+.ui-badge.ok { --c: #1d7a4c; }
+@media (prefers-color-scheme: dark) { .ui-badge { --c: #fbbf24; } .ui-badge.ok { --c: var(--live); } }
+@media (max-width: 340px) { .ui-use { width: 84px; } .top .wrap { gap: 8px; } }
 .lim .ui-name em { color: var(--ink); }
 @media (max-width: 600px) {
   .ui-bar, .ui-rows li { padding-inline: 12px; }
   .ui-body { padding: 14px 12px 12px; }
-  .ui-use { width: 56px; }
   .hero .ui { margin-top: 48px; }
 }
 .ui.flow-shot { margin-top: 56px; }
@@ -292,15 +330,23 @@ footer a:hover { color: var(--ink); }
 .ui.anim .ui-use i { transform-origin: left; transition: transform .9s var(--ease); }
 .ui-btn { transition: background .2s, border-color .2s, opacity .4s var(--ease), transform .4s var(--ease); }
 .ui.anim .ui-btn.pressed { background: var(--hover); border-color: var(--ink); }
-.pm-logos { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-.pm-logos .lg-item { height: 30px; font-size: var(--fs-xs); padding: 0 10px 0 8px; }
+.pm-logos { margin-top: 14px; margin-bottom: -6px; display: flex; flex-wrap: wrap; column-gap: 6px; }
+.pm-logos > * { margin-bottom: 6px; }
+.pm-logos .lg-item { height: 30px; gap: 7px; font-size: var(--fs-xs); padding: 0 9px 0 7px; }
 .pm-logos img.lg { border-radius: 4px; }
+/* Phones: no second name in a pill ("any model", "or Vaultwarden"), so two pills fit side by side and no row holds one alone. */
+@media (max-width: 480px) { .lg-sub { display: none; } }
+@media (max-width: 359px) { .logo-strip .lg-item { gap: 6px; padding: 0 8px; font-size: var(--fs-xs); } }
 
 /* Dark sections (home and every page hero), the top bar over them and the Bot faces */
 .dk { --dk: #141210; --dk-2: #0e0c0b; --dk-s: #1c1917; --dk-line: #2f2b28; --dk-muted: #a8a29e; --dk-faint: #6b645e; --dk-ink: #fafaf8; --go: #4ade80;
   background: var(--dk); color: var(--dk-ink); }
 .dk + .dk, .dk + section, .band + .dk { border-top: 0 !important; }
 .top.ondark { background: color-mix(in srgb, #141210 86%, transparent); color: #fafaf8; border-bottom-color: transparent; }
+/* A page that starts dark: the bar is dark at rest, and so is its own place at the top of the page (while the first 60 px
+   scroll away, the page's light color would show through the bar as a pale band). */
+body:has(> main > .dk:first-child) { background: linear-gradient(#141210, #141210) top / 100% var(--top-h) no-repeat var(--bg); }
+body:has(> main > .dk:first-child) .top:not(.scrolled) { background: #141210; }
 .top.ondark nav { color: #a8a29e; }
 .top.ondark nav a:hover { color: #fafaf8; }
 .top.ondark .btn-primary { background: #fafaf8; color: #141210; }
@@ -325,14 +371,10 @@ footer a:hover { color: var(--ink); }
 .top.ondark .gh .stars { border-left-color: #3d3834; color: #a8a29e; }
 .dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
 /* Phones: GitHub with the stars stays in the bar, next to the menu button (the logo alone, without the word, below 640 px).
-   Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js), and again while it steps aside for a download button on the page (.dl-near). */
+   Below 480 px there is no room for GitHub next to Download: it is in the menu then. */
 @media (max-width: 900px) { .top .gh { display: inline-flex; } }
 @media (max-width: 640px) { .top .gh > span:not(.stars) { display: none; } .top .gh .stars { margin-left: 0; } }
-@media (max-width: 480px) {
-  .top .gh { position: absolute; right: 72px; top: 50%; margin-top: -18px; }
-  .top .gh { transition: opacity .25s, visibility .25s; }
-  .top:not(.cta-seen):not(.dl-near) .gh { opacity: 0; visibility: hidden; pointer-events: none; }
-}
+@media (max-width: 480px) { .top .gh { display: none; } }
 
 /* Footer: dark, in columns, the same on every page */
 footer.foot { padding: 36px 0 28px; font-size: var(--fs-small); color: var(--dk-muted); border-top: 1px solid var(--dk-line); position: relative; overflow: hidden; }
@@ -468,16 +510,7 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-icons svg { width: 15px; height: 15px; fill: currentColor; }
 .btn.has-dl svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .dl-btn small, .btn.has-dl small { font-weight: 400; opacity: .7; margin-left: 4px; }
-.has-dl .dl-short { display: none; }
-.has-dl.short .dl-long { display: none; }
-.has-dl.short .dl-short { display: inline; }
-/* One download button on screen (site.js): the page's first one glides into the bar, the bar's steps aside for the others. */
-.glide-src { position: relative; z-index: 6; }
-.top.open ~ main .cta-fly, .top.open ~ main .glide-src { z-index: 4; }
-.cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; overflow: hidden; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; transition: background .2s, color .2s; }
-.top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
-.top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
-.top .btn-primary { transition: opacity .25s, transform .25s; }
-.top.dl-near:not(.cta-seen) .btn-primary { opacity: 0; transform: scale(.92); pointer-events: none; }
+/* Download buttons on the page pulse once as they come on screen (site.js). */
+.top .btn-primary { transition: opacity .25s, transform .25s, background-color 0s calc(var(--fade) / 2), color 0s calc(var(--fade) / 2); }
 .dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
 @keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }
