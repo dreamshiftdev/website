@@ -1,5 +1,5 @@
 // Shared stage: a 1920x1080 composition scaled to the window, looping, seekable (window.seek(t), window.DURATION).
-// ?t=5 freezes at 5 s. Click pauses.
+// ?t=5 freezes at 5 s. Click pauses. window.play(t) goes on playing from t.
 window.clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 window.P = (t, a, b) => clamp((t - a) / (b - a));
 window.lerp = (a, b, x) => a + (b - a) * x;
@@ -21,10 +21,12 @@ window.startStage = (render, D) => {
     stage.style.transform = `translate(${(W - 1920 * s) / 2}px,${(H - 1080 * s) / 2}px) scale(${s})`; };
   addEventListener('resize', fit); fit();
   const q = new URLSearchParams(location.search);
-  let frozen = q.has('t') ? +q.get('t') : null, paused = false, t0 = performance.now(), pt = 0;
+  let frozen = q.has('t') ? +q.get('t') : null, paused = false, t0 = performance.now(), pt = 0, jump = null;
   window.seek = t => { frozen = t; render(t); };
+  window.play = t => { frozen = null; paused = false; pt = jump = t; }; // the next frame starts at t exactly
   addEventListener('click', () => { paused = !paused; if (!paused) t0 = performance.now() - pt * 1000; });
   const loop = now => {
+    if (jump != null) { t0 = now - jump * 1000; jump = null; }
     if (frozen != null) render(frozen);
     else if (!paused) { pt = ((now - t0) / 1000) % D; render(pt); }
     requestAnimationFrame(loop);
