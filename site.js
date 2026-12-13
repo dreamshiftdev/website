@@ -21,9 +21,12 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var darkTop = blocks[0] && blocks[0].parentNode.tagName === 'MAIN' && darks[0];
     // Once per frame, reads before writes: a scroll event fires several times a frame while a finger or a trackpad
     // flings (Safari most), and every read of a rectangle after a write forces the page to lay out again.
-    var onRaf = 0;
-    var on = function () {
+    var onRaf = 0, lastY = scrollY, lastT = 0;
+    var on = function (now) {
       onRaf = 0;
+      // How fast the page scrolls (px per ms), for the length of the fade when the color changes.
+      var speed = lastT && now > lastT ? Math.abs(scrollY - lastY) / (now - lastT) : 0;
+      lastY = scrollY; lastT = now || 0;
       // Dark when what is behind the bar's middle is dark: the last block there (a card after its section), at least
       // half the bar wide.
       var mid = top.offsetHeight / 2, half = innerWidth / 2, dark = darkTop && scrollY < mid ? true : null;
@@ -34,7 +37,11 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       if (dark === null) dark = pageDk;
       var scrolled = scrollY > 4;
       if (scrolled !== top.classList.contains('scrolled')) top.classList.toggle('scrolled', scrolled);
-      if (dark !== top.classList.contains('ondark')) top.classList.toggle('ondark', dark);
+      if (dark !== top.classList.contains('ondark')) {
+        // About as long as the page takes to scroll the bar's height twice: .3 s when slow, down to 60 ms when flung.
+        top.style.setProperty('--fade', Math.round(Math.max(60, Math.min(300, speed ? 4 * mid / speed : 300))) + 'ms');
+        top.classList.toggle('ondark', dark);
+      }
     };
     addEventListener('scroll', function () { if (!onRaf) onRaf = requestAnimationFrame(on); }, { passive: true }); on();
     // The colors follow the system's light or dark theme.
@@ -362,7 +369,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
   let hero = findHero(), fly = null, home = null;
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
-  if (gh) gh.style.transition = 'background .15s, border-color .3s';
+  if (gh) gh.style.transition = 'background .15s, border-color var(--fade, .3s)';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
   let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so

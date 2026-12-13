@@ -51,9 +51,10 @@ code, pre, kbd { font-family: var(--mono); }
 
 /* Top bar: the same five links on every page */
 /* The top bar: light over light parts of the page, dark over dark ones (.ondark, site.js). The background fades; its words
-   and buttons switch at once halfway through that fade, so they never pass through the bar's own gray halfway. */
-.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: background-color .3s linear, border-color .3s linear, color 0s .15s; }
-.top nav, .top .gh .stars { transition: color 0s .15s, border-color .3s; }
+   and buttons switch at once halfway through that fade, so they never pass through the bar's own gray halfway. The faster
+   the page scrolls, the shorter the fade (--fade, site.js). */
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; --fade: .3s; transition: background-color var(--fade) linear, border-color var(--fade) linear, color 0s calc(var(--fade) / 2); }
+.top nav, .top .gh .stars { transition: color 0s calc(var(--fade) / 2), border-color var(--fade); }
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
@@ -506,6 +507,6 @@ footer.foot .logo { color: var(--dk-ink); }
 .cta-fly { position: absolute; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; overflow: hidden; pointer-events: none; justify-content: center; will-change: transform; transform-origin: 0 0; transition: background .2s, color .2s; }
 .top.cta-seen .btn-primary { pointer-events: none; visibility: hidden; }
 .top.cta-seen .gh { transform: translateX(var(--gh-shift, 0px)); }
-.top .btn-primary { transition: opacity .25s, transform .25s, background-color 0s .15s, color 0s .15s; }
+.top .btn-primary { transition: opacity .25s, transform .25s, background-color 0s calc(var(--fade) / 2), color 0s calc(var(--fade) / 2); }
 .dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
 @keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }
