@@ -186,7 +186,7 @@
         shownCode = v.join.code;
         $('su-code').textContent = v.join.code;
         $('su-open').href = v.join.code;
-        $('su-open').textContent = 'Join ' + v.join.host + ' in the desktop app';
+        $('su-open').textContent = 'Join Taskdesk Network';
         $('su-host').textContent = v.join.host;
         $('su-qr').textContent = '';
         window.TaskdeskQR.toString(v.join.code, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' }).then(function (svg) {
