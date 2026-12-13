@@ -138,6 +138,7 @@ p.sec-lede.lines { max-width: none; } /* over .dk .sec-lede too */
 .cols h3 { font-size: var(--fs-h3); }
 .cols p { margin-top: 8px; color: var(--muted); }
 .cols-2 { grid-template-columns: repeat(2, 1fr); column-gap: 32px; } /* room for four small pills on one line */
+.cols-2 > div { border-top: 0; padding-top: 0; }
 /* One category over the whole width: its title, its line, then its logos. */
 .mcp { margin-top: 48px; border-top: 1px solid var(--line-strong); padding-top: 18px; }
 .mcp h3 { font-size: var(--fs-h3); }
