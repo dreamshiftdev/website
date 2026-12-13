@@ -512,3 +512,23 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   }
   open(); window.addEventListener('hashchange', open);
 })();
+
+// Logo strips: every row as wide as the strip. The rows a strip needs anyway are filled evenly: the narrowest width
+// that still takes that many rows gives the breaks, then the logos grow to close each row (.even in site.css). One row
+// stays as it is.
+(() => {
+  const strips = [...document.querySelectorAll('.logo-strip, .pm-logos')]; if (!strips.length) return;
+  const lay = s => {
+    s.querySelectorAll('.lg-br').forEach(b => b.remove()); s.classList.remove('even');
+    const items = [...s.children], gap = parseFloat(getComputedStyle(s).columnGap) || 0, W = parseFloat(getComputedStyle(s).width); // not clientWidth: rounded, a row could then fit here and not on the page
+    const w = items.map(i => i.getBoundingClientRect().width);
+    const rows = C => { const br = []; let x = 0; w.forEach((v, i) => { if (x && x + gap + v > C) { br.push(i); x = 0; } x += (x ? gap : 0) + v; }); return br; };
+    const n = rows(W).length; if (!n) return;
+    let lo = Math.max(...w), hi = W; while (hi - lo > 1) { const m = (lo + hi) / 2; rows(m).length > n ? lo = m : hi = m; }
+    rows(hi).forEach(i => { const b = document.createElement('i'); b.className = 'lg-br'; items[i].before(b); });
+    s.classList.add('even');
+  };
+  const all = () => strips.forEach(lay);
+  let lastW = innerWidth;
+  all(); addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; all(); } }); document.fonts && document.fonts.ready.then(all);
+})();
