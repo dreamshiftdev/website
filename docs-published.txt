@@ -33,3 +33,10 @@ logins | docs/logins.md | Website logins for agents | How agents sign in with lo
 
 # Wave 4 (2026-12-11)
 github-app | docs/github-app.md | Your own GitHub App | How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.
+
+# Wave 5 (2026-12-13)
+secrets | docs/secrets.md | Secrets | Where API keys, tokens and bot tokens live: the same vaults as your passwords, on your own server, with levels for what agents may use.
+webhooks | docs/webhooks.md | Incoming webhooks | A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.
+devservers | docs/devservers.md | Dev servers | Name your project's dev servers in launch.json and start or restart them from the preview pane in one click.
+recipes | docs/recipes.md | Recipes | Worked examples to copy into a new task, starting with a daily GitHub check that costs nothing on quiet days.
+windows-wsl | docs/windows-wsl.md | Develop Taskdesk on Windows | Set up Ubuntu in WSL, run the Taskdesk server and open it in your Windows browser, with the checks passing.

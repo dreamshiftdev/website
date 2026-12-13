@@ -111,7 +111,14 @@ that one vault only.</p>
    same tab sees the world's context and could use it. The form is sent only when it goes to https on the tab's site
    (the button's <code>formaction</code>, else the form's <code>action</code>: the tab's host, the item's hosts or the same registrable
    domain); else the fields stay filled, nothing is sent and the agent is told where the form would go (<code>notSent</code>).
-   It returns only which kinds of fields it filled.</li>
+   It returns only which kinds of fields it filled.
+   Frames: the tab's child frames (and its out-of-process iframes) take part too, each checking its own address, so
+   a frame of another host gets nothing. The one exception is a short fixed list in the code (<code>FRAME_LOGINS</code> in
+   <code>server/sitelogins.ts</code>) of sign-in widgets a site embeds from another host, e.g. Apple's <code>idmsa.apple.com</code> in
+   App Store Connect and the Apple Developer site: such a frame fills only as a child frame whose top page
+   (<code>location.ancestorOrigins</code>) is still https on the exact host the server checked; agents cannot add to the list.
+   When no frame fills but a refused frame has login fields, the agent hears which host that frame is on instead of
+   "open the sign-in form".</li>
 <li>Each fill is logged (site, item title, tier, task; never a value): an activity row in the task, the grant's list
    on the iPhone, a line in the service log.</li>
 </ol>
@@ -271,16 +278,32 @@ every end: <code>server/sealed.ts</code> (server, Mac setup, the Mac's companion
   back to the phone by themselves (companion share, <code>phoneNeeds</code>); on-request vaults and vaults added on the phone
   alone need their setup again.</li>
 </ul>
-<h2 id="devices-the-phone-the-computer-or-both">Devices: the phone, the computer, or both</h2>
-<p>A device holds the keys of the person's vaults: the phone (its Secure Enclave key, Face ID) and the computer (its
-Secure Enclave key, Touch ID; <code>native/loginskey.swift</code>). Each works alone, and linking them gives each the other's
-vaults, so there is one set of vaults however many devices hold them (<code>server/computerkey.ts</code>, the server's half).</p>
+<h2 id="devices-the-phone-and-any-number-of-computers">Devices: the phone and any number of computers</h2>
+<p>A device holds the keys of the person's vaults: the phone (its Secure Enclave key, Face ID) and each computer (a Mac:
+its Secure Enclave key, Touch ID, <code>native/loginskey.swift</code>; a Windows PC or a Linux desktop: the desktop app's key,
+below "Windows and Linux"). A person can set up any number of computers, Mac, Windows and Linux mixed. Each works
+alone, and linking gives each the other's vaults, so there is one set of vaults however many devices hold them
+(<code>server/computerkey.ts</code>, the server's half).</p>
 <ul>
-<li><strong>The computer alone:</strong> Settings › Passwords › Your devices › This computer › Set up (C, ⌘K; the person's own click,
-  <code>POST /api/site-logins/computer</code>, never an agent): the helper makes the computer's logins key (<code>logins-key</code> over the
-  Mac channel, <code>registerComputerKey</code> in <code>sitelogins.ts</code>). From then on every vault that asks or never fills is sealed
-  to it as well (<code>keepMac</code> for the computer's own reading, <code>sealedMac</code> for an approval's <code>release</code>), also without a
-  phone. Setting up again with another key needs <code>replace</code> and drops the old key's copies.</li>
+<li><strong>A computer alone:</strong> Settings › Passwords › Your devices lists each connected computer that is not set up yet with
+  its own Set up (C for the first; ⌘K; the person's own click, <code>POST /api/site-logins/computer</code> with that computer's
+  channel id <code>mac</code>, never an agent): its helper or desktop app makes its logins key (<code>logins-key</code> over the computer
+  channel to that computer, <code>registerComputerKey</code> in <code>sitelogins.ts</code>, kept in <code>computers</code> with its <code>node</code>). From then
+  on every vault that asks or never fills is sealed to every computer set up (<code>keepComputers</code> for each computer's own
+  reading, <code>sealedComputers</code> for an approval's <code>release</code>: one box per computer, its <code>kid</code> names the key), also without a
+  phone. The same computer with another key needs <code>replace</code> and drops only that key's copies.</li>
+<li><strong>Several computers:</strong> each is a row of its own under Your devices (its name, Mac, Windows PC or Linux computer, how it
+  keeps its key and asks, Remove). A request goes to every computer whose approvals count, each with the boxes sealed to
+  its own key (<code>askOnMac</code>, <code>macAskOf(g, key)</code>), and to the phone; any one decides, the other dialogs close. An answer
+  counts only from a computer that is set up (<code>computerByNode</code>, the channel id of the answering connection).</li>
+<li><strong>Removing one computer</strong> (its row's Remove, the phone, or unpairing it): only its boxes and keep copies go
+  (<code>removeMacKey</code> with its key or channel id, <code>onComputerRemoved</code>); the phone and the other computers keep theirs and
+  keep approving, and its open dialogs close.</li>
+<li><strong>Files from before several computers:</strong> the one computer (<code>mac</code>, each vault's <code>sealedMac</code>, each stored vault's
+  <code>keepMac</code>) moves into the lists the first time the file is read (<code>migrateComputers</code>, <code>migrateKeep</code>; nothing is added
+  twice). The old field names are read until <code>COMPUTERS_COMPAT_UNTIL</code> (30.06.2027); a key of before has no channel id
+  and stands for the default computer until it is set up again. <code>/api/site-logins</code> keeps <code>mac</code> (the computer of the
+  phone's last pairing) next to <code>computers</code> for phone apps of before, until the same day.</li>
 <li><strong>The phone alone:</strong> as before (On-request vaults, docs/passwords.md "On the phone").</li>
 <li><strong>Linked:</strong> the pairing's one code covers the phone's key and the computer's logins key (below). Linking (the
   phone's "Link with your computer") does not turn the Computer guard on: the guard is a switch of its own on the
@@ -291,12 +314,77 @@ vaults, so there is one set of vaults however many devices hold them (<code>serv
   only when the phone it trusts signed that key (<code>trustedLoginsKey</code>), after Touch ID there (<code>logins-share</code>, the
   helper's <code>open</code> with purpose <code>keep</code>); the server only stores the boxes (<code>setKeepPhone</code>). It runs when the computer
   connects and after either half; at most one dialog an hour for the same list, and the person's "Give phone n vaults"
-  asks at once. A vault made while both keys are known is sealed to both at once.</li>
+  asks at once. A vault made while both keys are known is sealed to both at once. With several computers the phone links
+  with each through its own pairing (the phone pairs with the default computer, ⇧D); <code>macKeep</code> lists what the computer
+  of the last pairing lacks, and each computer gives the phone its own vaults on its own (<code>shareToPhone</code> per computer).</li>
 <li>A <code>keep</code> box never opens as a <code>release</code> box (the AAD names the purpose), so an approval cannot hand the server a
   device's own reading copy.</li>
 <li>Approvals with Touch ID count without the Computer guard only with a key bound to Taskdesk's signed helper (next
   section); a key in the key file still needs the guard (an agent that runs commands on the computer could swap that
   helper).</li>
+</ul>
+<h2 id="windows-and-linux">Windows and Linux</h2>
+<p>A Windows PC or a Linux desktop is a device exactly like the Mac: the same server path (<code>computerkey.ts</code>,
+<code>registerComputerKey</code>, <code>keepMac</code>/<code>sealedMac</code>, <code>macShareNeeds</code>, <code>loginsonmac.ts</code>, <code>removeMacKey</code>), the same messages
+over the computer channel (<code>logins-key</code>, <code>logins-share</code>, <code>logins-ask</code>/<code>logins-local</code>, <code>logins-dismiss</code>, the pairing's
+<code>guard-pair-begin</code>/<code>guard-pair</code>, and <code>guard-unpair</code>), the same boxes and the same dialog text. Only the desktop app's
+end differs from the Mac's helper: <code>electron/devicekey.cjs</code>, answered by <code>electron/computeragent.cjs</code> while the app
+shows a server (caps <code>logins-key</code>, <code>logins-share</code>, <code>logins-ask</code>, <code>guard-pair2</code>, <code>guard-unpair</code>).</p>
+<ul>
+<li><strong>The key:</strong> a P-256 key the app makes (node:crypto). Its private half is kept by Electron's <code>safeStorage</code>, in
+  <code>device-key.json</code> in the app's own folder (the channel's file.read/file.write never touch that folder):</li>
+<li>Windows: DPAPI (<code>store: dpapi</code>), which ties it to the Windows sign-in on this computer. The file sits in the
+    user's profile, which only that user (and administrators) can read; the 0600 mode means nothing on Windows.</li>
+<li>Linux: the desktop's keyring through the Secret Service (GNOME Keyring, KeePassXC or any other provider), or KWallet
+    6 or 5 (<code>store: keyring</code>), with mode 0600. Electron picks a keyring by the desktop's name only, so on Hyprland, Sway,
+    i3, an unset desktop and others it would pick none: at its start the app asks D-Bus which keyring answers
+    (<code>org.freedesktop.secrets</code>, <code>org.kde.kwalletd6</code>, <code>org.kde.kwalletd5</code>, running or activatable, through <code>dbus-send</code>
+    or <code>gdbus</code>) and passes Electron's <code>--password-store</code> for it (<code>busNames</code>, <code>pickPasswordStore</code> in <code>devicekey.cjs</code>):
+    a Secret Service first, then KWallet 6, then 5. On KDE Electron's own choice stays (a key it kept in KWallet stays
+    readable). The person's own <code>--password-store</code> or <code>TASKDESK_PASSWORD_STORE</code> wins.</li>
+<li>Linux where no keyring answers (<code>basic_text</code>): <code>safeStorage</code> would only obfuscate with a fixed password there, so
+    the key is kept plainly in that 0600 file (<code>store: file</code>), and Settings › Passwords › Your devices says so.</li>
+<li>The app checks that the private half it reads fits the public half it gave the server; a keyring that is locked or
+    gone gives an error, not a new key.</li>
+<li><strong>The person's yes:</strong> each release and each "give your phone these vaults" asks in the app's own dialog, with the
+  Mac's words (what opens, for which task and sites). After a yes:</li>
+<li>Windows with Windows Hello set up asks Windows Hello too (face, fingerprint or PIN; <code>presence: hello</code>), through
+    <code>UserConsentVerifier</code> in Windows PowerShell 5.1, which projects WinRT (the text goes in the environment, never on
+    the command line). A key set up with Hello keeps needing it: when Hello is not there later (busy, turned off),
+    nothing opens, never the dialog alone. Only a settled answer of Hello's check (available, not set up, turned off by
+    policy, no device) is kept for the app's run; a busy or failed check is asked again next time. The app's window comes
+    to the front first and owns Hello's prompt (<code>IUserConsentVerifierInterop.RequestVerificationForWindowAsync</code> with
+    its window handle, <code>deviceFront</code> in <code>main.cjs</code>), so the prompt opens in front of it; where that call fails, the
+    plain one as before. The app's own dialog is modal to its window, which comes forward and takes the focus first.</li>
+<li>Windows without Hello (<code>presence: dialog</code>) has the dialog alone.</li>
+<li>Linux has no Touch ID equivalent: the dialog is the check there (<code>presence: dialog</code>).</li>
+<li>A no answers the server with a no. A failure (the key cannot be read, Hello failed without the person's no) is
+    logged and sends no answer, so the request stays open on the phone instead of being denied.</li>
+<li>Only boxes sealed to this computer's own key are shown (<code>kid</code>); a request for another key (a Mac set up before)
+    shows no dialog.</li>
+<li><strong>Why not a Windows Hello key:</strong> Hello's own keys (KeyCredentialManager) only sign with RSA; a sealed box needs ECDH
+  on P-256. So Hello checks the person, and the key itself stays with DPAPI. That is weaker than the Mac's Secure
+  Enclave, where every use of the key needs the finger: on Windows and Linux a program running as the same user can
+  ask DPAPI or the keyring for the key without asking the person.</li>
+<li><strong>Commands there always ask</strong> (<code>allowedHere</code> in <code>computeragent.cjs</code>): once the app holds a key, it asks the person
+  before every task's first command, file action or Chrome install there, even when the server says "Run on my computer
+  without asking" (<code>auto</code>). The server's word alone must not let a command run unasked that could read the key as that
+  user, and only the app can hold that line, so the server counts the approvals of a Windows or Linux computer always
+  (<code>macTrusted</code>). Within a task the person allowed there (8 h), its commands could still read the key; Your devices
+  says so.</li>
+<li><strong>The dialog is not a hardware check:</strong> a program of that user that can click on the screen (an agent with computer
+  use, <code>xdotool</code> on X11, UI Automation on Windows) could press the dialog's button. Taskdesk's own agents reach the
+  screen there only through commands the person allowed; Windows Hello's prompt runs on the secure desktop and cannot
+  be clicked that way, which is why a key set up with Hello keeps needing it.</li>
+<li><strong>Linking:</strong> the Mac's pairing (v2): the phone's "Link with your computer", one code on both, confirmed in the
+  app's dialog. The app then trusts that phone's key for <code>trustedLoginsKey</code> (<code>device-pairing.json</code>). There is no
+  Computer guard on Windows and Linux: the hello's <code>guard</code> says <code>on: false</code>, and the web shows no guard row for them.
+  "Stop approvals on this phone" sends the signed unpair (<code>guard-unpair</code>).</li>
+<li>The server keeps <code>platform</code>, <code>store</code> and <code>presence</code> with the computer key (<code>registerComputerKey</code>; the phone's
+  signature keeps them, <code>setMacKey</code>) for Your devices. <code>bound</code> is the Mac's alone and is never kept for them.</li>
+<li>Tests: <code>electron/devicekey.test.cjs</code> (the stores and dialogs mocked, the boxes, codes and texts checked against the
+  server's own <code>sealed.ts</code>, <code>macguardsig.ts</code>, <code>loginsmac.ts</code>, the channel's messages), <code>server/computerdevice.test.ts</code>
+  (the server's path against the app's real end: set up, release, linking both ways, unpair, trust, removal).</li>
 </ul>
 <h2 id="bound-to-the-signed-helper">Bound to the signed helper</h2>
 <p>The computer's logins key can be bound to Taskdesk's own signed helper, so no other program on that computer can use
@@ -751,7 +839,7 @@ Delete the old service accounts in 1Password.</p>
 Content and Sender = Shortcut Input › Sender. The intent keeps only the code and the sender, 10 minutes, in this
 device's Keychain (<code>SMSInbox</code>), and posts a local notification when an agent waits for a code. It sends nothing.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">docs/logins.md</a> on GitHub. Plain text: <a href="logins.md">logins.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/logins.md">docs/logins.md</a> on GitHub. Plain text: <a href="logins.md">logins.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

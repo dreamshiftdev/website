@@ -60,7 +60,7 @@
 <p><strong>Why:</strong> the person said so on 2026-12-01.
   ```</p>
 <ul>
-<li>the name is lower-case kebab, made from the <code>name</code> given or else the description; text with no Latin letter or digit (Bengali, Japanese, …) gets <code>note-</code> and the first 8 hex of its sha1, so the same text keeps its note, and its index line shows the original words as the title;</li>
+<li>the name is lower-case kebab, made from the <code>name</code> given or else the description; text with letters of another script (Bengali, Japanese, …) gets what is left of that, or <code>note</code>, then <code>-</code> and the first 8 hex of the sha1 of the text (case, Unicode form and spaces folded), so two different notes never share a name and the same text keeps its note, and its index line shows the original words as the title;</li>
 <li><code>MEMORY.md</code>, the index: one line per note, <code>- [Title](https://github.com/taskdeskdev/taskdesk/blob/master/docs/name.md) — hook</code>.</li>
 </ul>
 <p>This is exactly the format of Claude Code's own auto memory, so Claude Code uses the folder natively and nothing has to be converted.</p>
@@ -161,7 +161,7 @@
 <li><code>kit/lib/memsync.mjs</code>, <code>kit/lib/memory-io.mjs</code>: the sync, with tombstones.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-12. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

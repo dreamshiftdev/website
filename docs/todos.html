@@ -69,7 +69,7 @@
 <h2 id="to-dos-the-phone-apps-reminders">To-dos (the phone apps, reminders)</h2>
 <p>A to-do is an issue the person does themselves (<code>assignee</code> = them). <code>/api/todos</code> lists exactly those, so the phone apps' To-dos tab keeps working.</p>
 <ul>
-<li><strong>Fields.</strong> Text, notes (own to-dos), a group, a due date (<code>"YYYY-MM-DD"</code> or <code>"YYYY-MM-DDTHH:MM"</code>, local time; a day without a time is due at 09:00) and reminder steps (<code>remind</code>: minutes before the due time). The due time itself always reminds.</li>
+<li><strong>Fields.</strong> Text, notes (own to-dos), a group, a due date (<code>"YYYY-MM-DD"</code> or <code>"YYYY-MM-DDTHH:MM"</code>, the person's local time: the server reads it in their zone, Settings <code>timeZone</code>, else its own (<code>issueZone</code>, <code>cronzone.ts</code>); a day without a time is due at 09:00) and reminder steps (<code>remind</code>: minutes before the due time). The due time itself always reminds.</li>
 <li><strong>Order.</strong> By due date (the default): Overdue, Today, Next 7 days, Later, No date; or By priority (the switch above the list, <code>todos:by</code> on this device; the phone apps too): Urgent, High, Medium, Low, No priority. Inside a heading by due time. Each row shows its priority (Urgent in words). The rules are pure in <code>web/todos.ts</code> (tested in <code>server/todos.test.ts</code>), shared by the server and the web.</li>
 <li><strong>Reminders.</strong> <code>server/todos.ts</code> checks every 30 s. A due reminder goes as a push to the person's phones (<code>notifyTodo</code> in <code>push.ts</code>, <code>open: "todos"</code>; the one at the due time is time-sensitive), and the open web app shows a note (<code>todo-due</code>). Each reminder fires once; ones already past when a due date is set never fire late; after a long downtime only the latest goes out. The phone apps set the due time and the steps in their editors (iPhone <code>TodoEditor</code> in <code>Todos.swift</code>; Android <code>DueAndReminders</code> in <code>ui/TodosScreen.kt</code>, in the to-do and the issue editor) and show a bell on a row with reminders; a tap on the notification opens the to-do list.</li>
 <li><strong>Storage.</strong> <code>&lt;data&gt;/issues.json</code> (the old <code>todos.json</code> files move in once at start and stay as they were). Card to-dos are issues too and keep their fields on the done card as well (<code>todo</code> action with <code>due</code>, <code>remind</code>, <code>group</code>, <code>text</code>).</li>
@@ -85,7 +85,7 @@
 <li><strong>Workflow</strong>: everything that repeats (the daily mail check, a weekly digest, a quarterly deadline). A workflow that needs the person creates the next to-do itself, with its due date; to-dos have no repeat of their own.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/todos.md">docs/todos.md</a> on GitHub. Plain text: <a href="todos.md">todos.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/todos.md">docs/todos.md</a> on GitHub. Plain text: <a href="todos.md">todos.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

@@ -59,12 +59,14 @@
 </ol>
 <p>Taskdesk can also send a report privately to the team (Send privately); use that for anything you do not want in public.</p>
 <h2 id="first-run-linux-or-macos-about-5-minutes">First run (Linux or macOS, about 5 minutes)</h2>
-<p>You need Node 22.18 or newer and pnpm. With nvm, run <code>nvm install</code> before <code>nvm use</code>: <code>.nvmrc</code> selects major version 22, and <code>nvm use</code> on its own can pick an older installed 22.x that is below 22.18. Check <code>node -v</code> reports 22.18 or higher. On Windows use WSL.</p>
+<p>You need Node 22.18 or newer and pnpm. With nvm, run <code>nvm install</code> before <code>nvm use</code>: <code>.nvmrc</code> selects major version 22, and <code>nvm use</code> on its own can pick an older installed 22.x that is below 22.18. Check <code>node -v</code> reports 22.18 or higher. On Windows use WSL: <a href="windows-wsl.html">docs/windows-wsl.md</a> walks you through it.</p>
 <pre><code class="language-bash">git clone https://github.com/taskdeskdev/taskdesk &amp;&amp; cd taskdesk
+corepack enable pnpm            # pnpm in the version package.json names
 pnpm install
 pnpm build                      # the web UI into dist/
 env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDESK_PORT=5271 TASKDESK_MOBILE=0 node server/index.ts
 </code></pre>
+<p>On Linux, <code>pnpm install</code> builds <code>node-pty</code> from source (it ships no Linux build), so it needs Python 3, make and a C++ compiler: <code>sudo apt install build-essential python3</code> on Debian and Ubuntu.</p>
 <p>Open http://127.0.0.1:5271. The UI, settings and most pages work at once; agents need a model account (a Claude Code login, or another provider in Settings). <code>/tmp/td-dev</code> holds all data of this instance: delete it to start fresh. <code>pnpm typecheck</code> and <code>pnpm test</code> (about a minute) need nothing else: most issues need no Mac and no model login.</p>
 <p>Looking for something to start with? Issues labelled <a href="https://github.com/taskdeskdev/taskdesk/labels/good%20first%20issue">good first issue</a> are small and name the files to look at. Comment on one so nobody else picks it, and ask in the issue when you are stuck.</p>
 <h2 id="develop">Develop</h2>
@@ -113,7 +115,7 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 <h2 id="thank-you">Thank you</h2>
 <p>Thank you to everyone who reports a bug, answers a question or sends a pull request: Taskdesk gets better with each one. If Taskdesk is useful to you, a star helps other people find it.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-12. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

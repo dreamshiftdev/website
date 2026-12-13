@@ -35,9 +35,9 @@ PAGES = [
 # Docs that are for maintainers and advanced setups, not for a new user: the hub lists them in their own group.
 # The hub's order: first steps first. Pages not named here follow in the order of docs-published.txt.
 ORDER = ['overview', 'self-host', 'mesh', 'iphone', 'android', 'security-model', 'passwords', 'logins', 'inbox',
-         'messengers', 'whatsapp', 'voice-transcription', 'memory', 'todos', 'care', 'chrome', 'support', 'contributing',
-         'connectors', 'connector-gateway', 'accounts', 'coordinator', 'leftovers']
-ADVANCED = {'contributing', 'connectors', 'connector-gateway', 'accounts', 'coordinator', 'leftovers'}
+         'messengers', 'whatsapp', 'voice-transcription', 'memory', 'secrets', 'todos', 'webhooks', 'devservers', 'recipes', 'care', 'chrome', 'support', 'contributing',
+         'connectors', 'connector-gateway', 'accounts', 'coordinator', 'leftovers', 'windows-wsl']
+ADVANCED = {'windows-wsl', 'contributing', 'connectors', 'connector-gateway', 'accounts', 'coordinator', 'leftovers'}
 
 # The comparison pages (scripts/compare.py keeps their list).
 sys.dont_write_bytecode = True

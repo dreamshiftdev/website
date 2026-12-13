@@ -130,11 +130,12 @@
 </tbody>
 </table>
 <p>Without an OpenRouter key, voice messages use <code>gpt-transcribe</code> like dictation. Settings: <code>TASKDESK_VOICE_STT_MODEL</code> (an OpenRouter speech model, or <code>off</code>), <code>TASKDESK_STT_MODEL</code>, <code>TASKDESK_STT_RETRY_MODEL</code>, <code>TASKDESK_VOICE_STT_WAIT_MS</code>, <code>TASKDESK_VOICE_MERGE_WAIT_MS</code>.</p>
+<p><strong>Your language</strong>: with one language (or a fixed one), these engines get it as Whisper's two-letter code ("pt-BR" is "pt"; <code>legacyLanguage</code> in <code>server/dictate.ts</code>), so they do not have to detect it. Several languages, or one Whisper does not know: the engine detects. An engine that refuses the code (Voxtral knows fewer languages than Whisper: Hebrew, Swahili, Welsh and others get a 400) is asked once more without it and detects. The cloud prompt's hint that German and English are often mixed goes only to German, English and detected speech; every other language gets the vocabulary alone.</p>
 <p><strong>Too-short check</strong> (<code>looksCut</code> in <code>server/dictate.ts</code>): complete transcripts have 2.3 or more words per second of loud audio. Transcripts with skipped sentences had 0.3 to 0.9. Below 1.2 words per second (and at least 4 s of speech), the next engine transcribes the recording again, and the longer text wins.</p>
 <h2 id="credits">Credits</h2>
 <p>Parts of the recommendation rules, filler-word lists and the dictionary's matching are under the MIT License (see the notes in <code>server/speech/catalog.ts</code> and <code>words.ts</code>). Engine: transcribe.cpp (MIT).</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/voice-transcription.md">docs/voice-transcription.md</a> on GitHub. Plain text: <a href="voice-transcription.md">voice-transcription.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/voice-transcription.md">docs/voice-transcription.md</a> on GitHub. Plain text: <a href="voice-transcription.md">voice-transcription.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

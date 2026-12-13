@@ -40,7 +40,7 @@
     <p class="doc-crumb"><a href="./">Docs</a> / Your own GitHub App</p>
     <article class="doc-body">
 <h1 id="your-own-github-app">Your own GitHub App</h1>
-<p>Agents reach GitHub through one sign-in: <code>taskdesk github login</code> (Settings › GitHub, the setup checklist, the welcome tour). It is the device flow of a GitHub App: a one-time code you type at github.com/login/device, no password and no secret in Taskdesk. The token goes to <code>gh</code>, git's credential helper and the <code>github</code> connector, and reaches only the repositories you install the app on. It lasts 8 hours; Taskdesk renews it every 30 minutes with its refresh token.</p>
+<p>Agents reach GitHub through one sign-in: <code>taskdesk github login</code> (Settings › Connectors › GitHub, the setup checklist, the welcome tour). It is the device flow of a GitHub App: a one-time code you type at github.com/login/device, no password and no secret in Taskdesk. The token goes to <code>gh</code>, git's credential helper and the <code>github</code> connector, and reaches only the repositories you install the app on. It lasts 8 hours; Taskdesk renews it every 30 minutes with its refresh token.</p>
 <p>By default that app is <strong>Taskdesk Agents</strong> (github.com/apps/taskdesk-agents), the app of the Taskdesk team. You can use a GitHub App of your own instead.</p>
 <h2 id="why-your-own-app">Why your own app</h2>
 <p>The owner of a GitHub App sees where it is installed: which accounts and organizations installed it, and on which repositories. With Taskdesk Agents that owner is the Taskdesk team, so the Taskdesk team can see that you installed it and where. An app's owner can also make tokens for its installations with the app's private key and act on those repositories with the app's permissions. Taskdesk does not do that, but you do not have to rely on it.</p>
@@ -71,16 +71,16 @@
 <h2 id="tell-taskdesk">Tell Taskdesk</h2>
 <p>Each person on a server signs in to GitHub with their own account, so each person sets the app (all to the same one, usually):</p>
 <ul>
-<li><strong>Settings › GitHub › Use your own GitHub App:</strong> the app's slug and client ID, then <strong>Use this app</strong>. <strong>Use Taskdesk Agents</strong> goes back.</li>
+<li><strong>Settings › Connectors › GitHub › Use your own GitHub App:</strong> the app's slug and client ID, then <strong>Use this app</strong>. <strong>Use Taskdesk Agents</strong> goes back.</li>
 <li>Or in a terminal, as that person: <code>taskdesk github app set --slug acme-taskdesk-agents --client-id Iv23…</code> (<code>taskdesk github app</code> shows the app in use, <code>taskdesk github app reset</code> goes back).</li>
 </ul>
 <p>Taskdesk checks both before it saves them: a slug has only lowercase letters, digits and single dashes; a client ID starts with <code>Iv1.</code> or <code>Iv23</code>. The setting lives next to the token, in the person's <code>~/.config/taskdesk/github-app-config.json</code>.</p>
-<p>Then sign in again (Settings › GitHub › Sign in to GitHub, or <code>taskdesk github login</code>), and install your app on the repositories agents may work in: the sign-in prints the install link (<code>github.com/apps/&lt;slug&gt;/installations/new</code>), and Settings › GitHub › Pick repositories opens it.</p>
+<p>Then sign in again (Settings › Connectors › GitHub › Sign in to GitHub, or <code>taskdesk github login</code>), and install your app on the repositories agents may work in: the sign-in prints the install link (<code>github.com/apps/&lt;slug&gt;/installations/new</code>), and Settings › Connectors › GitHub › Pick repositories opens it.</p>
 <h2 id="when-you-change-the-app">When you change the app</h2>
 <p>A token belongs to the app that issued it. So a change of the app signs you out of GitHub: Taskdesk deletes the saved token (<code>github-app.json</code>) and takes it out of <code>gh</code> when <code>gh</code> holds it, and the page tells you to sign in again. Taskdesk never sends a refresh token to another app's client ID: the token record keeps the client ID it came from, and <code>taskdesk github refresh</code> stops with "the sign-in ended" instead of renewing a token of the other app. Setting the same app again keeps the sign-in.</p>
 <p>Code: <code>kit/lib/github.mjs</code> (sign-in, renewal, <code>setApp</code>), <code>kit/lib/githubapp.mjs</code> (the default app and the checks), <code>server/github.ts</code> and <code>GET</code>/<code>POST /api/github/app</code> (<code>server/routes/setup.ts</code>), <code>web/GithubSettings.tsx</code>. Tests: <code>kit/test/github.test.mjs</code>.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-10. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/github-app.md">docs/github-app.md</a> on GitHub. Plain text: <a href="github-app.md">github-app.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-12. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/github-app.md">docs/github-app.md</a> on GitHub. Plain text: <a href="github-app.md">github-app.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
