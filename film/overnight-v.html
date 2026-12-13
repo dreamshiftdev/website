@@ -54,7 +54,10 @@ const fins = FIN.map(s => el(fin, null, `<span class="tick">${TICK()}</span><spa
 const chips = Array.from({ length: 9 }, () => el(stage, 'chip'));
 const note = el(stage, 'note', `<img src="../icon.png" alt=""><div style="flex:1"><div class="t"><span>Bookkeeper</span><span>now</span></div><div class="b">November is closed. ${ALL} invoices from 9 places. Nothing needs you.</div></div>`);
 // v8: a breath after the last portal, and after the closing lines
-const WAKE = 1.4, MAIL0 = 1.9, MAIL1 = 3.3, GRID0 = 3.5, P0 = 3.9, PSTEP = 0.34, FIN0 = 7.55, SLEEP = 8.9, MORN = 9.3;
+const WAKE = 1.4, MAIL0 = 1.9, MAIL1 = 3.3, GRID0 = 3.5, P0 = 3.9, PSTEP = 0.34, FIN0 = 7.55, SLEEP = 8.5, MORN = 9.3;
+// Where the Bot looks while it works: down at the inbox, the papers flying in, each portal as it signs in, the books.
+const LOOK = t => keys(t, [[1.9, [0, -22, 0]], [2.5, [-8, -14, 0]], [3.0, [0, -22, 0]], [3.6, [0, -26, 0]],
+  ...PORTALS.map((_, i) => [P0 + i * PSTEP + 0.1, [i % 2 ? 14 : -14, -24 - Math.floor(i / 2) * 6, 0]]), [FIN0, [-12, -22, 0]], [FIN0 + 0.7, [-6, -26, 0]]]);
 const mins = t => 23 * 60 + (8.5 * 60) * eio(P(t, 0.3, MORN));
 function renderNight(t) {
   const m = mins(t) % (24 * 60); clockEl.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
@@ -62,10 +65,9 @@ function renderNight(t) {
   css(sky, { background: `radial-gradient(120% 90% at 50% 110%, rgb(${lerp(20, 120, dawn)} ${lerp(18, 72, dawn)} ${lerp(16, 40, dawn)}) 0%, #141210 70%)` });
   css(clockEl, { color: `rgb(${lerp(120, 250, dawn)} ${lerp(113, 250, dawn)} ${lerp(108, 248, dawn)})` });
   you.textContent = t < MORN + 0.6 ? 'You · asleep' : 'You · awake';
-  const awake = t >= WAKE && t < SLEEP;
-  botState(bot, { awake, work: awake ? ((t - WAKE) % 0.7) / 0.7 : null, halo: awake ? ((t - WAKE) % 1.3) / 1.3 : null, blink: awake && (t - WAKE) % 1.9 > 1.8, zz: t });
+  const on = botNight(bot, t, { wake: WAKE, sleep: SLEEP, look: LOOK });
   const out = P(t, MORN - 0.2, MORN + 0.2);
-  css(bot.w, { opacity: 1 - out, transform: `scale(${awake ? 1 + 0.03 * Math.sin((t - WAKE) * 6) : 0.96})` });
+  css(bot.w, { opacity: 1 - out, transform: `scale(${lerp(0.96, 1 + 0.03 * Math.sin((t - WAKE) * 6), on)})` });
   // 1. the inbox: the count runs up, papers fly into the Bot
   const pIn = eo(P(t, MAIL0 - 0.3, MAIL0));
   css(h1, { opacity: pIn }); css(mail, { opacity: pIn, transform: `translateX(${lerp(30, 0, pIn)}px)` });
