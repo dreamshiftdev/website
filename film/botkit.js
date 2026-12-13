@@ -4,7 +4,7 @@ window.botSvg = (id, cls = '') => BOTDATA.dirs.flat[id].replace('<svg ', `<svg c
 window.botEl = (parent, id, size) => { const w = el(parent, 'abs'); w.innerHTML = botSvg(id); const svg = w.firstChild; css(w, { width: size + 'px', height: size + 'px' }); css(svg, { width: '100%', height: '100%', overflow: 'visible' });
   svg.querySelector('.ec')?.remove();
   const q = s => svg.querySelector(s), zz = q('.zz'); css(zz, { display: 'inline' });
-  return { w, svg, act: q('.act'), halo: q('.halo'), live: q('.live'), hd: q('.hd'), zz, eyes: [...svg.querySelectorAll('.eo rect')], color: BOT(id).color }; };
+  return { w, svg, halo: q('.halo'), live: q('.live'), hd: q('.hd'), zz, eyes: [...svg.querySelectorAll('.eo rect')], color: BOT(id).color }; };
 
 const SLEEPY = '#57534e', LIVE = '#4ade80', HR = 58, HX = 90, HY = 94, EW = 0.25 * HR, EH = 0.5 * HR, SPLIT = 15.5;
 const mix = (a, b, x) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], x))).join(' ')})`; };
@@ -17,11 +17,10 @@ const eye = (r, side, [yawd, pitchd, rolld], open) => {
   r.setAttribute('x', -EW / 2); r.setAttribute('width', EW); r.setAttribute('y', EH / 2 - o); r.setAttribute('height', o); r.setAttribute('rx', Math.min(EW, o) / 2);
   r.setAttribute('transform', `matrix(${[T[0], T[1], D[0], D[1], HX + ox, HY + oy].map(v => v.toFixed(3))})`);
 };
-// wake: 0 asleep (grey, grey dot) .. 1 awake (its colour, green dot); work: 0..1 bounce of the tool, halo: 0..1 pulse.
-window.botState = (b, { wake = 1, open = 1, gaze = [22, 14, -6], work = null, halo = null, zz = 0, zzOn = 1 - wake }) => {
+// wake: 0 asleep (grey, grey dot) .. 1 awake (its colour, green dot); halo: 0..1 pulse. The tool badge stays put on the head.
+window.botState = (b, { wake = 1, open = 1, gaze = [22, 14, -6], halo = null, zz = 0, zzOn = 1 - wake }) => {
   b.hd.setAttribute('fill', mix(SLEEPY, b.color, wake)); b.live.style.fill = mix(SLEEPY, LIVE, wake);
   b.eyes.forEach((r, i) => eye(r, i ? 1 : -1, gaze, open));
-  if (work != null && work < 1) { const a = Math.sin(work * Math.PI) * (1 - work) * 2.2; b.act.style.transform = `translateY(${-8 * a}%) rotate(${-7 * a}deg) scale(${1 + 0.06 * a})`; } else b.act.style.transform = '';
   if (halo != null && wake > 0.5) { b.halo.style.opacity = (1 - halo) * 0.7 * wake; b.halo.style.transform = `scale(${1 + halo * 1.3})`; } else b.halo.style.opacity = 0;
   css(b.zz, { opacity: clamp(zzOn), transform: `translateY(${-Math.sin(zz * Math.PI * 2) * 4}%)` });
 };
@@ -43,7 +42,7 @@ window.botNight = (b, t, { wake, sleep, look }) => {
   else open = keys(t, [[sleep, 1], [sleep + 0.22, 0.5], [sleep + 0.32, 0.56], [sleep + 0.62, 0.12]]);
   const gaze = t < sleep ? keys(t, [[wake + 0.15, ASLEEP], [wake + 0.35, [2, 6, 0]], [wake + 0.75, [2, 6, 0]], [wake + 1.05, look(t)]])
     : keys(t, [[sleep, look(sleep)], [sleep + 0.6, ASLEEP]]);
-  botState(b, { wake: on, open, gaze, work: t > wake + 0.6 && t < sleep ? ((t - wake) % 0.7) / 0.7 : null, halo: on > 0.5 ? ((t - wake) % 1.3) / 1.3 : null,
+  botState(b, { wake: on, open, gaze, halo: on > 0.5 ? ((t - wake) % 1.3) / 1.3 : null,
     zz: t, zzOn: 1 - eio(P(t, wake, wake + 0.2)) + eio(P(t, sleep + 0.35, sleep + 0.65)) });
   // The body: a squash as it stirs, a hop as it wakes, a slow breath asleep, a nod as it dozes off.
   const squash = bump(t, wake + 0.08, 0.1) * 0.06, hop = Math.sin(Math.PI * P(t, wake + 0.18, wake + 0.55)) * 14;
