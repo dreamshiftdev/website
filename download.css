@@ -162,3 +162,13 @@ body.beta { --line: #f1dfb8; }
 .dl-chipinfo-body ol b { color: var(--ink); font-weight: 600; }
 @media (max-width: 560px) { .dl-chipinfo-body { flex-direction: column; align-items: flex-start; } }
 .dl-chipinfo-body ol b { flex: none; min-width: 0; font-size: inherit; }
+
+/* Centered cards: headings, lines of text, store badges; the command and Copy in one line */
+.dl-card h2, .dl-lede, .dl-card .term-note, .dl-card .dl-note, .dl-card .dl-more { text-align: center; }
+.dl-card[data-card="mobile"] .dl-rows { justify-content: center; }
+.badge { align-items: center; }
+.dl-card .term-box { flex-direction: row; align-items: center; padding: 10px 10px 10px 16px; }
+.dl-card .term-box code { white-space: nowrap; overflow-x: auto; overflow-wrap: normal; }
+.dl-card .copy-c { align-self: center; }
+@media (max-width: 520px) { .dl-card .term-box { gap: 8px; padding-left: 12px; } .dl-card .term-box code { font-size: 11px; } }
+@media (max-width: 520px) { .dl-card .term-box code { white-space: normal; word-break: normal; overflow-wrap: break-word; line-height: 1.5; } }
