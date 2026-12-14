@@ -54,3 +54,26 @@ body.beta { --line: #f1dfb8; }
 @media (max-width: 560px) { .dl-rows { grid-template-columns: 1fr; } .dl-title { flex-direction: column; gap: 14px; } .dl-title h1 { text-align: center; } }
 .dl-row.soon { opacity: .6; cursor: default; } .dl-row.soon:hover { background: var(--bg); border-color: var(--ch-line); }
 .dl-store { width: 14px; height: 14px; fill: currentColor; vertical-align: -2px; margin-right: 5px; }
+
+/* v2: three cards (Computer, Mobile, Server), no logo per row */
+.dl-sub { margin: 14px 0 0; font-size: 19px; color: var(--dk-muted); text-align: center; }
+.dl-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.dl-card { border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px; background: var(--bg); min-width: 0; }
+.dl-card.me { border-color: var(--ch); box-shadow: 0 0 0 1px var(--ch), 0 12px 32px -14px var(--ch-line); }
+.dl-card h2 { display: block; border: 0; padding: 0; margin: 0; font-size: 28px; }
+.dl-lede { margin: 6px 0 18px; color: var(--muted); font-size: 16px; }
+.dl-card .dl-rows { display: flex; flex-direction: column; gap: 10px; }
+.dl-card .dl-os { margin: 0; display: contents; }
+.dl-card [data-os="terminal"], .dl-card [data-os="server"] { display: block; }
+.dl-card .dl-row { padding: 14px 16px; border-radius: 12px; }
+.dl-card .dl-row b { font-size: 16px; }
+.dl-card .dl-row small { font-size: 14px; }
+.dl-card .dl-os.me .dl-row:first-child { border-color: var(--ch); box-shadow: none; }
+.dl-mini { margin: 22px 0 8px; font-size: 14px; color: var(--muted); }
+.dl-card .term-box { flex-direction: column; align-items: stretch; padding: 12px; gap: 10px; }
+.dl-card .term-box code { white-space: normal; overflow-wrap: break-word; font-size: 13px; }
+.dl-card .copy-c { align-self: flex-end; }
+.dl-why { margin: 36px auto 0; max-width: 760px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.dl-why p { margin: 0; font-size: 18px; line-height: 1.5; }
+.dl-foot { margin-top: 28px; }
+@media (max-width: 980px) { .dl-cards { grid-template-columns: 1fr; } }

@@ -12,8 +12,7 @@
 
   if (os) {
     var sec = document.querySelector('.dl-os[data-os="' + os + '"]');
-    sec.classList.add('me');
-    sec.parentNode.insertBefore(sec, sec.parentNode.firstChild);
+    if (sec) { sec.classList.add('me'); sec.closest('.dl-card').classList.add('me'); }
   }
 
   function cmds() {
@@ -22,7 +21,7 @@
       mac: ['curl -fsSL https://taskdesk.dev/app.sh | ' + (b ? 'TASKDESK_CHANNEL=beta ' : '') + 'sh', 'Installs the app into Applications and opens it.'],
       linux: ['curl -fsSL https://taskdesk.dev/app.sh | ' + (b ? 'TASKDESK_CHANNEL=beta ' : '') + 'sh', 'Uses apt or dnf when it can (asks for your password), else the AppImage.'],
       windows: [(b ? "$env:TASKDESK_CHANNEL='beta'; " : '') + 'irm https://taskdesk.dev/app.ps1 | iex', 'In PowerShell. Installs the app and opens it.', 1],
-      server: ['curl -fsSL https://taskdesk.dev/install.sh | sudo ' + (b ? 'TASKDESK_UPDATE_CHANNEL=beta ' : '') + 'bash', 'On a fresh Ubuntu server, so agents work while your laptop sleeps. <a href="deploy.html">More about your own server</a>']
+      server: ['curl -fsSL https://taskdesk.dev/install.sh | sudo ' + (b ? 'TASKDESK_UPDATE_CHANNEL=beta ' : '') + 'bash']
     };
   }
   var tab = os === 'windows' ? 'windows' : os === 'linux' ? 'linux' : 'mac';
@@ -59,6 +58,7 @@
     note.href = i && i.releaseTag ? REPO + '/tag/' + i.releaseTag : rel;
     note.textContent = !i ? '' : (i.ver ? i.ver + ' · ' : '') + (chan === 'beta' && !i.releaseTag ? 'built ' : 'released ') + ago(i.at) + ' ↗';
     showCmd();
+    document.querySelector('[data-server-cmd]').textContent = cmds().server[0];
   }
   function load(ch) {
     if (info[ch] !== undefined) return;
@@ -85,10 +85,11 @@
   }
   document.querySelectorAll('[data-chan]').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-chan')); }); });
   document.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-t'); showCmd(); }); });
-  var btn = document.querySelector('[data-copy-cmd]');
-  btn.addEventListener('click', function () {
-    navigator.clipboard.writeText(code.textContent).then(function () {
-      btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.parentNode.querySelector('code').textContent).then(function () {
+        btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
     });
   });
   pick(/[?&]channel=beta/.test(location.search) ? 'beta' : 'stable');

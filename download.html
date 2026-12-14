@@ -42,7 +42,8 @@
 <main>
   <section class="phero dk center slim dl-hero" aria-label="Download">
     <div class="wrap">
-      <div class="dl-title"><img class="dl-logo" src="icon.png" width="72" height="72" alt=""><h1>Get Taskdesk.</h1></div>
+      <h1>Get Taskdesk.</h1>
+      <p class="dl-sub">An app on your computer and your phone. Agents run on a server.</p>
       <div class="chan" role="tablist" aria-label="Version">
         <button type="button" role="tab" aria-selected="true" data-chan="stable">Stable</button>
         <button type="button" role="tab" aria-selected="false" data-chan="beta">Beta</button>
@@ -52,59 +53,63 @@
   </section>
   <section class="sec dls">
     <div class="wrap">
-      <div class="dl-os" data-os="mac">
-        <h2><svg aria-hidden="true"><use href="logos.svg#apple"/></svg>macOS</h2>
-        <div class="dl-rows">
-          <a class="dl-row" data-file="Taskdesk-arm64.dmg"><img src="icon.png" width="40" height="40" alt=""><span><b>Apple silicon</b><small>.dmg · M1 and newer · macOS 13 Ventura or newer</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-          <a class="dl-row" data-file="Taskdesk-x64.dmg"><img src="icon.png" width="40" height="40" alt=""><span><b>Intel</b><small>.dmg · macOS 13 Ventura or newer</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+      <div class="dl-cards">
+        <div class="dl-card" data-card="computer">
+          <h2>Computer</h2>
+          <p class="dl-lede">Mac, Windows and Linux.</p>
+          <div class="dl-rows">
+            <div class="dl-os" data-os="mac">
+              <a class="dl-row" data-file="Taskdesk-arm64.dmg"><span><b>macOS, Apple silicon</b><small>.dmg · M1 and newer</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+              <a class="dl-row" data-file="Taskdesk-x64.dmg"><span><b>macOS, Intel</b><small>.dmg</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+            </div>
+            <div class="dl-os" data-os="windows">
+              <a class="dl-row" data-file="TaskdeskSetup.exe"><span><b>Windows 10, 11</b><small>.exe</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+            </div>
+            <div class="dl-os" data-os="linux">
+              <a class="dl-row" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb"><span><b>Linux, Ubuntu and Debian</b><small>.deb</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+              <a class="dl-row" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm"><span><b>Linux, Fedora</b><small>.rpm</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+              <a class="dl-row" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage"><span><b>Linux, other</b><small>.AppImage · updates itself</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+            </div>
+          </div>
+          <p class="dl-note">AppImage: run <code>chmod +x Taskdesk-*.AppImage</code> once, then double-click it.</p>
+          <div class="dl-os" data-os="terminal">
+            <p class="dl-mini">Or in a terminal</p>
+            <div class="term-tabs" role="tablist" aria-label="System">
+              <button type="button" role="tab" data-t="mac">macOS</button>
+              <button type="button" role="tab" data-t="linux">Linux</button>
+              <button type="button" role="tab" data-t="windows">Windows</button>
+            </div>
+            <div class="term-box"><code data-cmd></code><button type="button" class="copy-c" data-copy>Copy</button></div>
+            <p class="term-note" data-cmd-note></p>
+          </div>
+        </div>
+        <div class="dl-card" data-card="mobile">
+          <h2>Mobile</h2>
+          <p class="dl-lede">iPhone, iPad and Android.</p>
+          <div class="dl-rows">
+            <div class="dl-os" data-os="ios">
+              <a class="dl-row" href="https://apps.apple.com/app/id6838464799" data-store="https://apps.apple.com/app/id6838464799" data-beta-store="https://testflight.apple.com/join/5MjGPRa6"><span><b>iPhone and iPad</b><small data-store-label data-beta-label="Beta on TestFlight"><svg class="dl-store" aria-hidden="true"><use href="logos.svg#apple"/></svg>App Store · iOS 17 or newer</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+            </div>
+            <div class="dl-os" data-os="android">
+              <span class="dl-row soon" aria-disabled="true"><span><b>Android</b><small>Coming soon to Google Play</small></span></span>
+            </div>
+          </div>
+          <p class="dl-note">The phone app pairs with your Taskdesk. <a href="mobile.html">More about the apps</a></p>
+        </div>
+        <div class="dl-card" data-card="server">
+          <h2>Server</h2>
+          <p class="dl-lede">Runs your agents around the clock.</p>
+          <div class="dl-os" data-os="server">
+            <div class="term-box"><code data-server-cmd></code><button type="button" class="copy-c" data-copy>Copy</button></div>
+            <p class="term-note">On a fresh Ubuntu server, as root or with sudo.</p>
+          </div>
         </div>
       </div>
-      <div class="dl-os" data-os="windows">
-        <h2><svg aria-hidden="true"><use href="logos.svg#windows"/></svg>Windows</h2>
-        <div class="dl-rows">
-          <a class="dl-row" data-file="TaskdeskSetup.exe"><img src="icon.png" width="40" height="40" alt=""><span><b>Windows 10, 11</b><small>.exe</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-        </div>
+      <div class="dl-why">
+        <p><b>Ideally you have a server.</b> Agents keep working when your laptop is closed, and your computer and phone are two ways into the same Taskdesk. No server yet? The setup guide gets you one in a few minutes.</p>
+        <a class="btn btn-primary" href="get-started.html">Setup guide</a>
       </div>
-      <div class="dl-os" data-os="linux">
-        <h2><svg aria-hidden="true"><use href="logos.svg#linux"/></svg>Linux</h2>
-        <div class="dl-rows">
-          <a class="dl-row" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb"><img src="icon.png" width="40" height="40" alt=""><span><b>Ubuntu 22.04+, Debian 12+</b><small>.deb</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-          <a class="dl-row" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm"><img src="icon.png" width="40" height="40" alt=""><span><b>Fedora 41+</b><small>.rpm</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-          <a class="dl-row" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage"><img src="icon.png" width="40" height="40" alt=""><span><b>Other distributions</b><small>.AppImage · updates itself</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-        </div>
-        <p class="dl-note">The AppImage needs to be made executable once: <code>chmod +x Taskdesk-*.AppImage</code> in its folder, or right-click › Properties › Executable as Program. Then double-click it.</p>
-      </div>
-      <div class="dl-os" data-os="ios">
-        <h2><svg aria-hidden="true"><use href="logos.svg#apple"/></svg>iPhone and iPad</h2>
-        <div class="dl-rows">
-          <a class="dl-row" href="https://apps.apple.com/app/id6838464799" data-store="https://apps.apple.com/app/id6838464799" data-beta-store="https://testflight.apple.com/join/5MjGPRa6"><img src="icon.png" width="40" height="40" alt=""><span><b>iOS and iPadOS 17 or newer</b><small data-store-label data-beta-label="Beta on TestFlight"><svg class="dl-store" aria-hidden="true"><use href="logos.svg#apple"/></svg>App Store</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-        </div>
-      </div>
-      <div class="dl-os" data-os="android">
-        <h2><svg aria-hidden="true"><use href="logos.svg#android"/></svg>Android</h2>
-        <div class="dl-rows">
-          <span class="dl-row soon" aria-disabled="true"><img src="icon.png" width="40" height="40" alt=""><span><b>Android 9 or newer</b><small>Coming soon to Google Play</small></span></span>
-        </div>
-      </div>
-      <div class="dl-os" data-os="chrome">
-        <h2><svg aria-hidden="true"><use href="logos.svg#chrome"/></svg>Chrome</h2>
-        <div class="dl-rows">
-          <a class="dl-row" href="https://chromewebstore.google.com/detail/taskdesk/jpkmdhkhpgpjgnnbnnfinhlchanjhpho"><img src="icon.png" width="40" height="40" alt=""><span><b>Chrome extension</b><small><svg class="dl-store" aria-hidden="true"><use href="logos.svg#chrome"/></svg>Chrome Web Store</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-        </div>
-      </div>
-      <div class="dl-os" data-os="terminal">
-        <h2><svg aria-hidden="true"><use href="logos.svg#terminal"/></svg>Terminal</h2>
-        <div class="term-tabs" role="tablist" aria-label="System">
-          <button type="button" role="tab" data-t="mac">macOS</button>
-          <button type="button" role="tab" data-t="linux">Linux</button>
-          <button type="button" role="tab" data-t="windows">Windows</button>
-          <button type="button" role="tab" data-t="server">Server</button>
-        </div>
-        <div class="term-box"><code data-cmd></code><button type="button" class="copy-c" data-copy-cmd>Copy</button></div>
-        <p class="term-note" data-cmd-note></p>
-      </div>
-
-      <p class="dl-foot"><a href="https://github.com/taskdeskdev/taskdesk"><svg aria-hidden="true"><use href="logos.svg#github"/></svg>Open source: see the full code on GitHub</a> · <a data-rel>All files and checksums</a></p>
+      <p class="dl-foot"><a href="https://chromewebstore.google.com/detail/taskdesk/jpkmdhkhpgpjgnnbnnfinhlchanjhpho">Chrome extension</a> · <a href="https://github.com/taskdeskdev/taskdesk">Source code</a> · <a data-rel>All files and checksums</a></p>
     </div>
   </section>
 <script src="download.js" defer></script>
