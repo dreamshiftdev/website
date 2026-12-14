@@ -57,19 +57,10 @@
         <div class="dl-card" data-card="computer">
           <h2>Computer</h2>
           <p class="dl-lede">Mac, Windows and Linux.</p>
-          <div class="dl-rows">
-            <div class="dl-os" data-os="mac">
-              <a class="dl-row" data-file="Taskdesk-arm64.dmg"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><span><b>macOS, Apple silicon</b><small>.dmg · M1 and newer</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-              <a class="dl-row" data-file="Taskdesk-x64.dmg"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><span><b>macOS, Intel</b><small>.dmg</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-            </div>
-            <div class="dl-os" data-os="windows">
-              <a class="dl-row" data-file="TaskdeskSetup.exe"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#windows"/></svg><span><b>Windows 10, 11</b><small>.exe</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-            </div>
-            <div class="dl-os" data-os="linux">
-              <a class="dl-row" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#debian"/></svg><span><b>Linux, Ubuntu and Debian</b><small>.deb</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-              <a class="dl-row" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#fedora"/></svg><span><b>Linux, Fedora</b><small>.rpm</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-              <a class="dl-row" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#linux"/></svg><span><b>Linux, other</b><small>.AppImage · updates itself</small></span><svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-            </div>
+          <div class="dl-lines">
+            <div class="dl-os dl-line" data-os="mac"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><b>macOS</b><span class="dl-chips"><a class="chip main" data-file="Taskdesk-arm64.dmg">Apple silicon<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x64.dmg">Intel<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
+            <div class="dl-os dl-line" data-os="windows"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#windows"/></svg><b>Windows</b><span class="dl-chips"><a class="chip main" data-file="TaskdeskSetup.exe">Windows 10, 11<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
+            <div class="dl-os dl-line" data-os="linux"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#linux"/></svg><b>Linux</b><span class="dl-chips"><a class="chip main" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">Ubuntu, Debian<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">Fedora<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">AppImage<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
           </div>
           <p class="dl-note">AppImage: run <code>chmod +x Taskdesk-*.AppImage</code> once, then double-click it.</p>
           <div class="dl-os" data-os="terminal">
