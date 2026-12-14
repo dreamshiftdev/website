@@ -97,7 +97,7 @@
   const film = document.getElementById('film'), vid = film.querySelector('video');
   document.querySelectorAll('[data-film]').forEach(btn => btn.addEventListener('click', e => {
     e.stopPropagation();
-    if (phone) { vid.poster = vid.dataset.posterV; vid.src = vid.dataset.srcV; } else vid.src = vid.dataset.src;
+    if (matchMedia('(max-width: 640px) and (orientation: portrait)').matches) { vid.poster = vid.dataset.posterV; vid.src = vid.dataset.srcV; } else { vid.poster = 'film/poster.jpg'; vid.src = vid.dataset.src; }
     film.showModal(); vid.play().catch(() => {});
   }));
   film.querySelector('[data-close]').addEventListener('click', () => film.close());
