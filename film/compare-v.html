@@ -170,10 +170,11 @@ function render(t) {
   css(Rt.h, { display: t >= R0 - 0.01 ? '' : 'none', transform: `translateY(${lerp(30, 0, eo(P(t, R0, R0 + 0.35)))}px)` });
   left(t); right(Math.max(0, t - R0) / 0.62);
   // the verdict: both scores grow, the pains dim
-  const v = eo(P(t, VERDICT, VERDICT + 0.6));
+  // one after the other: the screens dim first, then the verdict comes in (at the same time two big lines crossed)
+  const v = eo(P(t, VERDICT, VERDICT + 0.35)), vi = eo(P(t, VERDICT + 0.3, VERDICT + 0.8));
   [L, Rt].forEach(S => css(S.sh, { opacity: lerp(1, 0.03, v) }));
   css(vband, { opacity: v });
-  css(verdict, { opacity: v, transform: `translateY(${lerp(24, 0, v)}px)` });
+  css(verdict, { opacity: vi, transform: `translateY(${lerp(24, 0, vi)}px)` });
   css(fadeAll, { opacity: Math.max(1 - P(t, 0, 0.08), P(t, D - 0.35, D)) });
 }
 startStage(render, D);

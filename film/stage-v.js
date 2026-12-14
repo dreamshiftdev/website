@@ -21,7 +21,9 @@ window.startStage = (render, D) => {
     stage.style.transform = `translate(${(W - 1080 * s) / 2}px,${(H - 1920 * s) / 2}px) scale(${s})`; };
   addEventListener('resize', fit); fit();
   const q = new URLSearchParams(location.search);
-  let frozen = q.has('t') ? +q.get('t') : null, paused = false, t0 = performance.now(), pt = 0;
+  // Reduced motion: no loop, the last scene stands still (the verdict, the morning).
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.max(0, D - 0.5) : null;
+  let frozen = q.has('t') ? +q.get('t') : still, paused = false, t0 = performance.now(), pt = 0;
   window.seek = t => { frozen = t; render(t); };
   addEventListener('click', () => { paused = !paused; if (!paused) t0 = performance.now() - pt * 1000; });
   const loop = now => {

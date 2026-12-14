@@ -94,6 +94,11 @@ function renderNight(t) {
   [clockEl, dayEl, you].forEach(e => css(e, { transform: `translateY(${lerp(0, 470, down)}px)` }));
 }
 const intro = el(stage, 'intro', 'Or hand off<br>the whole job.<br><span class="soft">Bots run it<br>on their own.</span>');
+// ?skip=1.9 (the site): the page has its own heading, so no intro line, and each loop starts as the night comes in.
+const SKIP = +(new URLSearchParams(location.search).get("skip") || 0);
+if (SKIP) intro.remove();
+// the loop ends in a short fade to the night's dark instead of a cut
+const fadeEnd = el(stage, 'abs'); css(fadeEnd, { inset: '0', background: '#141210', pointerEvents: 'none', opacity: '0', zIndex: '50' });
 const NIGHT = [sky, clockEl, dayEl, you, panel, fin];
 function render(t) {
   renderNight(Math.max(0, t - INTRO));
@@ -109,6 +114,8 @@ function render(t) {
   const hv = eio(P(t, 2.6, 3.8)), w = 2 * Math.PI;
   bot.w.style.translate = `${hv * 7 * Math.sin(w * t / 3.7)}px ${hv * 14 * Math.sin(w * t / 2.6)}px`;
   bot.w.style.rotate = `${hv * 2.2 * Math.sin(w * t / 3.1 + 0.8)}deg`;
+  css(fadeEnd, { opacity: P(t, D - 0.4, D) });
 }
-startStage(render, D);
+startStage(t => render(t + SKIP), D - SKIP);
+
 </script></body></html>

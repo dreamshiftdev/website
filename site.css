@@ -487,6 +487,7 @@ footer.foot .logo { color: var(--dk-ink); }
 .top .btn-primary { transition: opacity .25s, transform .25s; }
 .top.dl-near:not(.cta-seen) .btn-primary { opacity: 0; transform: scale(.92); pointer-events: none; }
 .dl-btn.attn { animation: dl-attn 1.4s ease-out 1; }
+.dl-badge.attn img { animation: dl-attn 1.4s ease-out 1; border-radius: 9px; } /* the store badge pulses as a whole, the ring follows its corners */
 @keyframes dl-attn { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .6); transform: scale(1); } 18% { transform: scale(1.05); } 36% { transform: scale(1); } 100% { box-shadow: 0 0 0 20px rgb(74 222 128 / 0); } }
 
 /* The stores' own badges (official artwork, not restyled) */
