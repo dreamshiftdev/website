@@ -151,3 +151,18 @@
 .closing .dl-alt { color: var(--dk-muted); text-decoration-color: var(--dk-line); }
 .closing .dl-alt:hover { color: var(--dk-ink); }
 .hero2 .fine2 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.hero2 .fine2 a:hover { color: var(--dk-ink); }
+
+/* Hero: the whole second line ("for Founders", etc.) is typed and stays centered as its width changes (home.js, data-rot); "for" stays white (.pre) while the audience word is green. A zero-width space keeps the line height when empty; without script the first phrase shows. */
+.hero2 .rot { display: inline-block; color: var(--go); white-space: nowrap; }
+.hero2 .rot .pre { color: var(--dk-ink); }
+.hero2 .rot .w:not(.on), .hero2 .rot.typing .w { display: none; }
+.hero2 .rot .t { position: relative; display: inline-block; }
+.hero2 .rot .t::before { content: "\200b"; }
+.hero2 .rot .t::after { content: ""; position: absolute; left: calc(100% + .06em); bottom: .12em; width: .06em; height: .8em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+/* The headline is wider than the column: the h1 may grow up to 94 % of the screen, and on wider screens line 1 stays one line. */
+.hero2 h1 { --hw: min(94vw, calc(var(--u) * .92)); width: var(--hw); margin-inline: calc((100% - var(--hw)) / 2); text-wrap: initial; }
+@media (min-width: 641px) { .hero2 h1 { font-size: clamp(36px, calc(var(--u) * .055), 112px); } .hero2 h1 .l1 { white-space: nowrap; } }
+/* Phones: three lines, "The Open Source / AI Workspace / for Founders"; the type shrinks so the longest phrase still fits on one line. */
+@media (max-width: 640px) { .hero2 h1 { font-size: min(40px, 10.4vw); } .hero2 h1 .rot { white-space: nowrap; } }

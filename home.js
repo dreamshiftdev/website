@@ -121,3 +121,28 @@
   const bar = document.getElementById('top'); if (!bar) return;
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('anim'))));
 })();
+
+// Hero: the second line ("for Founders", etc.) is typed out and stays centered throughout, with "for " in white and the audience word in green.
+(() => {
+  const rot = document.querySelector('[data-rot]'); if (!rot) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = [...rot.querySelectorAll('.w')].map(w => w.textContent);
+  const t = document.createElement('span'); t.className = 't';
+  const pre = document.createElement('span'); pre.className = 'pre';
+  const aud = document.createElement('span'); aud.className = 'aud';
+  t.append(pre, aud); rot.append(t); rot.classList.add('typing');
+  const set = (w, n) => {
+    const cut = w.startsWith('for ') ? 4 : 0;
+    pre.textContent = w.slice(0, Math.min(n, cut));
+    aud.textContent = n > cut ? w.slice(cut, n) : '';
+  };
+  set(words[0], words[0].length);
+  let i = 0;
+  const step = (n, dir) => {
+    set(words[i], n);
+    if (dir < 0 && n === 0) { i = (i + 1) % words.length; return setTimeout(() => step(1, 1), 250); }
+    if (dir > 0 && n === words[i].length) return setTimeout(() => step(n - 1, -1), 2200);
+    setTimeout(() => step(n + dir, dir), dir > 0 ? 75 : 40);
+  };
+  setTimeout(() => step(words[0].length - 1, -1), 2200);
+})();
