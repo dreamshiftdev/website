@@ -26,7 +26,10 @@
 .top.wordwait .logo span, .top.wordwait .logo img { visibility: hidden; }
 .top.anim > .wrap > nav { transition: opacity .3s ease, visibility .3s; }
 .top.wordwait > .wrap > nav { opacity: 0; visibility: hidden; }
-.fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
+/* The flying logo rides a rail in a sticky box (home.js): the scroll itself carries it up to the bar's line. */
+.fw-rail { position: absolute; left: 0; top: 0; width: 100%; z-index: 6; pointer-events: none; }
+.fw-pin { position: sticky; display: flex; align-items: center; }
+.fw { position: relative; flex: none; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { display: inline-block; white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
 .hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: max(40px, calc(var(--g) * .040)); }

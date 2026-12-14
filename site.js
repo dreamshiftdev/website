@@ -364,11 +364,11 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const slot = bar && bar.querySelector('.btn-primary'), gh = bar && bar.querySelector('.gh');
   if (!bar || !slot) return;
   const findHero = () => { const g = document.querySelector('[data-glide]'); if (!g) return null; const b = g.matches('a') ? g : g.querySelector('a.dl-btn'); return b && slot.classList.contains('has-dl') ? b : null; };
-  let hero = findHero(), fly = null, home = null;
+  let hero = findHero(), fly = null, rail = null, pin = null;
   const passed = [...bar.querySelectorAll('.logo, nav a'), gh].filter(Boolean);
   if (gh) gh.style.transition = 'background .15s';
   const SHRINK = 160; // px of scroll before the bar's line in which the button shrinks
-  let S, T, O, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
+  let S, T, cy, s1, dist, anchor, shift = 0, ghX = 0, p = 0, goal = 0, raf = 0; // ghX: GitHub's current slide to the right
   // What draw() needs of the bar, measured once (measure) instead of read in every frame: the bar sticks at the top, so
   // its words keep their places; the colors of its button only change with the bar's class (over dark sections).
   let barH = 0, passedBox = [], colorKey = '', colors = null;
@@ -379,15 +379,19 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   };
   const box = (el, y) => { const r = el.getBoundingClientRect(), c = getComputedStyle(el); return { x: r.left, y: r.top + y, w: r.width, h: r.height, f: parseFloat(c.fontSize), pad: parseFloat(c.paddingLeft), r: parseFloat(c.borderTopLeftRadius), bg: c.backgroundColor, fg: c.color }; };
   const setup = () => {
-    if (fly) fly.remove();
-    fly = null;
+    if (rail) rail.remove();
+    fly = rail = pin = null;
     if (!hero) { bar.classList.remove('cta-seen'); return; }
-    home = hero.closest('section') || document.body;
-    if (getComputedStyle(home).position === 'static') home.style.position = 'relative';
     hero.classList.add('glide-src');
     fly = hero.cloneNode(true);
     fly.classList.add('cta-fly'); fly.classList.remove('glide-src', 'attn'); fly.setAttribute('aria-hidden', 'true'); fly.tabIndex = -1; fly.style.visibility = 'hidden';
-    home.append(fly);
+    // The copy's way up is the browser's own: it rides in a sticky box on a rail from the page's button down to the
+    // page's end, so it scrolls with the page and stops at the bar's line in the scroll itself, in step with the finger
+    // also in a fast fling (Safari scrolls apart from the page's script; a copy moved by the script trailed and jumped).
+    // The script only shrinks it and slides it sideways.
+    rail = document.createElement('div'); rail.className = 'glide-rail'; rail.setAttribute('aria-hidden', 'true');
+    pin = document.createElement('div'); pin.className = 'glide-pin';
+    pin.append(fly); rail.append(pin); document.body.append(rail);
   };
   // GitHub sits in the Download button's place while that is away (on its way in, or stepped aside) and slides back
   // as it comes. On narrow phones it is already there (absolute) and fades out under the button instead.
@@ -406,10 +410,13 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     if (!hero) { ghPos(); return; }
     S = box(hero, scrollY); // in the page
     const b = bar.getBoundingClientRect(); T = box(slot, -b.top); // in the bar, once it is stuck at the top
-    const o = home.getBoundingClientRect(); O = { x: o.left, y: o.top + scrollY };
     barH = bar.offsetHeight; colorKey = '';
     passedBox = passed.map(el => { const r = el.getBoundingClientRect(), dx = el === gh ? ghX : 0; return { el, left: r.left - dx, right: r.right - dx, top: r.top - b.top, bottom: r.bottom - b.top, width: r.width, height: r.height }; });
     cy = T.y + T.h / 2;
+    // The rail starts at the page's button and ends at the page's end; its box sticks with its middle on the bar's line.
+    rail.style.top = '0px'; const off = rail.getBoundingClientRect().top + scrollY;
+    rail.style.top = (S.y - off) + 'px'; rail.style.height = Math.max(S.h, document.documentElement.scrollHeight - S.y) + 'px';
+    pin.style.top = (cy - S.h / 2) + 'px'; pin.style.height = S.h + 'px';
     s1 = S.y + S.h / 2 - cy; // the scroll at which the page's button reaches the bar's line
     anchor = S.w > T.w ? Math.min(1, Math.max(0, (T.x - S.x) / (S.w - T.w))) : 0; // shrink toward the side the slot is on
     dist = Math.min(280, Math.max(140, Math.abs(T.x - (S.x + (S.w - T.w) * anchor)) * .8));
@@ -431,15 +438,22 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     const w = lerp(S.w, T.w, k), h = lerp(S.h, T.h, k);
     const x = lerp(S.x + (S.w - w) * anchor, T.x, p);
     const flying = (k > 0 || p > .001) && !landed;
-    // Before the bar's line the copy sits in the page (absolute: it scrolls with the page itself), after it in the bar (fixed).
-    const top = back ? lerp(S.y + (S.h - h) / 2 - y, cy - h / 2, p) : pinned ? cy - h / 2 : S.y + (S.h - h) / 2 - y;
+    // Up and down is the sticky box's (the scroll itself, see setup); only the way home from a finished page load flies
+    // by script, from the bar's line to the page's spot.
+    const mid = Math.max(S.y + S.h / 2 - y, cy), at = back ? lerp(S.y + S.h / 2 - y, cy, p) : mid, top = at - h / 2;
+    const dy = (at - mid).toFixed(2);
+    // A store badge is a picture: it shrinks as a whole (scale, nothing to lay out); a button gets the bar button's
+    // size, padding and short label.
+    const badge = fly.classList.contains('is-badge');
     if (flying) put(fly, {
-      visibility: 'visible', position: pinned ? 'fixed' : 'absolute',
-      width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
+      visibility: 'visible',
+      ...(badge ? { width: S.w + 'px', height: S.h + 'px', transform: `translate(${x}px, ${dy}px) scale(${(w / S.w).toFixed(4)})` } : {
+        width: w + 'px', height: h + 'px', fontSize: lerp(S.f, T.f, k) + 'px', paddingLeft: lerp(S.pad, T.pad, k) + 'px', paddingRight: lerp(S.pad, T.pad, k) + 'px', borderRadius: lerp(S.r, T.r, k) + 'px',
+        transform: `translate(${x}px, ${dy}px)`
+      }),
       // the bar's colors and its short label once the copy is about the bar button's size
       // (read live: the bar changes color over dark sections)
-      ...(k > .5 ? barColors() : { background: S.bg, color: S.fg }),
-      transform: pinned ? `translate(${x}px, ${top}px)` : `translate(${x - O.x}px, ${top + y - O.y}px)`
+      ...(k > .5 ? barColors() : { background: S.bg, color: S.fg })
     });
     else put(fly, { visibility: 'hidden' });
     const short = w < S.w - 2; // the long label only while the copy still has its full width

@@ -29,7 +29,13 @@
   const parts = barLogo ? [['[data-mark]', '.logo img', false], ['[data-word]', '.logo span', true]].map(([from, to, text]) => ({ from: document.querySelector(from), to: bar.querySelector(to), text })).filter(x => x.from && x.to) : [];
   if (parts.length) {
     for (const x of parts) { x.fw = x.from.cloneNode(true); x.fw.removeAttribute('data-mark'); x.fw.removeAttribute('data-word'); x.fw.classList.add('fw'); const ca = x.fw.querySelector('[data-arc]'), cd = x.fw.querySelector('[data-dot]'); if (ca) { ca.style.strokeDasharray = ''; ca.style.strokeDashoffset = ''; } if (cd) { cd.setAttribute('cx', 150); cd.setAttribute('cy', 213); } // the flying copy is always the finished logo
-    x.fw.setAttribute('aria-hidden', 'true'); document.body.append(x.fw); }
+    x.fw.setAttribute('aria-hidden', 'true');
+    // Its way up is the browser's own: a sticky box on a rail from the page's logo to the page's end, so the scroll itself
+    // carries it and stops it at the bar's line, in step with the finger also in a fast fling (a copy moved by the
+    // script trailed and jumped there). The script only shrinks it and slides it sideways.
+    x.rail = document.createElement('div'); x.rail.className = 'fw-rail'; x.rail.setAttribute('aria-hidden', 'true');
+    x.pin = document.createElement('div'); x.pin.className = 'fw-pin';
+    x.pin.append(x.fw); x.rail.append(x.pin); document.body.append(x.rail); }
     let p = 0, goal = 0, raf = 0, dist = 1;
     const ls = cs => parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize) || 0;
     const measure = () => {
@@ -38,6 +44,11 @@
         x.S = { x: s.left, y: s.top + scrollY + s.height / 2, w: s.width, h: s.height };
         x.T = { x: t.left, y: t.top + t.height / 2, w: t.width, h: t.height };
         if (x.text) { const a = getComputedStyle(x.from), b = getComputedStyle(x.to); x.S.f = parseFloat(a.fontSize); x.T.f = parseFloat(b.fontSize); x.S.ls = ls(a); x.T.ls = ls(b); }
+        // The rail starts at the page's logo; its box sticks with its middle on the bar's logo line.
+        const top = x.S.y - x.S.h / 2;
+        x.rail.style.top = '0px'; const off = x.rail.getBoundingClientRect().top + scrollY;
+        x.rail.style.top = (top - off) + 'px'; x.rail.style.height = Math.max(x.S.h, document.documentElement.scrollHeight - top) + 'px';
+        x.pin.style.top = (x.T.y - x.S.h / 2) + 'px'; x.pin.style.height = x.S.h + 'px';
       }
       dist = Math.max(1, parts[0].S.y - parts[0].T.y); window.tdLogoEnd = dist; update();
     };
@@ -47,7 +58,7 @@
         const { S, T, fw } = x;
         if (x.text) { fw.style.fontSize = m(S.f, T.f) + 'px'; fw.style.letterSpacing = m(S.ls, T.ls) + 'em'; }
         else { fw.style.width = m(S.w, T.w) + 'px'; fw.style.height = m(S.h, T.h) + 'px'; }
-        fw.style.transform = `translate(${m(S.x, T.x)}px, ${m(S.y, T.y)}px) translateY(-50%)`;
+        fw.style.transform = `translateX(${m(S.x, T.x)}px)`; // up and down: the sticky box (above)
         fw.style.visibility = landed || home ? 'hidden' : 'visible';
         x.from.style.visibility = home ? '' : 'hidden';
       }
