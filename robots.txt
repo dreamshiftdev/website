@@ -1,4 +1,24 @@
+# Search engines and AI assistants are welcome on every page.
+# For agents: a short index of the site is at https://taskdesk.dev/llms.txt,
+# the full text of the docs at https://taskdesk.dev/llms-full.txt.
 User-agent: *
+Allow: /
+
+# AI crawlers and assistants, named so that a default block elsewhere never applies here.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://taskdesk.dev/sitemap.xml

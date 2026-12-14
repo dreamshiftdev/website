@@ -7,6 +7,8 @@ Source code: https://github.com/taskdeskdev/taskdesk
 ## Pages
 
 - [Taskdesk](https://taskdesk.dev/): Runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. Web, desktop and phone apps.
+- [FAQ](https://taskdesk.dev/faq.html): Short answers: what Taskdesk is, what it costs, which agents and models it runs, setup, security and privacy.
+- [Downloads](https://taskdesk.dev/download.html): The desktop app for macOS, Windows and Linux, the iPhone and Android apps, and the one-line server install.
 - [Bots](https://taskdesk.dev/bots.html): Standing agents with a job that does not end: a schedule, a level, a budget and a team.
 - [Bot templates](https://taskdesk.dev/bots/templates/): Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.
 - [Security & Updates Bot template](https://taskdesk.dev/bots/templates/security-updates.html): A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.
@@ -66,5 +68,6 @@ Source code: https://github.com/taskdeskdev/taskdesk
 
 ## Optional
 
+- [All docs in one file](https://taskdesk.dev/llms-full.txt): the full text of every page above
 - [All docs on GitHub](https://github.com/taskdeskdev/taskdesk/tree/master/docs): the full docs folder, including developer notes
 - [Releases](https://github.com/taskdeskdev/taskdesk/releases): desktop app downloads and release notes

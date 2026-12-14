@@ -33,6 +33,8 @@ Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https
 - [iphone.md](iphone.html): build the iPhone and iPad app with your own Apple ID, pair it, push (optional)
 - [android.md](android.html): the Android app (Google Play coming soon, internal test until then): build it, pair it, push
 - [logins.md](logins.html): website logins, payment cards and SMS codes for agents
+- [secrets.md](secrets.html): the Keys page: API keys, tokens and provider keys for programs and agents
+- [phone-setup.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/phone-setup.md): set Taskdesk up from the phone app alone, without the desktop app
 - [bots.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md), [whatsapp.md](whatsapp.html), [todos.md](todos.html)
 - [webhooks.md](webhooks.html): incoming webhooks: per-person secret URLs that start a task (or optionally reply to one) from CI, alerts, or forms
 - [channels.md](messengers.html): the assistant's own bot or mailbox in Telegram, Slack, Discord or email, next to WhatsApp: how to connect each one, who may write to it, privacy
@@ -50,6 +52,9 @@ Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https
 - [design-system.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/design-system.md): the design system: tokens, shared parts, the gallery `#/design` and the checks (lint, audit, screenshots)
 - [ui.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/ui.md): the UI rules for the web, desktop and phone apps: buttons, form controls, colors, type sizes, screenshots in PRs
 - [session-reattach.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/session-reattach.md): the design that keeps agent sessions on a shared server running through a deploy, and its trade-offs
+- [local-callers.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/local-callers.md): how the API tells the person from an agent on a single-user install
+- [setup-flow.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/setup-flow.md): the setup flow, generated from `web/setupflow.ts` (do not edit by hand)
+- [release-round.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/release-round.md): how a release round goes, step by step
 - [onboarding-research.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/onboarding-research.md): what the setup checklist takes from other tools' onboarding
 - [RELEASING.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/RELEASING.md): versions, update channels, releases
 - [maintainers/](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers): for the people who build and release Taskdesk: the Android app's plan and Play release ([android.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/android.md)), TestFlight and the App Store ([iphone.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md)), the voice model tests ([voice-transcription.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md)), why agents use Chrome DevTools ([chrome.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/chrome.md))

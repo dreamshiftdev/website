@@ -12,6 +12,9 @@
 <meta property="og:description" content="Set up Ubuntu in WSL, run the Taskdesk server and open it in your Windows browser, with the checks passing.">
 <meta property="og:url" content="https://taskdesk.dev/docs/windows-wsl.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Develop Taskdesk on Windows","description":"Set up Ubuntu in WSL, run the Taskdesk server and open it in your Windows browser, with the checks passing.","url":"https://taskdesk.dev/docs/windows-wsl.html","mainEntityOfPage":"https://taskdesk.dev/docs/windows-wsl.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Develop Taskdesk on Windows","item":"https://taskdesk.dev/docs/windows-wsl.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -54,9 +57,9 @@ sudo apt install -y git jq build-essential
 <p><code>build-essential</code> is needed because <code>pnpm install</code> builds <code>node-pty</code> from source (it has no ready-made build for Linux). One of the tests needs <code>jq</code>.</p>
 <p>Install nvm as <a href="https://github.com/nvm-sh/nvm#installing-and-updating">its README</a> says, then close and open the terminal again.</p>
 <h2 id="3-get-the-code">3. Get the code</h2>
-<p>Fork the repository on GitHub, then:</p>
-<pre><code class="language-bash">git clone https://github.com/&lt;your-name&gt;/taskdesk &amp;&amp; cd taskdesk
-git remote add upstream https://github.com/taskdeskdev/taskdesk
+<p>Clone the repository itself; no fork needed to run or try Taskdesk. Only to send a pull request, fork it later and add
+your fork as a second remote (CONTRIBUTING.md).</p>
+<pre><code class="language-bash">git clone https://github.com/taskdeskdev/taskdesk &amp;&amp; cd taskdesk
 nvm install        # the Node version in .nvmrc
 node -v            # must be 22.18 or newer
 corepack enable    # pnpm, in the version package.json names
@@ -93,13 +96,13 @@ pnpm test          # a minute or two
 </code></pre>
 <p>CI runs both on every pull request. A test that fails before you changed anything is a setup problem, not your change: search the issues for its name.</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/windows-wsl.md">docs/windows-wsl.md</a> on GitHub. Plain text: <a href="windows-wsl.md">windows-wsl.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/windows-wsl.md">docs/windows-wsl.md</a> on GitHub. Plain text: <a href="windows-wsl.md">windows-wsl.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

@@ -12,6 +12,9 @@
 <meta property="og:description" content="Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.">
 <meta property="og:url" content="https://taskdesk.dev/docs/overview.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Overview and concepts","description":"Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.","url":"https://taskdesk.dev/docs/overview.html","mainEntityOfPage":"https://taskdesk.dev/docs/overview.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Overview and concepts","item":"https://taskdesk.dev/docs/overview.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -71,6 +74,8 @@
 <li><a href="iphone.html">iphone.md</a>: build the iPhone and iPad app with your own Apple ID, pair it, push (optional)</li>
 <li><a href="android.html">android.md</a>: the Android app (Google Play coming soon, internal test until then): build it, pair it, push</li>
 <li><a href="logins.html">logins.md</a>: website logins, payment cards and SMS codes for agents</li>
+<li><a href="secrets.html">secrets.md</a>: the Keys page: API keys, tokens and provider keys for programs and agents</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/phone-setup.md">phone-setup.md</a>: set Taskdesk up from the phone app alone, without the desktop app</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/bots.md">bots.md</a>, <a href="whatsapp.html">whatsapp.md</a>, <a href="todos.html">todos.md</a></li>
 <li><a href="webhooks.html">webhooks.md</a>: incoming webhooks: per-person secret URLs that start a task (or optionally reply to one) from CI, alerts, or forms</li>
 <li><a href="messengers.html">channels.md</a>: the assistant's own bot or mailbox in Telegram, Slack, Discord or email, next to WhatsApp: how to connect each one, who may write to it, privacy</li>
@@ -88,6 +93,9 @@
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/design-system.md">design-system.md</a>: the design system: tokens, shared parts, the gallery <code>#/design</code> and the checks (lint, audit, screenshots)</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/ui.md">ui.md</a>: the UI rules for the web, desktop and phone apps: buttons, form controls, colors, type sizes, screenshots in PRs</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/session-reattach.md">session-reattach.md</a>: the design that keeps agent sessions on a shared server running through a deploy, and its trade-offs</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/local-callers.md">local-callers.md</a>: how the API tells the person from an agent on a single-user install</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/setup-flow.md">setup-flow.md</a>: the setup flow, generated from <code>web/setupflow.ts</code> (do not edit by hand)</li>
+<li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/release-round.md">release-round.md</a>: how a release round goes, step by step</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/onboarding-research.md">onboarding-research.md</a>: what the setup checklist takes from other tools' onboarding</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/RELEASING.md">RELEASING.md</a>: versions, update channels, releases</li>
 <li><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers">maintainers/</a>: for the people who build and release Taskdesk: the Android app's plan and Play release (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/android.md">android.md</a>), TestFlight and the App Store (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md">iphone.md</a>), the voice model tests (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md">voice-transcription.md</a>), why agents use Chrome DevTools (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/chrome.md">chrome.md</a>)</li>
@@ -95,13 +103,13 @@
 <li><a href="contributing.html">CONTRIBUTING.md</a>, <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md">SECURITY.md</a></li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/README.md">docs/README.md</a> on GitHub. Plain text: <a href="overview.md">overview.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/README.md">docs/README.md</a> on GitHub. Plain text: <a href="overview.md">overview.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

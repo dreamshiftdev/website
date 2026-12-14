@@ -12,6 +12,9 @@
 <meta property="og:description" content="Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.">
 <meta property="og:url" content="https://taskdesk.dev/docs/self-host.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run Taskdesk on your own server","description":"Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.","url":"https://taskdesk.dev/docs/self-host.html","mainEntityOfPage":"https://taskdesk.dev/docs/self-host.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Run Taskdesk on your own server","item":"https://taskdesk.dev/docs/self-host.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -136,11 +139,12 @@ GitHub for your repos, the server browser for sign-ins, passwords, the phone app
 App by default; for production, register your own app first and set it in Settings › Connectors › GitHub
 (<a href="github-app.html">github-app.md</a>).</p>
 <p>A code is good for one device for 30 minutes. Every SSH login shows a fresh one until your first device is connected, and
-<code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Places › Taskdesk network in the app (C a computer, P a
+<code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Environments › Taskdesk network in the app (C a computer, P a
 phone). Someone else connects as their own person:
 <code>sudo /srv/taskdesk/app/scripts/add-person.sh &lt;id&gt; --login &lt;id&gt;@taskdesk.invalid</code>, then <code>sudo taskdesk-join &lt;id&gt;</code>
-(<a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Several people"). An admin can also do this in the app: Settings › People (name, and on a
-Tailscale server their login) shows the invite link at the end.</p>
+(<a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
+Tailscale server their login) shows the invite link at the end; the ⋯ menu of a person's row there changes their role
+or removes them from the server (<code>scripts/remove-person.sh</code> by hand).</p>
 <p>Watching the install: the same SSH, <code>tail -f /var/log/taskdesk-bootstrap.log</code>.</p>
 <h2 id="without-ssh">Without SSH</h2>
 <p>The recommended way: no SSH at all. You watch the install live and connect from a page on your side.</p>
@@ -174,7 +178,7 @@ Tailscale server their login) shows the invite link at the end.</p>
 3. At the end the invite link appears there. The desktop app asks once, naming the server's address and network name
    ("Connect to h.example.com?"); the website's page (<code>https://taskdesk.dev/setup/#tdc1_…</code>, the token only after <code>#</code>) shows
    it as text, a QR code and an "Open in the desktop app" link; the code is for a computer (a phone gets its own code
-   there afterwards: Settings › Taskdesk network › Add a phone). Until your first device is connected, the
+   there afterwards: Settings › Environments › Taskdesk network › Add a phone). Until your first device is connected, the
    server puts a fresh code there before the last one runs out (<code>taskdesk-claim.timer</code>, every 2 minutes).</p>
 <p>How it works and what it keeps:</p>
 <ul>
@@ -337,7 +341,7 @@ days; after many reinstalls on one IP the install takes <code>&lt;the IP&gt;.nip
 <code>… | sudo TASKDESK_MESH_HOST=203.0.113.7.nip.io bash</code>.</p>
 <h2 id="with-tailscale-instead">With Tailscale instead</h2>
 <p>If you already use Tailscale, the server can live on your tailnet instead: generate an auth key at
-<a href="https://login.tailscale.com/admin/settings/keys">Tailscale › Settings › Keys</a> ("Pre-approved" on, "Reusable" and
+<a href="https://login.tailscale.com/admin/settings/keys">Tailscale › Settings › Passwords and keys › Keys</a> ("Pre-approved" on, "Reusable" and
 "Ephemeral" off, no tags) and put <code>TASKDESK_NETWORK=tailscale</code> and <code>TS_AUTHKEY=tskey-auth-…</code> into the user data's env
 lines (or <code>curl -fsSL https://taskdesk.dev/install.sh | sudo TS_AUTHKEY=tskey-auth-… bash</code>; with
 <code>TASKDESK_NETWORK=tailscale</code> and no key, in a terminal, it prints a sign-in link). The web UI is then at
@@ -364,7 +368,7 @@ server keeps the network it was set up with; both can run side by side
 <li><strong>Updates come by themselves.</strong> A timer checks every 5 minutes and installs the newest version of your channel
   (stable: releases, beta: tested builds a few days before a release, edge: every merge). A new version that restarts the service is bundled: while tasks work, at most one
   restart every 45 minutes (also for a deploy run by hand; Update now goes at once); working tasks resume after the restart. An admin changes it in the app, no root shell:
-  Settings › Care › Server updates (Update now, ⇧U; the channel; pause). Agents can do the same through
+  Settings › Maintenance › Server updates (Update now, ⇧U; the channel; pause). Agents can do the same through
   <code>POST /api/server-update</code>. By hand: <code>sudo /opt/taskdesk-deploy/scripts/update-server.sh</code>.</li>
 <li><strong>Check:</strong> <code>sudo /srv/taskdesk/app/scripts/doctor-server.sh</code>.</li>
 <li><strong>Backups, memory limits, quiet reboots:</strong> <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Optional server scripts".</li>
@@ -401,13 +405,13 @@ the timer off.</p>
 </ul>
 <p>Every step by hand, with all options: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

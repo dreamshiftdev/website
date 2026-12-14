@@ -12,6 +12,9 @@
 <meta property="og:description" content="How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.">
 <meta property="og:url" content="https://taskdesk.dev/docs/android.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Android app","description":"How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.","url":"https://taskdesk.dev/docs/android.html","mainEntityOfPage":"https://taskdesk.dev/docs/android.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Android app","item":"https://taskdesk.dev/docs/android.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -75,7 +78,7 @@ Taskdesk network ⇧I shows the phone invite link instead, below). With
 push: set the four <code>taskdesk.fcm.*</code> values (android/gradle.properties says where) and the server's
 <code>TASKDESK_SECRET_FCM_KEY</code>.</p>
 <h2 id="the-taskdesk-network-no-tailscale-on-the-phone">The Taskdesk network (no Tailscale on the phone)</h2>
-<p>A server that runs its own network (docs/mesh.md) pairs the phone with the code of Settings › Places › Taskdesk network › Add a
+<p>A server that runs its own network (docs/mesh.md) pairs the phone with the code of Settings › Environments › Taskdesk network › Add a
 phone: <code>taskdesk://join?control=…&amp;target=&lt;name&gt;:5272&amp;key=…&amp;token=…</code>, scanned or pasted on the pairing screen (or opened
 as a link). The app then needs neither the Tailscale app nor a VPN.</p>
 <ul>
@@ -107,7 +110,7 @@ as a link). The app then needs neither the Tailscale app nor a VPN.</p>
   <code>ConnectionRulesTest</code> (every case of <code>web/connection.cases.json</code>, the send keys).</li>
 </ul>
 <h2 id="connectors-that-ask-you">Connectors that ask you</h2>
-<p>Settings › Protected › Connectors that ask you lists the person's connectors at the level "Asks you" and approves their
+<p>Settings › Connectors › Connectors that ask you lists the person's connectors at the level "Asks you" and approves their
 requests with the fingerprint or face. Nothing is added there: every connector, Google and Microsoft too, is added in
 Taskdesk › Connectors, and its sign-in stays on the server. A Google or Microsoft account added on the phone earlier
 (its refresh token in the Android Keystore) keeps working until 2027-06-30 (<code>PHONE_ACCOUNTS_UNTIL</code>, server/vault.ts):
@@ -129,13 +132,13 @@ the server" moves it to the server under the same name, at "Asks you".</p>
 <li>The app links the privacy policy (pairing screen and the list's ⋮ menu, <code>ui/Privacy.kt</code>), as Play requires.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/android.md">docs/android.md</a> on GitHub. Plain text: <a href="android.md">android.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/android.md">docs/android.md</a> on GitHub. Plain text: <a href="android.md">android.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

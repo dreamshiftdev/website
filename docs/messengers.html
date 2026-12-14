@@ -12,6 +12,9 @@
 <meta property="og:description" content="Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.">
 <meta property="og:url" content="https://taskdesk.dev/docs/messengers.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Messengers","description":"Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.","url":"https://taskdesk.dev/docs/messengers.html","mainEntityOfPage":"https://taskdesk.dev/docs/messengers.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Messengers","item":"https://taskdesk.dev/docs/messengers.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -41,7 +44,7 @@
     <article class="doc-body">
 <h1 id="messengers">Messengers</h1>
 <p>Your Taskdesk agent can be your assistant in a chat app. There is one assistant chat (the Personal Assistant under Bots); every messenger you link talks to that same chat. You write, send a voice note, a photo or a file, and the agent answers in the messenger you wrote from last.</p>
-<p>These are the personal assistant's own channels: it has the bot, the number or the mailbox for itself, and only you and the people you allow write with it there. They are grouped under <strong>Settings › Personal assistant</strong>. Your own accounts (your mail, your Slack), where agents read what other people send you and write drafts, are a different thing: the Inbox (docs/inbox.md), set up in <strong>Inbox › Channels and style</strong>.</p>
+<p>These are the personal assistant's own channels: it has the bot, the number or the mailbox for itself, and only you and the people you allow write with it there. They are grouped under <strong>Settings › Chat apps</strong>. Your own accounts (your mail, your Slack), where agents read what other people send you and write drafts, are a different thing: the Inbox (docs/inbox.md), set up in <strong>Inbox › Channels and style</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -87,7 +90,7 @@
 <h3 id="set-it-up">Set it up</h3>
 <ol>
 <li>In Telegram, open <a href="https://t.me/BotFather">@BotFather</a>, send <code>/newbot</code>, give it a name and a username that ends in <code>bot</code>. BotFather answers with a token like <code>123456789:AA…</code>.</li>
-<li>In Taskdesk: Settings › Personal assistant › Telegram (⌘K › "Add Telegram"). Paste the token, click <strong>Connect</strong>.</li>
+<li>In Taskdesk: Settings › Chat apps › Telegram (⌘K › "Add Telegram"). Paste the token, click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Telegram</strong>. Open the link on the device with Telegram and tap <strong>Start</strong> (or send the code <code>TD-…</code> to your bot). The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to your bot.</p>
@@ -120,7 +123,7 @@
 </ul>
 <h3 id="set-it-up_1">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Personal assistant › Slack (⌘K › "Add Slack"). Click <strong>Create the Taskdesk app</strong>: Slack opens with Taskdesk's app manifest. Pick your workspace, then <strong>Next</strong> and <strong>Create</strong>.</li>
+<li>In Taskdesk: Settings › Chat apps › Slack (⌘K › "Add Slack"). Click <strong>Create the Taskdesk app</strong>: Slack opens with Taskdesk's app manifest. Pick your workspace, then <strong>Next</strong> and <strong>Create</strong>.</li>
 <li>In the app's settings: Basic Information › App-Level Tokens › <strong>Generate Token and Scopes</strong>. Any name, add the scope <code>connections:write</code>, <strong>Generate</strong>. Paste the <code>xapp-…</code> token into Taskdesk.</li>
 <li>Install App › <strong>Install to <your workspace></strong> › <strong>Allow</strong>. Paste the Bot User OAuth Token (<code>xoxb-…</code>) into Taskdesk and click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Slack</strong>. Open the app's direct message (the link on the page) and send it the code <code>TD-…</code>. The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
@@ -153,7 +156,7 @@
 </ul>
 <h3 id="set-it-up_2">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Personal assistant › Discord (⌘K › "Add Discord"). Open the <strong>Discord developer portal</strong> (the link on the page) and make a <strong>New Application</strong> (any name).</li>
+<li>In Taskdesk: Settings › Chat apps › Discord (⌘K › "Add Discord"). Open the <strong>Discord developer portal</strong> (the link on the page) and make a <strong>New Application</strong> (any name).</li>
 <li>Bot › turn off <strong>Public Bot</strong> (so nobody else can add your bot to their server), then <strong>Reset Token</strong> › Copy. Paste the token into Taskdesk and click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Discord</strong>. Use the link on the page to add the bot to one of your servers, then open the bot's direct message (Direct Messages, or click the bot in the server's member list) and send it the code <code>TD-…</code>. The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
@@ -184,7 +187,7 @@
 </ul>
 <h3 id="set-it-up_3">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Personal assistant › Email (⌘K › "Add Email"). Type the mailbox address and paste the app password. For another provider also type its IMAP and SMTP server (<code>host</code> or <code>host:port</code>; servers on the server's own network are refused, and without TLS from the start the server must offer STARTTLS). Click <strong>Connect</strong>: Taskdesk signs in to both servers first and says what is wrong if one refuses.</li>
+<li>In Taskdesk: Settings › Chat apps › Email (⌘K › "Add Email"). Type the mailbox address and paste the app password. For another provider also type its IMAP and SMTP server (<code>host</code> or <code>host:port</code>; servers on the server's own network are refused, and without TLS from the start the server must offer STARTTLS). Click <strong>Connect</strong>: Taskdesk signs in to both servers first and says what is wrong if one refuses.</li>
 <li>Click <strong>Link my address</strong>. From your own address, write a mail to the agent's mailbox with the code <code>TD-…</code> as the subject or the text (the page's link opens it). The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to the agent's mailbox, or answer its mails.</p>
@@ -206,19 +209,19 @@
 </ul>
 <h2 id="how-it-works-for-developers">How it works (for developers)</h2>
 <ul>
-<li><code>server/channels.ts</code> is the core: the one chat per person (<code>&lt;data&gt;/assistant/&lt;person&gt;.json</code>: its task, the messenger it answers on, the last message number), cards as numbered text (<code>cardAsk</code>, <code>cardDone</code>, <code>outgoingMd</code>), typed or tapped numbers as picks (<code>routeReply</code>), commands, link codes (<code>linkCode</code>, <code>claimCode</code>), the dispatcher that sends the chat's new events to the messenger (<code>startChannels</code>).</li>
+<li><code>server/channels.ts</code> is the core: the one chat per person (<code>&lt;data&gt;/assistant/&lt;person&gt;.json</code>: its task, the messenger it answers on, the last message number), cards as numbered text (<code>cardAsk</code>, <code>cardDone</code>, <code>outgoingMd</code>), typed or tapped numbers as picks (<code>routeReply</code>), a GitHub card (<code>/api/bug-reports/offer</code>, <code>isDraftCard</code>) says to answer 1 to send it, commands, link codes (<code>linkCode</code>, <code>claimCode</code>), the dispatcher that sends the chat's new events to the messenger (<code>startChannels</code>).</li>
 <li>Each messenger is an adapter (<code>Channel</code>: <code>send</code>, <code>typing</code>, <code>react</code>, <code>format</code>, <code>maxLen</code>, <code>buttons</code>) that calls <code>inbound()</code> for every message it lets in. WhatsApp is <code>server/whatsapp.ts</code>, Telegram <code>server/telegram.ts</code> (plain <code>fetch</code> to the Bot API, no library), Slack <code>server/slack.ts</code> (the Web API with plain <code>fetch</code>, Socket Mode over Node's own WebSocket, the app made from <code>SLACK_MANIFEST</code>), Discord <code>server/discord.ts</code> (the REST API with plain <code>fetch</code>, the Gateway over Node's own WebSocket with resume, slash commands registered for direct messages), Email <code>server/email.ts</code> (IMAP with <code>imapflow</code>, SMTP with <code>nodemailer</code>, mails read with <code>mailparser</code>).</li>
 <li>The API: <code>GET /api/chat</code> (which messengers, which are linked), <code>POST /api/chat/send|react|new</code> for the agent; <code>GET /api/channels/&lt;id&gt;</code> and <code>POST /api/channels/&lt;id&gt;/setup|link|allow|unlink</code> for the Settings page (<code>server/routes/channels.ts</code>, <code>web/Messenger.tsx</code>).</li>
 <li>Tests: <code>server/telegram.test.ts</code> runs the adapter against a fake Bot API (<code>TASKDESK_TELEGRAM_API</code>), <code>server/slack.test.ts</code> against a fake Slack with a Socket Mode WebSocket (<code>TASKDESK_SLACK_API</code>), <code>server/discord.test.ts</code> against a fake Discord REST API and Gateway (<code>TASKDESK_DISCORD_API</code>, <code>TASKDESK_DISCORD_GATEWAY</code>), <code>server/channels.test.ts</code> the core with a fake messenger.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/channels.md">docs/channels.md</a> on GitHub. Plain text: <a href="messengers.md">messengers.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/channels.md">docs/channels.md</a> on GitHub. Plain text: <a href="messengers.md">messengers.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

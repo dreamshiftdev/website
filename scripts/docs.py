@@ -5,7 +5,7 @@
 #   python3 scripts/docs.py --app ~/Source/taskdesk      (a checkout of taskdeskdev/taskdesk, its master branch)
 #
 # Needs Python 3 with the markdown package (pip install markdown).
-import argparse, datetime, html, pathlib, re, subprocess, sys
+import argparse, datetime, html, json, pathlib, re, subprocess, sys
 
 import markdown
 
@@ -16,6 +16,8 @@ root = pathlib.Path(__file__).resolve().parent.parent
 # The site's own pages, for sitemap.xml and llms.txt: path, title, one line.
 PAGES = [
     ('', 'Taskdesk', 'Runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. Web, desktop and phone apps.'),
+    ('faq.html', 'FAQ', 'Short answers: what Taskdesk is, what it costs, which agents and models it runs, setup, security and privacy.'),
+    ('download.html', 'Downloads', 'The desktop app for macOS, Windows and Linux, the iPhone and Android apps, and the one-line server install.'),
     ('bots.html', 'Bots', 'Standing agents with a job that does not end: a schedule, a level, a budget and a team.'),
     ('bots/templates/', 'Bot templates', 'Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.'),
     ('bots/templates/security-updates.html', 'Security & Updates Bot template', 'A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.'),
@@ -89,10 +91,27 @@ def _resolve(p):
     return out
 
 
-def page(title, desc, path, body, current=''):
+def ld(title, desc, path, date):
+    """Structured data for a docs page: the article and its place under Docs (search results show it as a breadcrumb)."""
+    url = f'{SITE}/{path}'
+    data = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'TechArticle', 'headline': title, 'description': desc, 'url': url, 'mainEntityOfPage': url,
+         'dateModified': date, 'inLanguage': 'en', 'image': f'{SITE}/film/poster.jpg',
+         'author': {'@type': 'Organization', 'name': 'Taskdesk', 'url': f'{SITE}/'},
+         'publisher': {'@type': 'Organization', 'name': 'Taskdesk', 'url': f'{SITE}/', 'logo': f'{SITE}/icon.png'},
+         'about': {'@type': 'SoftwareApplication', 'name': 'Taskdesk', 'url': f'{SITE}/'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Taskdesk', 'item': f'{SITE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Docs', 'item': f'{SITE}/docs/'},
+            {'@type': 'ListItem', 'position': 3, 'name': title, 'item': url}]}]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+
+
+def page(title, desc, path, body, current='', date=None):
     url = f'{SITE}/{path}'
     t = html.escape(title)
     d = html.escape(desc, quote=True)
+    data = ld(title, desc, path, date) if date else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -107,7 +126,9 @@ def page(title, desc, path, body, current=''):
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/icon.png">
-<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+{data}<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
 <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -138,7 +159,7 @@ def page(title, desc, path, body, current=''):
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
@@ -174,8 +195,9 @@ def main():
                 f'    <article class="doc-body">\n{body}\n    </article>\n'
                 f'    <p class="doc-meta">Updated {e["date"]}. Source: <a href="{src_link}">{e["src"]}</a> on GitHub. '
                 f'Plain text: <a href="{e["slug"]}.md">{e["slug"]}.md</a>.</p>')
-        (out / f'{e["slug"]}.html').write_text(page(e['title'], e['desc'], f'docs/{e["slug"]}.html', body))
+        (out / f'{e["slug"]}.html').write_text(page(e['title'], e['desc'], f'docs/{e["slug"]}.html', body, date=e['date']))
         (out / f'{e["slug"]}.md').write_text(md)
+        e['md'] = md
         keep |= {f'{e["slug"]}.html', f'{e["slug"]}.md'}
     for f in out.iterdir():
         if f.name not in keep:
@@ -198,7 +220,13 @@ def main():
     (out / 'index.html').write_text(page('Docs', 'Taskdesk documentation: install on your own server, Bots, memory, messengers, security and more.', 'docs/', hub, 'docs'))
 
     today = datetime.date.today().isoformat()
-    urls = [(f'{SITE}/{p}', today) for p, _, _ in PAGES] + [(f'{SITE}/docs/', today)]
+    def site_date(p):
+        # The page's last commit here (a page not committed yet: today), so lastmod means a real change.
+        f = p + 'index.html' if p == '' or p.endswith('/') else p
+        out = subprocess.run(['git', '-C', str(root), 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip()
+        return out or today
+    urls = [(f'{SITE}/{p}', today if p == 'changelog/' else site_date(p)) for p, _, _ in PAGES]
+    urls += [(f'{SITE}/docs/', max([e['date'] for e in entries] + [site_date('docs/')]))]
     urls += [(f'{SITE}/{p}', compare.CHECKED) for p, _, _ in COMPARE]
     urls += [(f'{SITE}/docs/{e["slug"]}.html', e['date']) for e in entries]
     sm = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
@@ -215,9 +243,16 @@ def main():
     llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in COMPARE]
     llms += ['', '## Docs', '']
     llms += [f'- [{e["title"]}]({SITE}/docs/{e["slug"]}.md): {e["desc"]}' for e in entries]
-    llms += ['', '## Optional', '', f'- [All docs on GitHub]({REPO}/tree/master/docs): the full docs folder, including developer notes',
+    llms += ['', '## Optional', '', f'- [All docs in one file]({SITE}/llms-full.txt): the full text of every page above', f'- [All docs on GitHub]({REPO}/tree/master/docs): the full docs folder, including developer notes',
              f'- [Releases]({REPO}/releases): desktop app downloads and release notes', '']
     (root / 'llms.txt').write_text('\n'.join(llms))
+
+    # llms-full.txt: every published docs page in one file, for agents that read a whole site in one request.
+    full = llms[:6] + ['This file holds the full text of every page in the Taskdesk docs. The short index is '
+                       f'{SITE}/llms.txt.', '']
+    for e in sorted(entries, key=lambda e: ORDER.index(e['slug']) if e['slug'] in ORDER else len(ORDER)):
+        full += ['', '---', '', f'Source: {SITE}/docs/{e["slug"]}.html (updated {e["date"]})', '', e['md'].strip(), '']
+    (root / 'llms-full.txt').write_text('\n'.join(full))
     print(f'{len(entries)} docs pages, {len(urls)} sitemap URLs')
 
 

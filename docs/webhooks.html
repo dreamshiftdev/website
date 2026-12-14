@@ -12,6 +12,9 @@
 <meta property="og:description" content="A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.">
 <meta property="og:url" content="https://taskdesk.dev/docs/webhooks.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Incoming webhooks","description":"A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.","url":"https://taskdesk.dev/docs/webhooks.html","mainEntityOfPage":"https://taskdesk.dev/docs/webhooks.html","dateModified":"2026-12-13","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Incoming webhooks","item":"https://taskdesk.dev/docs/webhooks.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -46,7 +49,7 @@
 <ul>
 <li><strong>Full agent rights:</strong> a webhook starts a task that runs with your full agent rights — it is as powerful as you are. Treat every webhook URL like a password and revoke it immediately if it leaks.</li>
 <li><strong>Untrusted payloads:</strong> payloads from public or external sources (issue titles, alert text, form submissions) can carry instructions aimed at the agent. Taskdesk frames incoming text as untrusted external input and attaches a task note naming the webhook, so the agent knows where the text came from, but only wire up sources you are comfortable letting trigger work.</li>
-<li><strong>Replying to existing tasks is off by default:</strong> each webhook has a <strong>May reply to existing tasks</strong> switch (<code>allowReply</code>), off by default, so a webhook cannot inject messages into unrelated active sessions unless you turn it on for that webhook.</li>
+<li><strong>Replying to existing tasks is off by default:</strong> each webhook has a <strong>May reply to existing tasks</strong> switch (<code>allowReply</code>), off by default, so a webhook cannot inject messages into unrelated active sessions unless you turn it on for that webhook. With it on, a delivery that names a link one of your open tasks produced goes into that task (below). Replies go in as Taskdesk, never as you, so they cannot answer a card.</li>
 <li><strong>Secret handling:</strong> tokens (<code>tdwh_…</code>, 256 bits of entropy) are shown once on creation, stored only as SHA-256 hashes in <code>&lt;DATA_DIR&gt;/webhooks.json</code> (mode <code>0600</code>), and verified in constant time. Only the person can create, change, or revoke webhooks — agents cannot.</li>
 </ul>
 <h2 id="create-a-webhook">Create a webhook</h2>
@@ -56,7 +59,7 @@
 <li>Click <strong>Create webhook</strong> and copy the one-time URL (or the ready-to-run <code>curl</code> command).</li>
 </ol>
 <h2 id="call-a-webhook">Call a webhook</h2>
-<p>Start a new task with JSON (<code>text</code> is required; <code>title</code>, <code>cwd</code>, and <code>source</code> are optional):</p>
+<p>Start a new task with JSON (<code>text</code> is required; <code>title</code>, <code>cwd</code>, and <code>source</code> are optional; <code>cwd</code> is ignored when the webhook has a default folder):</p>
 <pre><code class="language-bash">curl -X POST 'https://your-host.example/webhook/tdwh_...' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -78,10 +81,18 @@
   -H 'Content-Type: application/json' \
   -d '{&quot;taskId&quot;: &quot;task-id-here&quot;, &quot;text&quot;: &quot;Follow-up logs from retry #2&quot;}'
 </code></pre>
+<h3 id="deliveries-about-a-tasks-own-work-go-to-that-task">Deliveries about a task's own work go to that task</h3>
+<p>With <strong>May reply to existing tasks</strong> on, a delivery without <code>taskId</code> that names a link one of your open tasks produced goes into that task as a message instead of starting a new one. "Produced" means the task's agent printed the link: in a command's output (<code>gh pr create</code>, a deploy), its own text or its done card. So a review or a comment on the pull request a task opened, or an alert about the deploy it made, reaches the agent that knows the change.</p>
+<ul>
+<li>Taskdesk reads the <code>https://</code> links of the delivery's text (at most 50) and compares them exactly, without <code>#fragment</code> and letter case: <code>/pull/12</code> never matches <code>/pull/123</code>. A link that another link of the delivery extends (the repository of a pull request) does not count. Neither does who sent it: a GitHub delivery's text has no account page (below).</li>
+<li>Several tasks produced it: the most specific link first, then your newest open task. A side chat counts for its main task. Only your own tasks; archived and incognito tasks never.</li>
+<li>The message goes in as Taskdesk, not as you, framed as untrusted input like any webhook text, with the link it matched. It answers no card you have open.</li>
+<li>No task produced any of the links: a new task starts as before. A webhook without <strong>May reply to existing tasks</strong> works as before.</li>
+</ul>
 <h2 id="from-github-sentry-or-linear">From GitHub, Sentry or Linear</h2>
 <p>These services post their own JSON, without a <code>text</code> field. Paste the webhook URL into their webhook settings as it is; Taskdesk tells them apart by their event header (<code>X-GitHub-Event</code>, <code>Sentry-Hook-Resource</code>, <code>Linear-Event</code>):</p>
 <ul>
-<li>The task's title says what happened, for example <code>GitHub workflow_run completed: CI</code> or <code>Sentry issue created: TypeError …</code>. The text is the delivery's JSON (GitHub's API links left out, cut to 32,000 characters), framed as untrusted input like any other webhook text.</li>
+<li>The task's title says what happened, for example <code>GitHub workflow_run completed: CI</code> or <code>Sentry issue created: TypeError …</code>. The text is the delivery's JSON (GitHub's API links and account pages left out, cut to 32,000 characters), framed as untrusted input like any other webhook text.</li>
 <li>GitHub: either content type works (<code>application/json</code>, or the default <code>application/x-www-form-urlencoded</code>). GitHub's <code>ping</code>, sent when you add the hook, gets <code>200 OK</code> and starts no task.</li>
 <li>A redelivery (a timeout, a <code>5xx</code>, or <strong>Redeliver</strong> in GitHub) within 15 minutes gets the first answer again, with <code>Idempotent-Replay: true</code>, instead of starting a second task. Taskdesk matches it by the delivery's id (<code>X-GitHub-Delivery</code>, Sentry's <code>Request-ID</code>, <code>Linear-Delivery</code>). Any other caller can do the same with an <code>Idempotency-Key</code> header.</li>
 <li>Pick only the events you want a task for: every delivery starts a task, and the 10-per-minute limit below still holds. Deliveries over 64 KiB (a push with many commits, for example) are refused with <code>413</code>.</li>
@@ -107,7 +118,7 @@
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

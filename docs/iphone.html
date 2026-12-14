@@ -12,6 +12,9 @@
 <meta property="og:description" content="Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.">
 <meta property="og:url" content="https://taskdesk.dev/docs/iphone.html">
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"iPhone and iPad app","description":"Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.","url":"https://taskdesk.dev/docs/iphone.html","mainEntityOfPage":"https://taskdesk.dev/docs/iphone.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"iPhone and iPad app","item":"https://taskdesk.dev/docs/iphone.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -111,9 +114,9 @@ when the iPhone is unlocked and on the same Wi-Fi as the Mac.</p>
 <li><strong>Taskdesk on this Mac:</strong> the install pairs it (<code>TASKDESK_PAIR=local</code>, the default). Again later: <code>pnpm mobile:pair</code>
   shows a QR code; the app's first screen scans it with the camera (or the iPhone's Camera app opens the link).</li>
 <li><strong>Taskdesk on a server:</strong> install with <code>TASKDESK_PAIR=skip</code>, then open the web UI, press <code>⇧I</code> (or ⌘K → "Connect phone",
-  Settings › Phone app) and scan the QR code on the app's first screen, or tap "Open in the app" in Safari on the iPhone. "Enter the
+  Settings › Environments › Taskdesk network › Add a phone) and scan the QR code on the app's first screen, or tap "Open in the app" in Safari on the iPhone. "Enter the
   details instead" there takes address, port and token (or the pasted link) by hand.
-  On a server with the Taskdesk network, <code>⇧I</code> shows the phone invite link instead (the same as Settings › Places ›
+  On a server with the Taskdesk network, <code>⇧I</code> shows the phone invite link instead (the same as Settings › Environments ›
   Taskdesk network › Add a phone): one scan joins the network and pairs, no Tailscale on the iPhone. When the server
   runs Tailscale too, "Use Tailscale instead" there shows the Tailscale code.</li>
 </ul>
@@ -141,7 +144,7 @@ builds the app uses their own key.</p>
 The web UI and the Mac app can notify you too (⌘K → "Browser notifications: on").</p>
 <h2 id="optional-parts">Optional parts</h2>
 <ul>
-<li><strong>Connectors that ask you</strong> (Settings › Protected › Connectors that ask you): approve each task's use of a connector
+<li><strong>Connectors that ask you</strong> (Settings › Connectors › Connectors that ask you): approve each task's use of a connector
   at the level "Asks you" with Face ID. They are added in Taskdesk › Connectors; every sign-in stays on the server. A
   Google or Microsoft account added on the iPhone earlier keeps working until 2027-06-30 and asks to be signed in
   again on the server.</li>
@@ -164,19 +167,19 @@ The web UI and the Mac app can notify you too (⌘K → "Browser notifications: 
   open Xcode › Window › Devices once.</li>
 <li><strong>The app says "Offline":</strong> on Tailscale, it is off on the iPhone or on the Taskdesk machine, or they are in
   different tailnets. On the Taskdesk network: the server's relay (443/tcp) is not reachable from the phone's network,
-  or the phone was removed in Settings › Places › Taskdesk network; connect again with a new phone code (⇧I on the server).</li>
+  or the phone was removed in Settings › Environments › Taskdesk network; connect again with a new phone code (⇧I on the server).</li>
 <li><strong>The app stopped opening after a week:</strong> a free Apple ID signs for 7 days. Run <code>pnpm mobile:install</code> again.</li>
 <li><strong>Two Taskdesk apps on the iPhone:</strong> you installed under two bundle ids. Keep one <code>TASKDESK_BUNDLE_ID</code> and delete
   the other app.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>

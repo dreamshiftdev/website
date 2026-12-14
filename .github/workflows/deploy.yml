@@ -117,3 +117,14 @@ jobs:
       - if: steps.build.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
         id: retry
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # IndexNow: tell Bing, Yandex, Seznam and Naver (Bing also feeds ChatGPT search and Copilot) that the pages
+      # changed, so they crawl them within hours instead of weeks. Only after a push or a manual run (the 10-minute
+      # schedule changes only the changelog and stats), and never fails the deploy. The key file is at the site's root.
+      - if: steps.build.outputs.deploy == 'true' && github.event_name != 'schedule' && (steps.deployment.outcome == 'success' || steps.retry.outcome == 'success')
+        continue-on-error: true
+        run: |
+          key=81111d1e90f5cfe0460aad1947cc289f
+          urls="$(grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed 's/<[^>]*>//g' | jq -R . | jq -sc .)"
+          body="$(jq -nc --arg k "$key" --argjson u "$urls" '{host:"taskdesk.dev",key:$k,keyLocation:"https://taskdesk.dev/\($k).txt",urlList:$u}')"
+          code="$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")"
+          echo "IndexNow: HTTP $code for $(echo "$urls" | jq length) URLs" | tee -a "$GITHUB_STEP_SUMMARY"
