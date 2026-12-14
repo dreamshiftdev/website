@@ -42,13 +42,14 @@
   function apply() {
     var i = info[chan], base = REPO + '/download/' + (chan === 'beta' && i ? i.tag : 'desktop') + '/';
     document.body.classList.toggle('beta', chan === 'beta');
+    document.querySelectorAll('.badge.tf').forEach(function (a) { a.hidden = chan !== 'beta'; });
     document.querySelectorAll('[data-file]').forEach(function (a) {
       a.href = base + (arm && a.getAttribute('data-arm') ? a.getAttribute('data-arm') : a.getAttribute('data-file'));
     });
     // Phones have no files here: the store link flips with the channel (App Store for stable, TestFlight for beta).
     document.querySelectorAll('[data-store]').forEach(function (a) {
       a.href = a.getAttribute(chan === 'beta' ? 'data-beta-store' : 'data-store');
-      a.querySelector('[data-store-label]').hidden = chan !== 'beta';
+      a.hidden = chan === 'beta';
     });
     var rel = REPO + '/tag/' + (i ? i.tag : 'desktop');
     document.querySelectorAll('[data-rel]').forEach(function (a) { a.href = rel; });
@@ -89,6 +90,13 @@
         btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
       });
     });
+  });
+  // The "?" next to the Mac files: hover or focus shows the tip, a tap keeps it open.
+  document.querySelectorAll('.dl-q').forEach(function (q) {
+    var help = q.parentNode;
+    q.addEventListener('click', function (e) { e.stopPropagation(); var on = !help.classList.contains('open'); help.classList.toggle('open', on); q.setAttribute('aria-expanded', on); });
+    document.addEventListener('click', function (e) { if (!help.contains(e.target)) { help.classList.remove('open'); q.setAttribute('aria-expanded', false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { help.classList.remove('open'); q.setAttribute('aria-expanded', false); } });
   });
   pick(/[?&]channel=beta/.test(location.search) ? 'beta' : 'stable');
 })();

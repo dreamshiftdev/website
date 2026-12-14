@@ -20,7 +20,7 @@ body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, 
 body.beta .dls { background: linear-gradient(#fef3c7, #fffbeb 240px, #fffbeb); }
 body.beta { --line: #f1dfb8; }
 @media (prefers-color-scheme: dark) {
-  body.beta .dls { background: linear-gradient(rgb(251 191 36 / .05), transparent 240px); }
+  body.beta .dls { background: none; }
   body.beta { --line: #3d3425; --ch: #f59e0b; }
 }
 .dl-os { margin-bottom: 36px; }
@@ -127,3 +127,20 @@ body.beta { --line: #f1dfb8; }
   .dl-card[data-card="mobile"] .dl-rows { gap: 10px; }
   .dl-card[data-card="mobile"] .badge img { height: 42px; }
 }
+
+/* "?" next to the Mac files: Apple silicon or Intel */
+.dl-help { position: relative; display: inline-flex; align-items: center; }
+.dl-q { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; padding: 0; }
+.dl-q:hover, .dl-q:focus-visible, .dl-help.open .dl-q { color: var(--ink); border-color: var(--ch); }
+.dl-tip { position: absolute; z-index: 5; right: -6px; top: calc(100% + 10px); width: 270px; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .35); font-size: 13.5px; line-height: 1.55; white-space: normal; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+.dl-help:hover .dl-tip, .dl-q:focus-visible + .dl-tip, .dl-help.open .dl-tip { opacity: 1; visibility: visible; transform: none; }
+.dl-tip b { font-size: inherit; font-weight: 600; letter-spacing: 0; display: inline; }
+
+/* Beta: TestFlight button in the store badge's shape */
+.badge[hidden] { display: none; }
+.tf-badge { display: inline-flex; align-items: center; gap: 9px; height: 50px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 9px; background: #000; color: #fff; border: 1px solid #a6a6a6; font-family: inherit; font-size: 21px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
+.tf-badge svg { width: 26px; height: 30px; fill: #fff; }
+.tf-badge > span { display: flex; flex-direction: column; gap: 2px; }
+.tf-badge small { font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.badge.tf:hover .tf-badge { border-color: #fff; }
+@media (max-width: 440px) { .tf-badge { height: 42px; font-size: 17px; } .tf-badge svg { width: 22px; height: 26px; } }
