@@ -20,7 +20,7 @@ PAGES = [
     ('bots/templates/', 'Bot templates', 'Ready-made Bots to copy: each one a bot.md with its schedule, its level and what it reports.'),
     ('bots/templates/security-updates.html', 'Security & Updates Bot template', 'A Bot that keeps dependencies current and opens a fix PR for every security alert: its bot.md, schedule, gate and install steps.'),
     ('bots/templates/production-bug-fixer.html', 'Production Bug Fixer Bot template', 'A Bot that watches your error tracker, finds the commit behind each new error and opens a fix PR with a test: its bot.md, schedule, gate and install steps.'),
-    ('mobile.html', 'Apps', 'Taskdesk apps for iPhone, Android, Windows, Linux and Mac.'),
+    ('mobile.html', 'Mobile Apps', 'Taskdesk apps for iPhone, Android, Windows, Linux and Mac.'),
     ('get-started.html', 'Get started', 'Download the app, then run agents on your own server, set up from the app. About 15 minutes.'),
     ('security.html', 'Security', 'What Taskdesk protects, how, and the one thing it does not.'),
     ('privacy.html', 'Privacy', 'What the app and this website collect: no telemetry in the app.'),
@@ -121,7 +121,7 @@ def page(title, desc, path, body, current=''):
     <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
     <nav aria-label="Main">
       <a href="../bots.html">Bots</a>
-      <a href="../mobile.html">Apps</a>
+      <a href="../mobile.html">Mobile Apps</a>
       <a href="../security.html">Security</a>
       <a href="../get-started.html">Get started</a>
     </nav>
@@ -138,7 +138,7 @@ def page(title, desc, path, body, current=''):
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../bots.html">Bots</a><a href="../mobile.html">Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="../stats.html">Live stats</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="https://github.com/taskdeskdev/taskdesk/issues">Report a bug</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../bots.html">Bots</a><a href="../mobile.html">Mobile Apps</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../changelog/">Changelog</a><a href="https://github.com/taskdeskdev/taskdesk">Source code</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Logos are trademarks of their owners.</span></div>
