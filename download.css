@@ -109,3 +109,21 @@ body.beta { --line: #f1dfb8; }
 
 .dl-os[id] { scroll-margin-top: 96px; }
 .dl-line:target { border-color: var(--ch); box-shadow: 0 0 0 1px var(--ch); }
+
+/* Terminal install: folded by default */
+.dl-term > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.dl-term > summary::-webkit-details-marker { display: none; }
+.dl-term > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.dl-term[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.dl-term > summary:hover, .dl-term > summary:focus-visible { color: var(--ink); }
+.dl-card .dl-os.dl-term { display: block; }
+
+/* Store badges side by side */
+.dl-card[data-card="mobile"] .dl-rows { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 12px 14px; }
+.dl-card[data-card="mobile"] [data-os="android"] { margin: 0; }
+.dl-term > summary.dl-mini { margin: 18px 0 0; }
+.dl-term[open] > summary.dl-mini { margin-bottom: 8px; }
+@media (max-width: 440px) {
+  .dl-card[data-card="mobile"] .dl-rows { gap: 10px; }
+  .dl-card[data-card="mobile"] .badge img { height: 42px; }
+}
