@@ -248,10 +248,10 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
       linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
       // iPhone: the App Store on stable, the public TestFlight on beta.
-      iphone: CH === 'beta' ? { logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
-        : { logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
+      iphone: CH === 'beta' ? { phone: 1, logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
+        : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
       // Android: no public download until Google Play is live (testers go on the Play internal track).
-      android: { logo: 'android', label: 'Android app coming soon' }
+      android: { phone: 1, logo: 'android', label: 'Android app coming soon' }
     };
   }
   var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
@@ -262,6 +262,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var ICONS = ['apple', 'windows', 'linux', 'android'];
   // logos.svg sits next to site.js, so pages in a folder (docs/, compare/) find it too.
   var LOGOS = (document.currentScript && document.currentScript.src || 'site.js').replace(/site\.js(\?.*)?$/, 'logos.svg');
+  var MEDIA = LOGOS.replace(/logos\.svg$/, 'media/');
+  // The phones' download buttons are the stores' own badges (official artwork).
+  function badge(o, h) { return '<img src="' + MEDIA + (o.logo === 'android' ? 'badge-google-play.png' : 'badge-app-store.svg') + '" alt="' + (o.logo === 'android' ? 'Get it on Google Play' : 'Download on the App Store') + '"' + (h ? ' height="' + h + '"' : '') + '>'; }
   function icon(l) { return '<svg aria-hidden="true"><use href="' + LOGOS + '#' + l + '"/></svg>'; }
   function chooser() {
     return '<div class="dl-ch" role="group" aria-label="Release channel">' + ['stable', 'beta'].map(function (c) {
@@ -282,12 +285,14 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
       if (!o || !o.href) return;
       el.href = o.href;
+      if (o.phone) { el.innerHTML = badge(o); el.classList.add('has-dl', 'is-badge'); el.setAttribute('aria-label', o.label); el.removeAttribute('aria-current'); return; }
       el.innerHTML = icon(o.logo) + (el.closest('header') ? '<span>' + o.short + '</span>'
         : '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span>');
       el.classList.add('has-dl');
       el.removeAttribute('aria-current');
     });
-    var main = !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Taskdesk</span></a>'
+    var main = o && o.phone ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
+      : !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Taskdesk</span></a>'
       : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
