@@ -487,7 +487,7 @@ footer.foot .logo { color: var(--dk-ink); }
 .badge::after { content: none !important; }
 .badge img { display: block; height: 56px; width: auto; }
 .badge em { font-style: normal; }
-.badge.soon img { height: 72px; margin: -8px 0; opacity: .55; }
+.badge.soon img { height: 56px; }
 
 /* Phones: the download button is the store's own badge */
 .btn.is-badge { background: none; border: 0; box-shadow: none; padding: 0; height: auto; min-width: 0; }
@@ -498,4 +498,4 @@ header.top .btn.is-badge img { height: 36px; }
 .dl-badge::after { content: none !important; }
 .dl-badge img { display: block; height: 52px; width: auto; }
 .dl-badge em { font-style: normal; }
-.dl-badge.soon img { height: 68px; margin: -8px 0; opacity: .55; }
+.dl-badge.soon img { height: 52px; }
