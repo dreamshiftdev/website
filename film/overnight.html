@@ -103,7 +103,7 @@ function renderNight(t) {
   const n = eo(P(t, MORN + 0.3, MORN + 0.8));
   css(note, { opacity: n, transform: `translateY(${lerp(-60, 0, n)}px)` });
   const down = eio(P(t, MORN, MORN + 0.6));
-  [clockEl, dayEl, you].forEach(e => css(e, { transform: `translateY(${lerp(0, 160, down)}px)` }));
+  [clockEl, dayEl, you].forEach(e => css(e, { transform: `translateY(${lerp(0, 215, down)}px)` }));
 }
 const intro = el(stage, 'intro', 'Or hand off the whole job.<br><span class="soft">Bots run it on their own.</span>');
 const NIGHT = [sky, clockEl, dayEl, you, panel, fin];
