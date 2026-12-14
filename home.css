@@ -29,7 +29,8 @@
 .fw { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; white-space: nowrap; pointer-events: none; font-weight: 550; display: block; line-height: 1; color: #fafaf8; will-change: transform; }
 .hero2 .eng { display: inline-block; white-space: nowrap; }
 .hero2 .eng .lg { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.17em; color: var(--dk-ink); }
-.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: max(40px, calc(var(--g) * .040)); }
+.hero2 .cta { display: flex; gap: 8px 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: max(40px, calc(var(--g) * .040)); }
+.hero2 .dl-col { display: flex; flex-direction: column; align-items: center; }
 .dk .btn-text { background: none; border: 0; color: var(--dk-muted); padding: 0 6px; }
 .dk .btn-text:hover { color: var(--dk-ink); }
 .hero2 .fine2 { margin-top: max(22px, calc(var(--u) * .018)); font-size: var(--fs-small); color: var(--dk-faint); }
@@ -146,8 +147,11 @@
 .closing .dl-ch button { color: var(--dk-muted); border-color: var(--dk-line); background: none; }
 .closing .dl-ch button[aria-pressed="true"] { color: var(--dk); background: var(--dk-ink); border-color: var(--dk-ink); }
 .top[data-dark-top]:not(.scrolled) { background: #141210; }
-.closing .dl-other { color: var(--dk-muted); }
-.closing .dl-other:hover { color: var(--dk-ink); }
+.hero2 .dl-other, .closing .dl-other { color: var(--dk-muted); }
+.hero2 .dl-other:hover, .closing .dl-other:hover { color: var(--dk-ink); }
+.hero2 .hero-other { margin-top: 10px; }
+.hero2 .hero-other .dl-other { margin-top: 0; }
+@media (max-width: 640px) { .hero2 .dl-col .btn { width: 100%; } }
 .closing .dl-alt { color: var(--dk-muted); text-decoration-color: var(--dk-line); }
 .closing .dl-alt:hover { color: var(--dk-ink); }
 .hero2 .fine2 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

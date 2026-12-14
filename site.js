@@ -298,6 +298,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     [].forEach.call(document.querySelectorAll('[data-dl-alt]'), function (el) {
       el.innerHTML = o && o.intel ? ' · <a href="' + o.intel + '">Mac with Intel</a>' : '';
     });
+    [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));
   }
