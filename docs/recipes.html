@@ -100,7 +100,7 @@ note about what you saved: Taskdesk counts a failed run only then.
 <li>GitHub cannot be reached: the gate tries twice, then fails. Taskdesk starts the agent anyway and may start a repair turn (<strong>Repair failures at once</strong>, on by default). A run that cannot read GitHub ends with <code>Failed:</code>. Taskdesk counts it only when that line is the whole reply, which is why the prompt insists; after 3 counted in a row it pauses the schedule and asks you.</li>
 </ul>
 <h3 id="4-change-it">4. Change it</h3>
-<p>Tell the task what to change, for example "also tell me about issues labelled <code>bug</code>; replace the schedule, do not add a second one". On the Scheduled page, <strong>S</strong> changes the time, <strong>P</strong> pauses and <strong>⌫</strong> twice deletes.</p>
+<p>Tell the task what to change, for example &quot;also tell me about issues labelled <code>bug</code>; replace the schedule, do not add a second one&quot;. On the Scheduled page, <strong>S</strong> changes the time, <strong>P</strong> pauses and <strong>⌫</strong> twice deletes.</p>
 <h3 id="good-to-know">Good to know</h3>
 <ul>
 <li><strong>Limits:</strong> without a sign-in GitHub allows 10 searches a minute and 60 other requests an hour from your address. Opening comments uses the second one.</li>
@@ -186,6 +186,7 @@ Leave any other events for the next run.
 <li>Pick a label that no issue template adds. If a person lacks write access, the gate checks their permission again each time and has 60 seconds to finish.</li>
 <li>Tasks run with <a href="security-model.html">bypass permissions</a> and read text anyone can write. Use this only where you trust the people with write access. Agree that adding the label means you have read the issue and want a task to act on it.</li>
 </ul>
+
     </article>
     <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/recipes.md">docs/recipes.md</a> on GitHub. Plain text: <a href="recipes.md">recipes.md</a>.</p>
   </div>

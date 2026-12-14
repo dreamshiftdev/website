@@ -47,7 +47,7 @@
 <p>One Claude Code session acts as the coordinator: it plans, hands every piece of work to parallel subagents, watches and checks them, and reports. You follow along on a small local status page and can hand the whole thing to a new session (or another account) at any time through a handoff file.</p>
 <pre><code class="language-bash">taskdesk setup --coordinator
 </code></pre>
-<p>Then, in a session: <code>/subagents</code> (or "work in coordinator mode") and describe the goal.</p>
+<p>Then, in a session: <code>/subagents</code> (or &quot;work in coordinator mode&quot;) and describe the goal.</p>
 <h2 id="what-setup-does">What setup does</h2>
 <ol>
 <li><strong>Skill.</strong> Links <code>coordinator/skills/subagents</code> into <code>~/.claude/skills/subagents</code>, the same way profile skills are linked, so <code>git pull</code> updates it. If you already have your own <code>~/.claude/skills/subagents</code> (a folder or a link elsewhere), setup moves it to <code>~/.config/taskdesk/backups/skills/subagents-&lt;time&gt;</code> first, so Claude Code never sees two. <code>--no-coordinator</code> puts it back.</li>
@@ -65,7 +65,7 @@
 <li><strong>Merges cleanly.</strong> Between merges it waits for that PR's CI only and checks the main branch once at the end; it retargets stacked PRs before their base branch goes, and keeps task documents (<code>TASKS.md</code>, a decisions log) current if the project has them.</li>
 <li><strong>Nothing left running.</strong> Every brief makes the agent record the PIDs, ports, containers, databases and worktrees it starts, stop them itself and end its report with <code>Left running: none</code> (or a list with reasons). After every agent the coordinator checks that line and runs <code>taskdesk leftovers</code>, and cleans up the orphaned items (<a href="leftovers.html">Leftovers</a>). The <code>leftovers-reminder</code> hook reminds it at most every 30 minutes.</li>
 <li><strong>No loose ends.</strong> After each merge round it lists open PRs, PRs closed without merge, stray branches and worktrees, and issues that an integration closed although work remains.</li>
-<li><strong>Status.</strong> It keeps the status page current and answers "status?" with exactly one table: ✓ | PR | What | State | Where to check.</li>
+<li><strong>Status.</strong> It keeps the status page current and answers &quot;status?&quot; with exactly one table: ✓ | PR | What | State | Where to check.</li>
 <li><strong>Partner check.</strong> Every 30 minutes it looks for new Slack messages from your team partner and works them in; silent when nothing is new (<a href="#partner-check">below</a>).</li>
 <li><strong>Handoff.</strong> Before big steps and when the usage limit is near it writes <code>HANDOFF.md</code> (see below). At the grace notice or at 98% usage it refreshes the handoff file first, finishes only the current step and then asks you to click the switch dialog. It never switches the account itself.</li>
 </ul>
@@ -108,11 +108,11 @@ taskdesk status                                 # print it
 <tbody>
 <tr>
 <td><code>updatedAt</code>, <code>updatedBy</code></td>
-<td>When and by which session; the page shows "Updated 3 min ago by …" and turns amber after 2 hours</td>
+<td>When and by which session; the page shows &quot;Updated 3 min ago by …&quot; and turns amber after 2 hours</td>
 </tr>
 <tr>
 <td><code>title</code></td>
-<td>Page title (default "Status")</td>
+<td>Page title (default &quot;Status&quot;)</td>
 </tr>
 <tr>
 <td><code>waitingForYou</code></td>
@@ -140,7 +140,7 @@ taskdesk status                                 # print it
 </tr>
 <tr>
 <td><code>repos</code></td>
-<td>GitHub repos (<code>owner/name</code>, up to 5) for CI dots and "Merged today"; the first is the default for <code>pr</code></td>
+<td>GitHub repos (<code>owner/name</code>, up to 5) for CI dots and &quot;Merged today&quot;; the first is the default for <code>pr</code></td>
 </tr>
 <tr>
 <td><code>links</code></td>
@@ -157,9 +157,9 @@ taskdesk status                                 # print it
 <pre><code class="language-text">continue from ~/.config/taskdesk/coordinator/HANDOFF.md
 </code></pre>
 <h3 id="near-the-limit">Near the limit</h3>
-<p>With <a href="accounts.html#early-warning-at-98-optional"><code>taskdesk setup --usage</code></a> the terminal status line records the 5-hour and weekly usage. <code>taskdesk status</code> then prints a <code>Usage:</code> line, the page shows it in the footer, and at 98% (<code>--usage-threshold n</code>) both show "Usage 98% of the 5-hour limit: switch account" under <em>Waiting for you</em>. That item comes from <code>~/.config/taskdesk/usage.json</code> and is never written to <code>STATUS.json</code>, so it goes away by itself after the switch or the reset. At the same moment the watcher shows the switch dialog.</p>
+<p>With <a href="accounts.html#early-warning-at-98-optional"><code>taskdesk setup --usage</code></a> the terminal status line records the 5-hour and weekly usage. <code>taskdesk status</code> then prints a <code>Usage:</code> line, the page shows it in the footer, and at 98% (<code>--usage-threshold n</code>) both show &quot;Usage 98% of the 5-hour limit: switch account&quot; under <em>Waiting for you</em>. That item comes from <code>~/.config/taskdesk/usage.json</code> and is never written to <code>STATUS.json</code>, so it goes away by itself after the switch or the reset. At the same moment the watcher shows the switch dialog.</p>
 <p>In the terminal the usage comes from the status line. In the desktop app, which never runs the status line, the coordinator reads it with its <code>get_usage</code> tool at the start of each turn and after each merge or agent notification and passes it on with <code>taskdesk usage report</code> (see <a href="accounts.html#early-warning-at-98-optional">accounts</a>); the watcher then shows the app's switch dialog.</p>
-<p>The coordinator reads the usage with <code>taskdesk status</code> (or the output of <code>usage report</code>). At that item, or at the grace notice ("Usage limit reached; a short grace allowance remains"), it refreshes the handoff file, finishes only the current step and tells you to click the dialog. It never switches the account itself. Then continue in a new session with the prompt above.</p>
+<p>The coordinator reads the usage with <code>taskdesk status</code> (or the output of <code>usage report</code>). At that item, or at the grace notice (&quot;Usage limit reached; a short grace allowance remains&quot;), it refreshes the handoff file, finishes only the current step and tells you to click the dialog. It never switches the account itself. Then continue in a new session with the prompt above.</p>
 <h2 id="partner-check">Partner check</h2>
 <p>Two people who work together (Alice and Bob) each run a coordinator. Each one watches the other's Slack messages, so a question or a task does not wait until its owner looks:</p>
 <ul>
@@ -167,7 +167,7 @@ taskdesk status                                 # print it
 <li>At the start of every coordinator session the skill creates a recurring session job (<code>CronCreate</code>, default <code>7,37 * * * *</code>). Session jobs expire after 7 days or with the session, so the skill checks <code>CronList</code> and creates it again when it is gone.</li>
 <li>Each run reads only Slack: the DM with the partner including thread replies, and a search for the partner's messages in all channels since the last check. GitHub comments and PRs are left out on purpose; you see those anyway.</li>
 <li>Nothing new: the coordinator says nothing (no status report, no tokens spent on it).</li>
-<li>Something new: one short table for you. Factual questions it can answer from the work it knows get one Slack message per topic, in your own Slack style from your instructions. Decisions that are yours are only reported (and go under "Waiting for you"), never answered. Tasks go into the workflow: agents, <code>TASKS.md</code>, the handoff file, a memory note. If your own rules say to ask before writing to the partner, it drafts the answer and asks.</li>
+<li>Something new: one short table for you. Factual questions it can answer from the work it knows get one Slack message per topic, in your own Slack style from your instructions. Decisions that are yours are only reported (and go under &quot;Waiting for you&quot;), never answered. Tasks go into the workflow: agents, <code>TASKS.md</code>, the handoff file, a memory note. If your own rules say to ask before writing to the partner, it drafts the answer and asks.</li>
 </ul>
 <p>It uses the Slack connector the kit registered (<code>slack</code> or <code>slack-&lt;account&gt;</code>, e.g. <code>slack-acme</code>); the tool names follow it (<code>mcp__slack-acme__…</code>).</p>
 <h3 id="set-your-partner">Set your partner</h3>
@@ -212,11 +212,12 @@ taskdesk setup --no-partner-check     # off on this Mac; --partner-check turns i
 … a71be4d9   now  Fix login redirect              running
 ✓ ac05e8b1    6m  Translate settings page         done
 </code></pre>
-<p>It reads the subagent transcripts of the current session (<code>~/.claude/projects/&lt;project&gt;/&lt;session&gt;/subagents/</code>): <code>!</code> stopped (the transcript ends with "Request interrupted"), <code>?</code> no activity for 15 minutes (<code>--minutes</code>), <code>…</code> running, <code>✓</code> done. Finished agents older than 3 hours are left out unless <code>--all</code>. Outside a session: <code>--session &lt;id&gt;</code>.</p>
+<p>It reads the subagent transcripts of the current session (<code>~/.claude/projects/&lt;project&gt;/&lt;session&gt;/subagents/</code>): <code>!</code> stopped (the transcript ends with &quot;Request interrupted&quot;), <code>?</code> no activity for 15 minutes (<code>--minutes</code>), <code>…</code> running, <code>✓</code> done. Finished agents older than 3 hours are left out unless <code>--all</code>. Outside a session: <code>--session &lt;id&gt;</code>.</p>
 <h2 id="turn-it-off">Turn it off</h2>
 <pre><code class="language-bash">taskdesk setup --no-coordinator
 </code></pre>
 <p>Stops the page, removes its LaunchAgent, unlinks the skill and brings back your own earlier <code>subagents</code> skill if setup had moved it aside. The state folder stays; delete it by hand if you want.</p>
+
     </article>
     <p class="doc-meta">Updated 2026-12-06. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/coordinator.md">kit/docs/coordinator.md</a> on GitHub. Plain text: <a href="coordinator.md">coordinator.md</a>.</p>
   </div>

@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Develop Taskdesk on Windows","description":"Set up Ubuntu in WSL, run the Taskdesk server and open it in your Windows browser, with the checks passing.","url":"https://taskdesk.dev/docs/windows-wsl.html","mainEntityOfPage":"https://taskdesk.dev/docs/windows-wsl.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Develop Taskdesk on Windows","item":"https://taskdesk.dev/docs/windows-wsl.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Develop Taskdesk on Windows","description":"Set up Ubuntu in WSL, run the Taskdesk server and open it in your Windows browser, with the checks passing.","url":"https://taskdesk.dev/docs/windows-wsl.html","mainEntityOfPage":"https://taskdesk.dev/docs/windows-wsl.html","dateModified":"2026-12-13","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Develop Taskdesk on Windows","item":"https://taskdesk.dev/docs/windows-wsl.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -57,9 +57,9 @@ sudo apt install -y git jq build-essential
 <p><code>build-essential</code> is needed because <code>pnpm install</code> builds <code>node-pty</code> from source (it has no ready-made build for Linux). One of the tests needs <code>jq</code>.</p>
 <p>Install nvm as <a href="https://github.com/nvm-sh/nvm#installing-and-updating">its README</a> says, then close and open the terminal again.</p>
 <h2 id="3-get-the-code">3. Get the code</h2>
-<p>Clone the repository itself; no fork needed to run or try Taskdesk. Only to send a pull request, fork it later and add
-your fork as a second remote (CONTRIBUTING.md).</p>
-<pre><code class="language-bash">git clone https://github.com/taskdeskdev/taskdesk &amp;&amp; cd taskdesk
+<p>Fork the repository on GitHub, then:</p>
+<pre><code class="language-bash">git clone https://github.com/&lt;your-name&gt;/taskdesk &amp;&amp; cd taskdesk
+git remote add upstream https://github.com/taskdeskdev/taskdesk
 nvm install        # the Node version in .nvmrc
 node -v            # must be 22.18 or newer
 corepack enable    # pnpm, in the version package.json names
@@ -82,7 +82,7 @@ pnpm build         # the web UI into dist/
 <p>Then every local caller is the person, agents too. Use it only on an instance whose agents you don't run on anything that matters.</p>
 <h2 id="5-what-you-can-skip">5. What you can skip</h2>
 <ul>
-<li><strong>The welcome tour.</strong> It installs Claude Code only when you pick Claude on "Connect your AI account", and the GitHub CLI only on "Connect GitHub"; only agents need them. Pick another AI account or Connect later (S), or press Esc to skip the whole tour. The UI, settings and most pages work without them.</li>
+<li><strong>The welcome tour.</strong> It installs Claude Code only when you pick Claude on &quot;Connect your AI account&quot;, and the GitHub CLI only on &quot;Connect GitHub&quot;; only agents need them. Pick another AI account or Connect later (S), or press Esc to skip the whole tour. The UI, settings and most pages work without them.</li>
 <li><strong>The Windows desktop app.</strong> For now it connects to a Taskdesk server and asks for its join link. To develop, the browser is enough.</li>
 </ul>
 <h2 id="6-try-a-change">6. Try a change</h2>
@@ -95,8 +95,9 @@ pnpm build         # the web UI into dist/
 pnpm test          # a minute or two
 </code></pre>
 <p>CI runs both on every pull request. A test that fails before you changed anything is a setup problem, not your change: search the issues for its name.</p>
+
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/windows-wsl.md">docs/windows-wsl.md</a> on GitHub. Plain text: <a href="windows-wsl.md">windows-wsl.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/windows-wsl.md">docs/windows-wsl.md</a> on GitHub. Plain text: <a href="windows-wsl.md">windows-wsl.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

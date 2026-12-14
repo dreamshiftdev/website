@@ -81,7 +81,7 @@ page's server in one click, without an agent turn, and a server does not end whe
 </tr>
 <tr>
 <td><code>env</code></td>
-<td>extra environment (<code>NAME: "value"</code>)</td>
+<td>extra environment (<code>NAME: &quot;value&quot;</code>)</td>
 </tr>
 <tr>
 <td><code>autoPort</code></td>
@@ -97,17 +97,17 @@ page's server in one click, without an agent turn, and a server does not end whe
 <h2 id="how-it-runs-serverdevserversts">How it runs (<code>server/devservers.ts</code>)</h2>
 <ul>
 <li><strong>Shared server:</strong> as the task's owner, in a systemd unit of its own (<code>td-dev-&lt;hash&gt;</code>, the wrapper's mode <code>dev</code>, with
-  the same sandbox as the agent's own units). The unit keeps running when the service restarts. Its output goes to the
-  journal; <code>logs</code> reads it back. Before the command, the server's preview command (<code>TASKDESK_PREVIEW_COMMAND</code>, default
-  <code>tailscale serve</code>) puts the port on the tailnet (best effort).</li>
-<li><strong>A server with the Taskdesk network</strong> (docs/mesh.md, "Pages and links"): the start shares the port as a network-only
-  share link (<code>server/meshshare.ts</code>) and answers with it, <code>taskdesk://netshare/&lt;id&gt;</code>; every app opens it in the
-  preview, also a phone with only the Taskdesk network. The link stays the same across restarts and ends when the task
-  is archived or deleted. With Tailscale on the server too, the tailnet step runs as before and the share keeps that
-  address, so a device on Tailscale gets the tailnet page; without Tailscale there is no tailnet step.</li>
+the same sandbox as the agent's own units). The unit keeps running when the service restarts. Its output goes to the
+journal; <code>logs</code> reads it back. Before the command, the server's preview command (<code>TASKDESK_PREVIEW_COMMAND</code>, default
+<code>tailscale serve</code>) puts the port on the tailnet (best effort).</li>
+<li><strong>A server with the Taskdesk network</strong> (docs/mesh.md, &quot;Pages and links&quot;): the start shares the port as a network-only
+share link (<code>server/meshshare.ts</code>) and answers with it, <code>taskdesk://netshare/&lt;id&gt;</code>; every app opens it in the
+preview, also a phone with only the Taskdesk network. The link stays the same across restarts and ends when the task
+is archived or deleted. With Tailscale on the server too, the tailnet step runs as before and the share keeps that
+address, so a device on Tailscale gets the tailnet page; without Tailscale there is no tailnet step.</li>
 <li><strong>A computer or a single-person server:</strong> a detached process group, its output in <code>&lt;data&gt;/devservers/&lt;unit&gt;.log</code>.</li>
 <li><strong>Tasks on another place</strong> (an SSH place, the person's computer through the channel) and incognito tasks: not
-  supported; the calls answer <code>unsupported</code> and the agent starts the server itself.</li>
+supported; the calls answer <code>unsupported</code> and the agent starts the server itself.</li>
 <li>A start waits up to 45 s until the port answers, else it gives back the last log lines.</li>
 <li>A task's dev servers stop when the task is archived or deleted, and at startup the ones whose task is gone.</li>
 <li>The registry is <code>&lt;data&gt;/devservers.json</code>.</li>
@@ -130,6 +130,7 @@ pane's header has <strong>Restart server</strong> (⌥⇧R, also in ⌘K).</p>
 tap opens a running one in the preview. It loads again every 5 s while the list shows and is hidden when there are none.
 The phone listener allows only the list and start, restart and stop (<code>allowed</code> in <code>server/mobile.ts</code>); the logs stay on
 the computer.</p>
+
     </article>
     <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/devservers.md">docs/devservers.md</a> on GitHub. Plain text: <a href="devservers.md">devservers.md</a>.</p>
   </div>

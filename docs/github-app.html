@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Your own GitHub App","description":"How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.","url":"https://taskdesk.dev/docs/github-app.html","mainEntityOfPage":"https://taskdesk.dev/docs/github-app.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Your own GitHub App","item":"https://taskdesk.dev/docs/github-app.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Your own GitHub App","description":"How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.","url":"https://taskdesk.dev/docs/github-app.html","mainEntityOfPage":"https://taskdesk.dev/docs/github-app.html","dateModified":"2026-12-12","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Your own GitHub App","item":"https://taskdesk.dev/docs/github-app.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -56,21 +56,24 @@
 <h2 id="register-the-app">Register the app</h2>
 <p>On GitHub: <strong>Settings › Developer settings › GitHub Apps › New GitHub App</strong> (for an organization: the organization's Settings › Developer settings › GitHub Apps). GitHub's guide: <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app">Registering a GitHub App</a>.</p>
 <ul>
-<li><strong>GitHub App name:</strong> anything, e.g. "Acme Taskdesk Agents". Its slug (the last part of <code>github.com/apps/&lt;slug&gt;</code>) is what Taskdesk asks for.</li>
+<li><strong>GitHub App name:</strong> anything, e.g. &quot;Acme Taskdesk Agents&quot;. Its slug (the last part of <code>github.com/apps/&lt;slug&gt;</code>) is what Taskdesk asks for.</li>
 <li><strong>Homepage URL:</strong> your Taskdesk server or your company's site.</li>
 <li><strong>Callback URL:</strong> leave empty. <strong>Expire user authorization tokens:</strong> on (the 8-hour tokens with a refresh token). <strong>Request user authorization (OAuth) during installation:</strong> off.</li>
 <li><strong>Enable Device Flow:</strong> on. This is the only sign-in Taskdesk uses.</li>
 <li><strong>Webhook:</strong> turn off <strong>Active</strong>; Taskdesk needs no webhook.</li>
-<li><strong>Permissions:</strong> the same as Taskdesk Agents.</li>
+<li><strong>Permissions:</strong> the same as Taskdesk Agents.
+<ul>
 <li>Repository permissions: <strong>Contents</strong>, <strong>Pull requests</strong>, <strong>Issues</strong>, <strong>Workflows</strong>, <strong>Actions</strong> and <strong>Commit statuses</strong>: Read and write. <strong>Checks</strong>: Read-only. <strong>Metadata</strong>: Read-only (GitHub sets it).</li>
 <li><strong>Repository creation</strong>: Read and write (agents can create a new repository for you; leave it off if you do not want that).</li>
-<li>Account permissions: <strong>Starring</strong>: Read and write (only for "Star Taskdesk on GitHub"; leave it off if you do not want it).</li>
+<li>Account permissions: <strong>Starring</strong>: Read and write (only for &quot;Star Taskdesk on GitHub&quot;; leave it off if you do not want it).</li>
 <li>No <strong>Administration</strong>: agents cannot change a repository's settings, delete it or add collaborators.</li>
 <li>No webhook events. This list matches what Taskdesk Agents has (checked against <code>gh api /apps/taskdesk-agents</code> on 2026-12-10: actions, checks read, contents, issues, metadata read, pull requests, repository creation, starring, statuses, workflows) and the header of <code>kit/lib/github.mjs</code>.</li>
-<li><strong>Where can this GitHub App be installed:</strong> "Only on this account" for one person or one organization; "Any account" when people sign in with accounts of several organizations.</li>
+</ul>
+</li>
+<li><strong>Where can this GitHub App be installed:</strong> &quot;Only on this account&quot; for one person or one organization; &quot;Any account&quot; when people sign in with accounts of several organizations.</li>
 <li><strong>Client secret and private key:</strong> none needed. Do not generate them for Taskdesk; the device flow and its token renewal work with the client ID alone.</li>
 </ul>
-<p>After you create it, the app's settings page shows its <strong>Client ID</strong> (<code>Iv23…</code>, or <code>Iv1.…</code> for older apps). That is not the "App ID" number.</p>
+<p>After you create it, the app's settings page shows its <strong>Client ID</strong> (<code>Iv23…</code>, or <code>Iv1.…</code> for older apps). That is not the &quot;App ID&quot; number.</p>
 <h2 id="tell-taskdesk">Tell Taskdesk</h2>
 <p>Each person on a server signs in to GitHub with their own account, so each person sets the app (all to the same one, usually):</p>
 <ul>
@@ -80,12 +83,11 @@
 <p>Taskdesk checks both before it saves them: a slug has only lowercase letters, digits and single dashes; a client ID starts with <code>Iv1.</code> or <code>Iv23</code>. The setting lives next to the token, in the person's <code>~/.config/taskdesk/github-app-config.json</code>.</p>
 <p>Then sign in again (Settings › Connectors › GitHub › Sign in to GitHub, or <code>taskdesk github login</code>), and install your app on the repositories agents may work in: the sign-in prints the install link (<code>github.com/apps/&lt;slug&gt;/installations/new</code>), and Settings › Connectors › GitHub › Pick repositories opens it.</p>
 <h2 id="when-you-change-the-app">When you change the app</h2>
-<p>A token belongs to the app that issued it. So a change of the app signs you out of GitHub: Taskdesk deletes the saved token (<code>github-app.json</code>) and takes it out of <code>gh</code> when <code>gh</code> holds it, and the page tells you to sign in again. Taskdesk never sends a refresh token to another app's client ID: the token record keeps the client ID it came from, and <code>taskdesk github refresh</code> stops with "the sign-in ended" instead of renewing a token of the other app. Setting the same app again keeps the sign-in.</p>
-<h2 id="sign-out">Sign out</h2>
-<p>Settings › Connectors › GitHub › <strong>Sign out</strong> (click it twice; ⌘K → GitHub: Sign out… opens it), or <code>taskdesk github logout</code> in a terminal as that person: <code>gh</code> forgets its github.com logins and Taskdesk deletes the saved token (<code>github-app.json</code>). New sessions then have no GitHub access until you sign in again. Sessions that already run elsewhere (another place, a server) keep the copy of the token they got at their start until they end, at most the token's 8 hours; to end it at once, revoke Taskdesk Agents (or your own app) at github.com/settings/applications. The GitHub App setting, the <code>github</code> connector and the repositories you picked on GitHub stay, so the next sign-in works as before. git's credential helper stays too: it only asks <code>gh</code>, which has no login now. The sign-out API refuses agents (<code>POST /api/github/logout</code> answers 403 to an agent); an agent with a terminal as you could still run <code>gh auth logout</code> itself, like any other command.</p>
-<p>Code: <code>kit/lib/github.mjs</code> (sign-in, renewal, <code>setApp</code>, <code>logout</code>), <code>kit/lib/githubapp.mjs</code> (the default app and the checks), <code>server/github.ts</code> and <code>GET</code>/<code>POST /api/github/app</code>, <code>POST /api/github/logout</code> (<code>server/routes/setup.ts</code>), <code>web/GithubSettings.tsx</code>. Tests: <code>kit/test/github.test.mjs</code>, <code>server/githublogout.test.ts</code>.</p>
+<p>A token belongs to the app that issued it. So a change of the app signs you out of GitHub: Taskdesk deletes the saved token (<code>github-app.json</code>) and takes it out of <code>gh</code> when <code>gh</code> holds it, and the page tells you to sign in again. Taskdesk never sends a refresh token to another app's client ID: the token record keeps the client ID it came from, and <code>taskdesk github refresh</code> stops with &quot;the sign-in ended&quot; instead of renewing a token of the other app. Setting the same app again keeps the sign-in.</p>
+<p>Code: <code>kit/lib/github.mjs</code> (sign-in, renewal, <code>setApp</code>), <code>kit/lib/githubapp.mjs</code> (the default app and the checks), <code>server/github.ts</code> and <code>GET</code>/<code>POST /api/github/app</code> (<code>server/routes/setup.ts</code>), <code>web/GithubSettings.tsx</code>. Tests: <code>kit/test/github.test.mjs</code>.</p>
+
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/github-app.md">docs/github-app.md</a> on GitHub. Plain text: <a href="github-app.md">github-app.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-12. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/github-app.md">docs/github-app.md</a> on GitHub. Plain text: <a href="github-app.md">github-app.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

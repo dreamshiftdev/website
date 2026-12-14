@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Messengers","description":"Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.","url":"https://taskdesk.dev/docs/messengers.html","mainEntityOfPage":"https://taskdesk.dev/docs/messengers.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Messengers","item":"https://taskdesk.dev/docs/messengers.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Messengers","description":"Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.","url":"https://taskdesk.dev/docs/messengers.html","mainEntityOfPage":"https://taskdesk.dev/docs/messengers.html","dateModified":"2026-12-13","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Messengers","item":"https://taskdesk.dev/docs/messengers.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -90,7 +90,7 @@
 <h3 id="set-it-up">Set it up</h3>
 <ol>
 <li>In Telegram, open <a href="https://t.me/BotFather">@BotFather</a>, send <code>/newbot</code>, give it a name and a username that ends in <code>bot</code>. BotFather answers with a token like <code>123456789:AA…</code>.</li>
-<li>In Taskdesk: Settings › Chat apps › Telegram (⌘K › "Add Telegram"). Paste the token, click <strong>Connect</strong>.</li>
+<li>In Taskdesk: Settings › Chat apps › Telegram (⌘K › &quot;Add Telegram&quot;). Paste the token, click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Telegram</strong>. Open the link on the device with Telegram and tap <strong>Start</strong> (or send the code <code>TD-…</code> to your bot). The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to your bot.</p>
@@ -101,9 +101,9 @@
 <li>Done reports list the next steps as buttons.</li>
 <li>Voice notes are written down (the same transcription as everywhere in Taskdesk); photos, files and videos reach the agent as files (up to 20 MB, the bot limit).</li>
 <li>Reply to a message to quote it; the agent sees the quote.</li>
-<li>The agent reacts to your message with an emoji (Telegram's own set) and shows "typing…" while it works.</li>
+<li>The agent reacts to your message with an emoji (Telegram's own set) and shows &quot;typing…&quot; while it works.</li>
 <li>Commands: <code>/new</code> starts a fresh chat, <code>/stop</code> stops the agent, <code>/help</code> lists them.</li>
-<li>What you type in the Taskdesk app in the assistant's chat also shows in Telegram ("💻 In Taskdesk: …"), so the chat there stays whole.</li>
+<li>What you type in the Taskdesk app in the assistant's chat also shows in Telegram (&quot;💻 In Taskdesk: …&quot;), so the chat there stays whole.</li>
 <li>Scheduled runs of the chat (a morning briefing) send their message to Telegram.</li>
 </ul>
 <h3 id="who-may-write">Who may write</h3>
@@ -113,7 +113,7 @@
 <h3 id="for-admins">For admins</h3>
 <ul>
 <li><code>TASKDESK_TELEGRAM=off</code> turns Telegram off for the whole server.</li>
-<li>One bot can be read by one program only. If you see "Another program reads this bot", stop the other program (a webhook, a second Taskdesk) or make a new bot.</li>
+<li>One bot can be read by one program only. If you see &quot;Another program reads this bot&quot;, stop the other program (a webhook, a second Taskdesk) or make a new bot.</li>
 </ul>
 <h2 id="slack">Slack</h2>
 <h3 id="what-you-need_1">What you need</h3>
@@ -123,7 +123,7 @@
 </ul>
 <h3 id="set-it-up_1">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Chat apps › Slack (⌘K › "Add Slack"). Click <strong>Create the Taskdesk app</strong>: Slack opens with Taskdesk's app manifest. Pick your workspace, then <strong>Next</strong> and <strong>Create</strong>.</li>
+<li>In Taskdesk: Settings › Chat apps › Slack (⌘K › &quot;Add Slack&quot;). Click <strong>Create the Taskdesk app</strong>: Slack opens with Taskdesk's app manifest. Pick your workspace, then <strong>Next</strong> and <strong>Create</strong>.</li>
 <li>In the app's settings: Basic Information › App-Level Tokens › <strong>Generate Token and Scopes</strong>. Any name, add the scope <code>connections:write</code>, <strong>Generate</strong>. Paste the <code>xapp-…</code> token into Taskdesk.</li>
 <li>Install App › <strong>Install to <your workspace></strong> › <strong>Allow</strong>. Paste the Bot User OAuth Token (<code>xoxb-…</code>) into Taskdesk and click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Slack</strong>. Open the app's direct message (the link on the page) and send it the code <code>TD-…</code>. The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
@@ -137,9 +137,9 @@
 <li>Audio clips are written down; photos and files reach the agent as files, and the agent can send pictures and files back.</li>
 <li>The agent reacts to your message with an emoji.</li>
 <li>Commands: <code>new</code> starts a fresh chat, <code>stop</code> stops the agent, <code>help</code> lists them, as a plain message or as <code>/taskdesk new|stop|help</code> (Slack refuses <code>/new</code>, so the slash command has the app's name).</li>
-<li>What you type in the Taskdesk app in the assistant's chat also shows in Slack ("💻 In Taskdesk: …").</li>
+<li>What you type in the Taskdesk app in the assistant's chat also shows in Slack (&quot;💻 In Taskdesk: …&quot;).</li>
 </ul>
-<p>Slack bots cannot show "typing…", so there is no typing line in Slack.</p>
+<p>Slack bots cannot show &quot;typing…&quot;, so there is no typing line in Slack.</p>
 <h3 id="who-may-write_1">Who may write</h3>
 <p>Only Slack users you linked with a code (or added by their member ID under <strong>Who may write to the assistant</strong>; profile › ⋯ › Copy member ID) reach your agent, and only in the app's direct message. Channels, group messages, other users and other bots are ignored without an answer. Linking, the allowlist and Disconnect are the person's own: an agent cannot change them (<code>403</code>).</p>
 <h3 id="privacy_1">Privacy</h3>
@@ -156,7 +156,7 @@
 </ul>
 <h3 id="set-it-up_2">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Chat apps › Discord (⌘K › "Add Discord"). Open the <strong>Discord developer portal</strong> (the link on the page) and make a <strong>New Application</strong> (any name).</li>
+<li>In Taskdesk: Settings › Chat apps › Discord (⌘K › &quot;Add Discord&quot;). Open the <strong>Discord developer portal</strong> (the link on the page) and make a <strong>New Application</strong> (any name).</li>
 <li>Bot › turn off <strong>Public Bot</strong> (so nobody else can add your bot to their server), then <strong>Reset Token</strong> › Copy. Paste the token into Taskdesk and click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Discord</strong>. Use the link on the page to add the bot to one of your servers, then open the bot's direct message (Direct Messages, or click the bot in the server's member list) and send it the code <code>TD-…</code>. The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
@@ -167,9 +167,9 @@
 <li>Questions come with buttons; tap one, or answer with a number or in your own words. The buttons go once a choice is taken; a button of a question that is closed already answers nothing.</li>
 <li>Done reports list the next steps as buttons.</li>
 <li>Voice messages are written down; photos and files reach the agent as files, and the agent can send pictures and files back.</li>
-<li>"typing…" while the agent works, and the agent reacts to your message with an emoji.</li>
+<li>&quot;typing…&quot; while the agent works, and the agent reacts to your message with an emoji.</li>
 <li>Commands: <code>/new</code> starts a fresh chat, <code>/stop</code> stops the agent, <code>/help</code> lists them (slash commands, or the same words as a plain message).</li>
-<li>What you type in the Taskdesk app in the assistant's chat also shows in Discord ("💻 In Taskdesk: …").</li>
+<li>What you type in the Taskdesk app in the assistant's chat also shows in Discord (&quot;💻 In Taskdesk: …&quot;).</li>
 </ul>
 <h3 id="who-may-write_2">Who may write</h3>
 <p>Only Discord users you linked with a code (or added by their user ID under <strong>Who may write to the assistant</strong>; turn on Developer Mode in Discord, then profile › Copy User ID) reach your agent, and only in the bot's direct message. Server channels, other users and other bots are ignored (a linked person who writes to the bot in a server only gets the pointer to the direct message). The bot asks Discord for direct messages, its servers and their message events without content (no privileged intent). Linking, the allowlist and Disconnect are the person's own: an agent cannot change them (<code>403</code>).</p>
@@ -187,7 +187,7 @@
 </ul>
 <h3 id="set-it-up_3">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Chat apps › Email (⌘K › "Add Email"). Type the mailbox address and paste the app password. For another provider also type its IMAP and SMTP server (<code>host</code> or <code>host:port</code>; servers on the server's own network are refused, and without TLS from the start the server must offer STARTTLS). Click <strong>Connect</strong>: Taskdesk signs in to both servers first and says what is wrong if one refuses.</li>
+<li>In Taskdesk: Settings › Chat apps › Email (⌘K › &quot;Add Email&quot;). Type the mailbox address and paste the app password. For another provider also type its IMAP and SMTP server (<code>host</code> or <code>host:port</code>; servers on the server's own network are refused, and without TLS from the start the server must offer STARTTLS). Click <strong>Connect</strong>: Taskdesk signs in to both servers first and says what is wrong if one refuses.</li>
 <li>Click <strong>Link my address</strong>. From your own address, write a mail to the agent's mailbox with the code <code>TD-…</code> as the subject or the text (the page's link opens it). The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to the agent's mailbox, or answer its mails.</p>
@@ -209,13 +209,14 @@
 </ul>
 <h2 id="how-it-works-for-developers">How it works (for developers)</h2>
 <ul>
-<li><code>server/channels.ts</code> is the core: the one chat per person (<code>&lt;data&gt;/assistant/&lt;person&gt;.json</code>: its task, the messenger it answers on, the last message number), cards as numbered text (<code>cardAsk</code>, <code>cardDone</code>, <code>outgoingMd</code>), typed or tapped numbers as picks (<code>routeReply</code>), a GitHub card (<code>/api/bug-reports/offer</code>, <code>isDraftCard</code>) says to answer 1 to send it, commands, link codes (<code>linkCode</code>, <code>claimCode</code>), the dispatcher that sends the chat's new events to the messenger (<code>startChannels</code>).</li>
+<li><code>server/channels.ts</code> is the core: the one chat per person (<code>&lt;data&gt;/assistant/&lt;person&gt;.json</code>: its task, the messenger it answers on, the last message number), cards as numbered text (<code>cardAsk</code>, <code>cardDone</code>, <code>outgoingMd</code>), typed or tapped numbers as picks (<code>routeReply</code>), commands, link codes (<code>linkCode</code>, <code>claimCode</code>), the dispatcher that sends the chat's new events to the messenger (<code>startChannels</code>).</li>
 <li>Each messenger is an adapter (<code>Channel</code>: <code>send</code>, <code>typing</code>, <code>react</code>, <code>format</code>, <code>maxLen</code>, <code>buttons</code>) that calls <code>inbound()</code> for every message it lets in. WhatsApp is <code>server/whatsapp.ts</code>, Telegram <code>server/telegram.ts</code> (plain <code>fetch</code> to the Bot API, no library), Slack <code>server/slack.ts</code> (the Web API with plain <code>fetch</code>, Socket Mode over Node's own WebSocket, the app made from <code>SLACK_MANIFEST</code>), Discord <code>server/discord.ts</code> (the REST API with plain <code>fetch</code>, the Gateway over Node's own WebSocket with resume, slash commands registered for direct messages), Email <code>server/email.ts</code> (IMAP with <code>imapflow</code>, SMTP with <code>nodemailer</code>, mails read with <code>mailparser</code>).</li>
 <li>The API: <code>GET /api/chat</code> (which messengers, which are linked), <code>POST /api/chat/send|react|new</code> for the agent; <code>GET /api/channels/&lt;id&gt;</code> and <code>POST /api/channels/&lt;id&gt;/setup|link|allow|unlink</code> for the Settings page (<code>server/routes/channels.ts</code>, <code>web/Messenger.tsx</code>).</li>
 <li>Tests: <code>server/telegram.test.ts</code> runs the adapter against a fake Bot API (<code>TASKDESK_TELEGRAM_API</code>), <code>server/slack.test.ts</code> against a fake Slack with a Socket Mode WebSocket (<code>TASKDESK_SLACK_API</code>), <code>server/discord.test.ts</code> against a fake Discord REST API and Gateway (<code>TASKDESK_DISCORD_API</code>, <code>TASKDESK_DISCORD_GATEWAY</code>), <code>server/channels.test.ts</code> the core with a fake messenger.</li>
 </ul>
+
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/channels.md">docs/channels.md</a> on GitHub. Plain text: <a href="messengers.md">messengers.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/channels.md">docs/channels.md</a> on GitHub. Plain text: <a href="messengers.md">messengers.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

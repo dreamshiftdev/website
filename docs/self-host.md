@@ -76,8 +76,7 @@ A code is good for one device for 30 minutes. Every SSH login shows a fresh one 
 phone). Someone else connects as their own person:
 `sudo /srv/taskdesk/app/scripts/add-person.sh <id> --login <id>@taskdesk.invalid`, then `sudo taskdesk-join <id>`
 ([SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
-Tailscale server their login) shows the invite link at the end; the ⋯ menu of a person's row there changes their role
-or removes them from the server (`scripts/remove-person.sh` by hand).
+Tailscale server their login) shows the invite link at the end.
 
 Watching the install: the same SSH, `tail -f /var/log/taskdesk-bootstrap.log`.
 
@@ -268,7 +267,7 @@ days; after many reinstalls on one IP the install takes `<the IP>.nip.io` by its
 ## With Tailscale instead
 
 If you already use Tailscale, the server can live on your tailnet instead: generate an auth key at
-[Tailscale › Settings › Passwords and keys › Keys](https://login.tailscale.com/admin/settings/keys) ("Pre-approved" on, "Reusable" and
+[Tailscale › Settings › Keys](https://login.tailscale.com/admin/settings/keys) ("Pre-approved" on, "Reusable" and
 "Ephemeral" off, no tags) and put `TASKDESK_NETWORK=tailscale` and `TS_AUTHKEY=tskey-auth-…` into the user data's env
 lines (or `curl -fsSL https://taskdesk.dev/install.sh | sudo TS_AUTHKEY=tskey-auth-… bash`; with
 `TASKDESK_NETWORK=tailscale` and no key, in a terminal, it prints a sign-in link). The web UI is then at

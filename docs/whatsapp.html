@@ -52,10 +52,10 @@
 </ul>
 <h2 id="link-a-number">Link a number</h2>
 <ol>
-<li>Open Taskdesk › Settings › Chat apps › WhatsApp (key <code>⇧H</code>, or ⌘K › "Add WhatsApp").</li>
+<li>Open Taskdesk › Settings › Chat apps › WhatsApp (key <code>⇧H</code>, or ⌘K › &quot;Add WhatsApp&quot;).</li>
 <li><strong>Step 1:</strong> type your own WhatsApp number with its country code (e.g. <code>+1 555 0100</code>). It goes on <strong>Who may write to the assistant</strong> and is never linked.</li>
 <li><strong>Step 2:</strong> set up the second WhatsApp (WhatsApp Business with a second number) and tick that you did.</li>
-<li><strong>Step 3:</strong> choose <strong>QR code</strong> (or <strong>Code by phone number</strong> when you cannot scan this screen). In the second WhatsApp: Settings › Linked devices › Link a device. Scan the QR code, or tap "Link with phone number instead" and type the 8-character code.</li>
+<li><strong>Step 3:</strong> choose <strong>QR code</strong> (or <strong>Code by phone number</strong> when you cannot scan this screen). In the second WhatsApp: Settings › Linked devices › Link a device. Scan the QR code, or tap &quot;Link with phone number instead&quot; and type the 8-character code.</li>
 <li>The page turns to <strong>Linked</strong>, and the WhatsApp row in Settings shows the same state.</li>
 </ol>
 <p>Taskdesk refuses your own number as the linked one: a pairing code for it is not made, and a QR code scanned with your own WhatsApp is logged out again at once, with a note what to do instead.</p>
@@ -75,7 +75,7 @@
 <li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/config.json</code>: the allowlist, the chat task, settings.</li>
 <li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/auth/</code>: the linked-device keys (folder mode 0700). Whoever has these can read the number's chats.</li>
 <li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/chat/YYYY-MM.jsonl</code>: every message in and out, so the agent can look up older messages.</li>
-<li>The chat's own folder in your home (default <code>~/.claude/wa</code>): the agent's notes for the chat (<code>threads.md</code>, reminder lists). To use another folder, set <code>"notes": "assistant/wa"</code> (relative to your home, or <code>~/…</code>) in <code>config.json</code>. A path outside your home is ignored.</li>
+<li>The chat's own folder in your home (default <code>~/.claude/wa</code>): the agent's notes for the chat (<code>threads.md</code>, reminder lists). To use another folder, set <code>&quot;notes&quot;: &quot;assistant/wa&quot;</code> (relative to your home, or <code>~/…</code>) in <code>config.json</code>. A path outside your home is ignored.</li>
 </ul>
 <p><code>&lt;data&gt;</code> is <code>~/.taskdesk</code> on a Mac, or the server's <code>TASKDESK_DATA</code>.</p>
 <h2 id="risks">Risks</h2>
@@ -95,6 +95,7 @@
 <li><code>GET /api/whatsapp/status</code>: the whole state for the settings page (the allowlist, the QR code while linking).</li>
 <li><code>POST /api/whatsapp/link {phone?}</code>, <code>/unlink</code>, <code>/allow {numbers}</code>, <code>/new</code>, <code>/send {text}</code>, <code>/react {emoji, to?}</code>, <code>/invite {person}</code>: see <code>server/routes/whatsapp.ts</code>.</li>
 </ul>
+
     </article>
     <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/whatsapp.md">docs/whatsapp.md</a> on GitHub. Plain text: <a href="whatsapp.md">whatsapp.md</a>.</p>
   </div>

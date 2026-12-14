@@ -4,10 +4,27 @@
 #
 #   python3 scripts/docs.py --app ~/Source/taskdesk      (a checkout of taskdeskdev/taskdesk, its master branch)
 #
-# Needs Python 3 with the markdown package (pip install markdown).
-import argparse, datetime, html, json, pathlib, re, subprocess, sys
+# Needs Python 3 with markdown-it-py and mdit-py-plugins (pip install markdown-it-py mdit-py-plugins).
+import argparse, datetime, html, json, pathlib, re, subprocess, sys, unicodedata
 
-import markdown
+from markdown_it import MarkdownIt
+from mdit_py_plugins.anchors import anchors_plugin
+
+
+def render(md):
+    """CommonMark, like the app's own viewer and GitHub. Heading ids as the docs have always had them."""
+    seen = {}
+
+    def slug(text):
+        v = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode('ascii')
+        v = re.sub(r'[^\w\s-]', '', v).strip().lower()
+        v = re.sub(r'[-\s]+', '-', v)
+        seen[v] = seen.get(v, 0) + 1
+        return v if seen[v] == 1 else f'{v}_{seen[v] - 1}'
+
+    parser = MarkdownIt('commonmark').enable('table')
+    parser.use(anchors_plugin, max_level=6, slug_func=slug)
+    return parser.render(md)
 
 SITE = 'https://taskdesk.dev'
 REPO = 'https://github.com/taskdeskdev/taskdesk'
@@ -189,7 +206,7 @@ def main():
         md = (app / e['src']).read_text()
         md = fix_links(md, e['src'], entries)
         e['date'] = git_date(app, e['src'])
-        body = markdown.markdown(md, extensions=['tables', 'fenced_code', 'toc', 'sane_lists'])
+        body = render(md)
         src_link = f'{REPO}/blob/master/{e["src"]}'
         body = (f'    <p class="doc-crumb"><a href="./">Docs</a> / {html.escape(e["title"])}</p>\n'
                 f'    <article class="doc-body">\n{body}\n    </article>\n'

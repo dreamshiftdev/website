@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://taskdesk.dev/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Memory","description":"One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.","url":"https://taskdesk.dev/docs/memory.html","mainEntityOfPage":"https://taskdesk.dev/docs/memory.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Memory","item":"https://taskdesk.dev/docs/memory.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Memory","description":"One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.","url":"https://taskdesk.dev/docs/memory.html","mainEntityOfPage":"https://taskdesk.dev/docs/memory.html","dateModified":"2026-12-13","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Memory","item":"https://taskdesk.dev/docs/memory.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -47,25 +47,32 @@
 <h2 id="what-it-is">What it is</h2>
 <p>A folder of plain Markdown files in the person's home, by default <code>~/.taskdesk/memory</code>:</p>
 <ul>
-<li>one fact per file, <code>&lt;name&gt;.md</code>, with frontmatter:</li>
-</ul>
-<p>```markdown</p>
-<hr />
-<p>name: merge-without-asking
-  description: Taskdesk PRs the person asked for: merge and deploy after green CI, no card
-  metadata:
-    type: feedback          # user | feedback | project | reference
-    updated: 2026-12-07
-    source: task:abc123     # who wrote it: a task, the person, claude-code (imported)
-    project: /home/alice/Source/app   # optional: the note only matters in this folder</p>
-<hr />
-<p>Merge and deploy after CI is green.</p>
-<p><strong>Why:</strong> the person said so on 2026-12-01.
-  ```</p>
-<ul>
-<li>a note that exists keeps its own name: a <code>name</code> that is the file name of a note in the store (with or without <code>.md</code>, also one Claude Code wrote, such as <code>feedback_testing</code>, or an import's <code>&lt;name&gt;--&lt;project&gt;</code>) updates that note;</li>
-<li>a new note's name is lower-case kebab, made from the <code>name</code> given or else the description; text with letters of another script (Bengali, Japanese, …) gets what is left of that, or <code>note</code>, then <code>-</code> and the first 8 hex of the sha1 of the text (case, Unicode form and spaces folded), so two different notes never share a name and the same text keeps its note, and its index line shows the original words as the title;</li>
-<li><code>MEMORY.md</code>, the index: one line per note, <code>- [Title](https://github.com/taskdeskdev/taskdesk/blob/master/docs/name.md) — hook</code>.</li>
+<li>
+<p>one fact per file, <code>&lt;name&gt;.md</code>, with frontmatter:</p>
+<pre><code class="language-markdown">---
+name: merge-without-asking
+description: Taskdesk PRs the person asked for: merge and deploy after green CI, no card
+metadata:
+  type: feedback          # user | feedback | project | reference
+  updated: 2026-12-07
+  source: task:abc123     # who wrote it: a task, the person, claude-code (imported)
+  project: /home/alice/Source/app   # optional: the note only matters in this folder
+---
+
+Merge and deploy after CI is green.
+
+**Why:** the person said so on 2026-12-01.
+</code></pre>
+</li>
+<li>
+<p>a note that exists keeps its own name: a <code>name</code> that is the file name of a note in the store (with or without <code>.md</code>, also one Claude Code wrote, such as <code>feedback_testing</code>, or an import's <code>&lt;name&gt;--&lt;project&gt;</code>) updates that note;</p>
+</li>
+<li>
+<p>a new note's name is lower-case kebab, made from the <code>name</code> given or else the description; text with letters of another script (Bengali, Japanese, …) gets what is left of that, or <code>note</code>, then <code>-</code> and the first 8 hex of the sha1 of the text (case, Unicode form and spaces folded), so two different notes never share a name and the same text keeps its note, and its index line shows the original words as the title;</p>
+</li>
+<li>
+<p><code>MEMORY.md</code>, the index: one line per note, <code>- [Title](https://github.com/taskdeskdev/taskdesk/blob/master/docs/name.md) — hook</code>.</p>
+</li>
 </ul>
 <p>This is exactly the format of Claude Code's own auto memory, so Claude Code uses the folder natively and nothing has to be converted.</p>
 <table>
@@ -135,13 +142,13 @@
 <li>Claude Code outside Taskdesk (a terminal) is pointed at the store too: <code>~/.claude/settings.json</code> gets <code>autoMemoryDirectory: ~/.taskdesk/memory</code> (or <code>TASKDESK_MEMORY_DIR</code>), only when it was unset or one of Claude Code's own folders (never a folder the person chose; the file before is kept as <code>settings.json.before-taskdesk-memory</code>; a settings file that is a link stays a link, the change goes to the file it points at). Only the service does this, by the person's mode; the sync from the computer only imports.</li>
 </ul>
 <h2 id="modes">Modes</h2>
-<p>Settings › Memory (⌘K "Memory"; agents: <code>POST /api/settings</code> with <code>{memory}</code>), each person's own:</p>
+<p>Settings › Memory (⇧J, ⌘K &quot;Memory&quot;; agents: <code>POST /api/settings</code> with <code>{memory}</code>), each person's own:</p>
 <ul>
 <li><strong>Taskdesk memory</strong> (default): as above.</li>
 <li><strong>Each model its own</strong>: Claude Code keeps its own memory; the other models get none from Taskdesk; no memory tools.</li>
 <li><strong>Off</strong>: no memory, also Claude Code's own is off (<code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code>).</li>
 </ul>
-<p>Picking "each model its own" or "off" gives Claude Code its own folder back at once (<code>autoMemoryDirectory</code> as it was before, or unset; only while it still points at the store). Picking Taskdesk memory again imports and points it at the store again.</p>
+<p>Picking &quot;each model its own&quot; or &quot;off&quot; gives Claude Code its own folder back at once (<code>autoMemoryDirectory</code> as it was before, or unset; only while it still points at the store). Picking Taskdesk memory again imports and points it at the store again.</p>
 <p><code>TASKDESK_MEMORY=off|native</code> sets it for everyone of a service; <code>TASKDESK_MEMORY_DIR</code> moves the store (single user only); <code>TASKDESK_MEMORY_IMPORT=off</code> stops the import timer.</p>
 <p>Private sessions (the computer's private side) keep their own folder (<code>&lt;data&gt;/private-memory</code>) and never touch the store: Settings › Memory there shows that folder, and the private side neither imports nor points Claude Code anywhere. Incognito tasks have no memory.</p>
 <h2 id="the-nightly-run-keeps-it-right">The nightly run keeps it right</h2>
@@ -154,7 +161,7 @@
 <li>says on the morning card what changed. Every change can be undone (the trash).</li>
 </ol>
 <h2 id="sync-between-the-persons-computer-and-the-server">Sync between the person's computer and the server</h2>
-<p><code>taskdesk memory sync</code> (kit, every 10 minutes from the computer's sync job; <code>kit/docs/server.md</code> "Memory") keeps the computer's store and the server's the same: the newer file wins, <code>MEMORY.md</code> is merged, and a forgotten note goes to the trash on the other side too (its tombstone).</p>
+<p><code>taskdesk memory sync</code> (kit, every 10 minutes from the computer's sync job; <code>kit/docs/server.md</code> &quot;Memory&quot;) keeps the computer's store and the server's the same: the newer file wins, <code>MEMORY.md</code> is merged, and a forgotten note goes to the trash on the other side too (its tombstone).</p>
 <h2 id="where-it-is-in-the-code">Where it is in the code</h2>
 <ul>
 <li><code>kit/lib/memstore.mjs</code>: the store and its rules (no dependencies; also the command <code>taskdesk memory list|get|search|brief|save|forget|restore|reindex|lint|import --json</code>). Tests <code>kit/test/memstore.test.mjs</code>.</li>
@@ -164,8 +171,9 @@
 <li><code>web/Memory.tsx</code>: Settings › Memory.</li>
 <li><code>kit/lib/memsync.mjs</code>, <code>kit/lib/memory-io.mjs</code>: the sync, with tombstones.</li>
 </ul>
+
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

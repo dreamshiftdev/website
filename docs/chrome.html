@@ -43,10 +43,11 @@
     <p class="doc-crumb"><a href="./">Docs</a> / Chrome and the agents</p>
     <article class="doc-body">
 <h1 id="chrome-and-the-agents">Chrome and the agents</h1>
-<p>Agents check their work in the person's real Chrome (their logins, their tabs). They use the Chrome DevTools MCP with <code>--autoConnect</code>, the kit's pinned <code>chrome-devtools</code> recipe: add it with <code>taskdesk add chrome-devtools</code>. Chrome asks "Allow" when a session connects; turn it on once at <code>chrome://inspect/#remote-debugging</code> (Chrome 144 or newer). The agent prompt (<code>server/prompts.ts</code>) tells agents to use the <code>chrome-devtools</code> tools first and the <strong>Claude in Chrome</strong> extension only as a fallback.</p>
+<p>Agents check their work in the person's real Chrome (their logins, their tabs). They use the Chrome DevTools MCP with <code>--autoConnect</code>, the kit's pinned <code>chrome-devtools</code> recipe: add it with <code>taskdesk add chrome-devtools</code>. Chrome asks &quot;Allow&quot; when a session connects; turn it on once at <code>chrome://inspect/#remote-debugging</code> (Chrome 144 or newer). The agent prompt (<code>server/prompts.ts</code>) tells agents to use the <code>chrome-devtools</code> tools first and the <strong>Claude in Chrome</strong> extension only as a fallback.</p>
 <p>https://github.com/ChromeDevTools/chrome-devtools-mcp · https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect</p>
 <p><code>--remote-debugging-port</code> on the default profile does not work: Chrome 136 and newer block it.</p>
 <p>Maintainers: why this replaced the Claude in Chrome extension is in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/chrome.md">maintainers/chrome.md</a>.</p>
+
     </article>
     <p class="doc-meta">Updated 2026-12-08. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/chrome.md">docs/chrome.md</a> on GitHub. Plain text: <a href="chrome.md">chrome.md</a>.</p>
   </div>

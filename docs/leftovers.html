@@ -44,7 +44,7 @@
     <article class="doc-body">
 <p><a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md">← README</a></p>
 <h1 id="leftovers-orphaned-dev-servers-containers-and-worktrees">Leftovers: orphaned dev servers, containers and worktrees</h1>
-<p>Finished subagents sometimes leave things running: a vite or <code>tsx</code> server from a worktree whose PR is merged, a docker container named after that worktree, a small <code>python -m http.server</code> or a headless browser started from a session scratchpad, and the worktree itself. They hold ports and memory, and their background tasks show as "running" or "failed" in the app for hours.</p>
+<p>Finished subagents sometimes leave things running: a vite or <code>tsx</code> server from a worktree whose PR is merged, a docker container named after that worktree, a small <code>python -m http.server</code> or a headless browser started from a session scratchpad, and the worktree itself. They hold ports and memory, and their background tasks show as &quot;running&quot; or &quot;failed&quot; in the app for hours.</p>
 <p>Two layers stop that:</p>
 <ol>
 <li><strong>Rules.</strong> Every subagent records the PIDs, ports, containers, databases and worktrees it starts, stops them itself (by PID or exact name, never by pattern) and ends its report with <code>Left running: none</code> or a list with reasons. The coordinator checks that line and runs the check below after every agent. Rules: <code>profiles/team/CLAUDE.md</code> and the <code>subagents</code> skill.</li>
@@ -92,11 +92,13 @@ Stop the orphaned items: taskdesk leftovers --clean
 </tbody>
 </table>
 <h2 id="orphaned-check-manually-in-use">Orphaned, check manually, in use</h2>
-<p><strong>Orphaned</strong> (only these are stopped by <code>--clean</code>):
-- the worktree folder is gone, or the process's folder is gone;
-- the worktree's branch has a merged or closed PR (<code>gh</code>), or its remote branch was deleted (<code>[gone]</code> upstream);
-- a container whose slug names no worktree any more;
-- a scratchpad process older than <code>scratchpadHours</code> (default 4).</p>
+<p><strong>Orphaned</strong> (only these are stopped by <code>--clean</code>):</p>
+<ul>
+<li>the worktree folder is gone, or the process's folder is gone;</li>
+<li>the worktree's branch has a merged or closed PR (<code>gh</code>), or its remote branch was deleted (<code>[gone]</code> upstream);</li>
+<li>a container whose slug names no worktree any more;</li>
+<li>a scratchpad process older than <code>scratchpadHours</code> (default 4).</li>
+</ul>
 <p>A worktree is only removed when it is clean and no other process still runs inside it.</p>
 <p><strong>Check manually</strong>: a merged worktree with uncommitted changes, one that still has a process running in it, a branch whose commits are all on the trunk but that has no merged PR (a fresh branch looks the same, so it is never cleaned), a container that matches a pattern without a slug.</p>
 <p><strong>In use</strong>: open PR or unmerged work, the main checkout, a scratchpad process younger than <code>scratchpadHours</code>.</p>
@@ -109,7 +111,7 @@ Stop the orphaned items: taskdesk leftovers --clean
 </ol>
 <p>It never kills by name or pattern (<code>pkill</code>, <code>killall</code>).</p>
 <h2 id="config">Config</h2>
-<p><code>"leftovers"</code> in the <code>profile.json</code> of an active profile, or in <code>~/.config/taskdesk/config.json</code> for one Mac. Lists from all of them are merged; for numbers the last one wins. No <code>setup</code> needed: the command reads it every time.</p>
+<p><code>&quot;leftovers&quot;</code> in the <code>profile.json</code> of an active profile, or in <code>~/.config/taskdesk/config.json</code> for one Mac. Lists from all of them are merged; for numbers the last one wins. No <code>setup</code> needed: the command reads it every time.</p>
 <pre><code class="language-json">{
   &quot;leftovers&quot;: {
     &quot;repos&quot;: [{ &quot;path&quot;: &quot;~/Source/app&quot;, &quot;defaultBranch&quot;: &quot;main-dev&quot; }, &quot;~/Source/website&quot;],
@@ -132,6 +134,7 @@ Stop the orphaned items: taskdesk leftovers --clean
 </ul>
 <h2 id="reminder-and-doctor">Reminder and doctor</h2>
 <p>The <code>leftovers-reminder</code> hook (team profile) runs on Stop in a coordinator session: an offline scan (no <code>gh</code>, PR states from the last online scan) at most every 5 minutes, and when it finds orphaned items, one line for you at most every 30 minutes, which the next prompt also gives to Claude. It never blocks and never cleans. <code>taskdesk doctor</code> shows the count in its <code>Leftovers</code> section.</p>
+
     </article>
     <p class="doc-meta">Updated 2026-12-06. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/leftovers.md">kit/docs/leftovers.md</a> on GitHub. Plain text: <a href="leftovers.md">leftovers.md</a>.</p>
   </div>

@@ -46,7 +46,7 @@
 <p>Get the app from the <a href="https://apps.apple.com/app/id6838464799">App Store</a> (Taskdesk: AI Agents), or try the newest builds in the <a href="https://testflight.apple.com/join/5MjGPRa6">beta on TestFlight</a>. Its first
 screen has Try the demo (sample tasks, nothing leaves the phone) next to the pairing. Paired with your own Taskdesk, it
 gets push notifications through the Taskdesk push relay. They are end-to-end encrypted: the relay and Apple only see
-"A task needs you", and the app decrypts the real text on the phone (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/push-relay/README.md">push-relay/README.md</a>;
+&quot;A task needs you&quot;, and the app decrypts the real text on the phone (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/push-relay/README.md">push-relay/README.md</a>;
 <code>TASKDESK_PUSH_RELAY=off</code> turns it off). The app itself reaches only the Taskdesk you pair it with, over Tailscale or the Taskdesk network (<a href="mesh.html">mesh.md</a>).
 The rest of this page is for building the app yourself on a Mac with Xcode and your own Apple ID. A build of your own
 uses your own push key and never the relay.</p>
@@ -85,24 +85,30 @@ approvals (website logins, payments, jobs on your computer) with Face ID. With a
 <li>A Mac with Xcode and its iOS platform: <code>xcodebuild -downloadPlatform iOS</code>, and <code>brew install xcodegen</code>.</li>
 <li>Your Apple ID in Xcode › Settings › Accounts (a free one works).</li>
 <li>On the iPhone: Developer Mode on (Settings › Privacy &amp; Security › Developer Mode; it shows after the first cable
-  connection with Xcode).</li>
+connection with Xcode).</li>
 <li>Tailscale on the iPhone and where Taskdesk runs, in the same tailnet, or the Taskdesk network (<a href="mesh.html">mesh.md</a>) instead.
-  The app works only over one of these two; there is no other way in.</li>
+The app works only over one of these two; there is no other way in.</li>
 <li>This repository on the Mac (<code>~/Source/taskdesk</code>), with <code>pnpm install</code> done.</li>
 </ul>
 <h2 id="build-and-install">Build and install</h2>
 <ol>
-<li>Connect the iPhone by cable and unlock it.</li>
-<li>In the repository:</li>
-</ol>
-<p><code>bash
-   TASKDESK_BUNDLE_ID=com.yourname.taskdesk pnpm mobile:install</code></p>
+<li>
+<p>Connect the iPhone by cable and unlock it.</p>
+</li>
+<li>
+<p>In the repository:</p>
+<pre><code class="language-bash">TASKDESK_BUNDLE_ID=com.yourname.taskdesk pnpm mobile:install
+</code></pre>
 <p>Pick any bundle id of your own (reverse domain, e.g. <code>com.yourname.taskdesk</code>); the default one belongs to another
-   team, so Xcode would refuse it. The script finds your team from the "Apple Development" certificate Xcode made
-   (<code>TASKDESK_TEAM=&lt;team id&gt;</code> picks another one), builds, installs on every paired iPhone and iPad it finds, and pairs
-   the app with the Taskdesk on this Mac.
-3. The first start asks for notifications (allow them if your build has push) and may ask to find devices on the local
-   network (allow it: a direct path to Taskdesk can need it).</p>
+team, so Xcode would refuse it. The script finds your team from the &quot;Apple Development&quot; certificate Xcode made
+(<code>TASKDESK_TEAM=&lt;team id&gt;</code> picks another one), builds, installs on every paired iPhone and iPad it finds, and pairs
+the app with the Taskdesk on this Mac.</p>
+</li>
+<li>
+<p>The first start asks for notifications (allow them if your build has push) and may ask to find devices on the local
+network (allow it: a direct path to Taskdesk can need it).</p>
+</li>
+</ol>
 <p>Put the settings into <code>~/.taskdesk/mobile.env</code> once, so later runs need no variables:</p>
 <pre><code class="language-bash">TASKDESK_BUNDLE_ID=com.yourname.taskdesk
 TASKDESK_PAIR=skip
@@ -112,13 +118,13 @@ when the iPhone is unlocked and on the same Wi-Fi as the Mac.</p>
 <h2 id="pair-it-with-your-taskdesk">Pair it with your Taskdesk</h2>
 <ul>
 <li><strong>Taskdesk on this Mac:</strong> the install pairs it (<code>TASKDESK_PAIR=local</code>, the default). Again later: <code>pnpm mobile:pair</code>
-  shows a QR code; the app's first screen scans it with the camera (or the iPhone's Camera app opens the link).</li>
-<li><strong>Taskdesk on a server:</strong> install with <code>TASKDESK_PAIR=skip</code>, then open the web UI, press <code>⇧I</code> (or ⌘K → "Connect phone",
-  Settings › Environments › Taskdesk network › Add a phone) and scan the QR code on the app's first screen, or tap "Open in the app" in Safari on the iPhone. "Enter the
-  details instead" there takes address, port and token (or the pasted link) by hand.
-  On a server with the Taskdesk network, <code>⇧I</code> shows the phone invite link instead (the same as Settings › Environments ›
-  Taskdesk network › Add a phone): one scan joins the network and pairs, no Tailscale on the iPhone. When the server
-  runs Tailscale too, "Use Tailscale instead" there shows the Tailscale code.</li>
+shows a QR code; the app's first screen scans it with the camera (or the iPhone's Camera app opens the link).</li>
+<li><strong>Taskdesk on a server:</strong> install with <code>TASKDESK_PAIR=skip</code>, then open the web UI, press <code>⇧I</code> (or ⌘K → &quot;Connect phone&quot;,
+Settings › Environments › Taskdesk network › Add a phone) and scan the QR code on the app's first screen, or tap &quot;Open in the app&quot; in Safari on the iPhone. &quot;Enter the
+details instead&quot; there takes address, port and token (or the pasted link) by hand.
+On a server with the Taskdesk network, <code>⇧I</code> shows the phone invite link instead (the same as Settings › Environments ›
+Taskdesk network › Add a phone): one scan joins the network and pairs, no Tailscale on the iPhone. When the server
+runs Tailscale too, &quot;Use Tailscale instead&quot; there shows the Tailscale code.</li>
 </ul>
 <p>The QR code holds your token: whoever has it controls your Taskdesk. Never share it or put it in a chat.</p>
 <h2 id="push">Push</h2>
@@ -128,50 +134,54 @@ Taskdesk side. Apple only takes a notification for an app from the key of the te
 builds the app uses their own key.</p>
 <ol>
 <li>Build with your paid team: <code>pnpm mobile:install</code> tries a build with push first (<code>TASKDESK_PUSH=auto</code>, the
-   default) and says at the end whether push is in it. A free Apple ID cannot sign push; the script then builds
-   without it by itself. <code>TASKDESK_PUSH=off</code> skips the try.</li>
-<li>At developer.apple.com › Certificates, Identifiers &amp; Profiles › Keys, make a key with "Apple Push Notifications
-   service (APNs)" and download the <code>.p8</code> file (you can download it only once). Note its Key ID and your Team ID.</li>
+default) and says at the end whether push is in it. A free Apple ID cannot sign push; the script then builds
+without it by itself. <code>TASKDESK_PUSH=off</code> skips the try.</li>
+<li>At developer.apple.com › Certificates, Identifiers &amp; Profiles › Keys, make a key with &quot;Apple Push Notifications
+service (APNs)&quot; and download the <code>.p8</code> file (you can download it only once). Note its Key ID and your Team ID.</li>
 <li>Give it to Taskdesk:
-   - <strong>Server:</strong> <code>sudo ./scripts/push-key.sh</code> (asks for the Key ID, the Team ID and the key text, then restarts
-     Taskdesk). Add <code>TASKDESK_APNS_TOPIC=com.yourname.taskdesk</code> (your bundle id) to <code>/etc/taskdesk/env</code>.
-   - <strong>Mac:</strong> <code>TASKDESK_APNS_KEY_FILE=/path/to/AuthKey_XXXXXXXXXX.p8</code>, <code>TASKDESK_APNS_KEY_ID</code>, <code>TASKDESK_APNS_TEAM_ID</code>
-     and <code>TASKDESK_APNS_TOPIC</code> in the service's environment (SETUP.md, "Push notifications").</li>
+<ul>
+<li><strong>Server:</strong> <code>sudo ./scripts/push-key.sh</code> (asks for the Key ID, the Team ID and the key text, then restarts
+Taskdesk). Add <code>TASKDESK_APNS_TOPIC=com.yourname.taskdesk</code> (your bundle id) to <code>/etc/taskdesk/env</code>.</li>
+<li><strong>Mac:</strong> <code>TASKDESK_APNS_KEY_FILE=/path/to/AuthKey_XXXXXXXXXX.p8</code>, <code>TASKDESK_APNS_KEY_ID</code>, <code>TASKDESK_APNS_TEAM_ID</code>
+and <code>TASKDESK_APNS_TOPIC</code> in the service's environment (SETUP.md, &quot;Push notifications&quot;).</li>
+</ul>
+</li>
 <li>In the app: Settings › Notifications › Send a test notification.</li>
 </ol>
-<p>Without push the app still works fully: Settings › Notifications says why there is none ("Not in this build", or
-"Taskdesk cannot reach this phone"), and every question, approval and done card waits in the app until you open it.
-The web UI and the Mac app can notify you too (⌘K → "Browser notifications: on").</p>
+<p>Without push the app still works fully: Settings › Notifications says why there is none (&quot;Not in this build&quot;, or
+&quot;Taskdesk cannot reach this phone&quot;), and every question, approval and done card waits in the app until you open it.
+The web UI and the Mac app can notify you too (⌘K → &quot;Browser notifications: on&quot;).</p>
 <h2 id="optional-parts">Optional parts</h2>
 <ul>
 <li><strong>Connectors that ask you</strong> (Settings › Connectors › Connectors that ask you): approve each task's use of a connector
-  at the level "Asks you" with Face ID. They are added in Taskdesk › Connectors; every sign-in stays on the server. A
-  Google or Microsoft account added on the iPhone earlier keeps working until 2027-06-30 and asks to be signed in
-  again on the server.</li>
+at the level &quot;Asks you&quot; with Face ID. They are added in Taskdesk › Connectors; every sign-in stays on the server. A
+Google or Microsoft account added on the iPhone earlier keeps working until 2027-06-30 and asks to be signed in
+again on the server.</li>
 <li><strong>Website logins from 1Password</strong> with Face ID approvals: docs/logins.md.</li>
-<li><strong>SMS codes</strong> an agent may fill: a Shortcuts automation on the iPhone, docs/logins.md "SMS codes".</li>
-<li><strong>Share to Taskdesk:</strong> the share sheet of any app (Safari, Photos, Files, Mail) has Taskdesk; it opens "Share to…",
-  like WhatsApp's chat picker: New task right on top, then the task list itself, so any session can take it: the same
-  views (Active with the Bots, Later, Archive, Flows), Mine or Everyone on a shared server, and a search. New task opens
-  with the shared text, links and files attached; a session opens its chat with the files attached and the text in the
-  reply box, so you write your message there (an archived or reminded task comes back when you send). The Android app's
-  share target does the same (the search rule is <code>web/sharetargets.ts</code>). The share extension
-  (<code>ios/TaskdeskShare</code>) hands them to the app through an App Group (<code>group.&lt;bundle id&gt;</code>, <code>ios/Taskdesk/ShareInbox.swift</code>),
-  which the signed builds (TestFlight, <code>pnpm mobile:install</code> with push) register by themselves; a build without
-  entitlements has no share target.</li>
+<li><strong>SMS codes</strong> an agent may fill: a Shortcuts automation on the iPhone, docs/logins.md &quot;SMS codes&quot;.</li>
+<li><strong>Share to Taskdesk:</strong> the share sheet of any app (Safari, Photos, Files, Mail) has Taskdesk; it opens &quot;Share to…&quot;,
+like WhatsApp's chat picker: New task right on top, then the task list itself, so any session can take it: the same
+views (Active with the Bots, Later, Archive, Flows), Mine or Everyone on a shared server, and a search. New task opens
+with the shared text, links and files attached; a session opens its chat with the files attached and the text in the
+reply box, so you write your message there (an archived or reminded task comes back when you send). The Android app's
+share target does the same (the search rule is <code>web/sharetargets.ts</code>). The share extension
+(<code>ios/TaskdeskShare</code>) hands them to the app through an App Group (<code>group.&lt;bundle id&gt;</code>, <code>ios/Taskdesk/ShareInbox.swift</code>),
+which the signed builds (TestFlight, <code>pnpm mobile:install</code> with push) register by themselves; a build without
+entitlements has no share target.</li>
 </ul>
 <h2 id="when-something-goes-wrong">When something goes wrong</h2>
 <ul>
-<li><strong>"No Apple Development certificate":</strong> sign in with your Apple ID in Xcode › Settings › Accounts, then run again.</li>
-<li><strong>"No paired iPhone or iPad found":</strong> unlock it and connect the cable; the first time, trust the Mac on the iPhone and
-  open Xcode › Window › Devices once.</li>
-<li><strong>The app says "Offline":</strong> on Tailscale, it is off on the iPhone or on the Taskdesk machine, or they are in
-  different tailnets. On the Taskdesk network: the server's relay (443/tcp) is not reachable from the phone's network,
-  or the phone was removed in Settings › Environments › Taskdesk network; connect again with a new phone code (⇧I on the server).</li>
+<li><strong>&quot;No Apple Development certificate&quot;:</strong> sign in with your Apple ID in Xcode › Settings › Accounts, then run again.</li>
+<li><strong>&quot;No paired iPhone or iPad found&quot;:</strong> unlock it and connect the cable; the first time, trust the Mac on the iPhone and
+open Xcode › Window › Devices once.</li>
+<li><strong>The app says &quot;Offline&quot;:</strong> on Tailscale, it is off on the iPhone or on the Taskdesk machine, or they are in
+different tailnets. On the Taskdesk network: the server's relay (443/tcp) is not reachable from the phone's network,
+or the phone was removed in Settings › Environments › Taskdesk network; connect again with a new phone code (⇧I on the server).</li>
 <li><strong>The app stopped opening after a week:</strong> a free Apple ID signs for 7 days. Run <code>pnpm mobile:install</code> again.</li>
 <li><strong>Two Taskdesk apps on the iPhone:</strong> you installed under two bundle ids. Keep one <code>TASKDESK_BUNDLE_ID</code> and delete
-  the other app.</li>
+the other app.</li>
 </ul>
+
     </article>
     <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
   </div>
