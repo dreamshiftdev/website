@@ -85,6 +85,8 @@ body.beta { --line: #f1dfb8; }
 .badge img { display: block; height: 50px; width: auto; }
 .badge em { font-style: normal; }
 .badge.soon { color: var(--muted); }
-.badge.soon img { height: 50px; }
+.badge.soon img { height: 50px; filter: grayscale(1); opacity: .6; }
 .dl-card [data-os="ios"], .dl-card [data-os="android"] { display: block; }
 .dl-card [data-os="android"] { margin-top: 4px; }
+
+.dl-card [data-os="android"] { margin-top: 14px; }
