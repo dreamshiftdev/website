@@ -14,6 +14,11 @@
     var sec = document.querySelector('.dl-os[data-os="' + os + '"]');
     if (sec) { sec.classList.add('me'); sec.closest('.dl-card').classList.add('me'); }
   }
+  // On a phone the phone apps come first, above the computer.
+  if (os === 'ios' || os === 'android') {
+    var mob = document.querySelector('.dl-card[data-card="mobile"]');
+    if (mob) mob.parentNode.insertBefore(mob, mob.parentNode.firstElementChild);
+  }
 
   function cmds() {
     var b = chan === 'beta';
@@ -93,8 +98,18 @@
   });
   // The "?" next to the Mac files: hover or focus shows the tip, a tap keeps it open.
   document.querySelectorAll('.dl-q').forEach(function (q) {
-    var help = q.parentNode;
-    q.addEventListener('click', function (e) { e.stopPropagation(); var on = !help.classList.contains('open'); help.classList.toggle('open', on); q.setAttribute('aria-expanded', on); });
+    var help = q.parentNode, tip = help.querySelector('.dl-tip');
+    // The tip hangs to the left of the "?"; where the "?" wraps to the start of a narrow line
+    // that runs off the screen, so it is moved back inside the page (12 px from each edge).
+    function place() {
+      tip.style.right = '';
+      var r = tip.getBoundingClientRect(), w = document.documentElement.clientWidth, pad = 12, shift = 0;
+      if (r.left < pad) shift = pad - r.left; else if (r.right > w - pad) shift = w - pad - r.right;
+      if (shift) tip.style.right = (parseFloat(getComputedStyle(tip).right) - shift) + 'px';
+    }
+    help.addEventListener('mouseenter', place);
+    q.addEventListener('focus', place);
+    q.addEventListener('click', function (e) { e.stopPropagation(); var on = !help.classList.contains('open'); if (on) place(); help.classList.toggle('open', on); q.setAttribute('aria-expanded', on); });
     document.addEventListener('click', function (e) { if (!help.contains(e.target)) { help.classList.remove('open'); q.setAttribute('aria-expanded', false); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { help.classList.remove('open'); q.setAttribute('aria-expanded', false); } });
   });

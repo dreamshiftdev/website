@@ -133,7 +133,7 @@ body.beta { --line: #f1dfb8; }
 .dl-help { position: relative; display: inline-flex; align-items: center; }
 .dl-q { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; padding: 0; }
 .dl-q:hover, .dl-q:focus-visible, .dl-help.open .dl-q { color: var(--ink); border-color: var(--ch); }
-.dl-tip { position: absolute; z-index: 5; right: -6px; top: calc(100% + 10px); width: 270px; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .35); font-size: 13.5px; line-height: 1.55; white-space: normal; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+.dl-tip { position: absolute; z-index: 5; right: -6px; top: calc(100% + 10px); width: min(270px, calc(100vw - 24px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .35); font-size: 13.5px; line-height: 1.55; white-space: normal; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
 .dl-help:hover .dl-tip, .dl-q:focus-visible + .dl-tip, .dl-help.open .dl-tip { opacity: 1; visibility: visible; transform: none; }
 .dl-tip b { font-size: inherit; font-weight: 600; letter-spacing: 0; display: inline; }
 .dl-tip-ic { width: 13px; height: 13px; fill: currentColor; vertical-align: -1px; }
