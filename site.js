@@ -294,10 +294,6 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
     var alt = o && o.intel ? '<a class="dl-alt" href="' + o.intel + '">Download for Mac with Intel</a>' : '';
     var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + alt + other;
-    // The hero's small print gets the same link.
-    [].forEach.call(document.querySelectorAll('[data-dl-alt]'), function (el) {
-      el.innerHTML = o && o.intel ? ' · <a href="' + o.intel + '">Mac with Intel</a>' : '';
-    });
     [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));
