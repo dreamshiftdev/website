@@ -106,3 +106,6 @@ body.beta { --line: #f1dfb8; }
 .chip.main .dl-get { stroke: #141210; }
 .dl-card .dl-os.me .dl-row:first-child { box-shadow: none; }
 @media (max-width: 560px) { .dl-chips { width: 100%; } }
+
+.dl-os[id] { scroll-margin-top: 96px; }
+.dl-line:target { border-color: var(--ch); box-shadow: 0 0 0 1px var(--ch); }

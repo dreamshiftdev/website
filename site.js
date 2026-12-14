@@ -304,6 +304,26 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     document.dispatchEvent(new Event('td:dl'));
   }
   render();
+  // A small arrow next to the top bar's download button: the other platforms, each straight to its place on the downloads page.
+  (function () {
+    var btn = document.querySelector('header.top a.btn-primary');
+    if (!btn) return;
+    var DIR = LOGOS.replace(/logos\.svg$/, '') + ALL;
+    var ITEMS = [['apple', 'macOS', 'mac'], ['windows', 'Windows', 'windows'], ['linux', 'Linux', 'linux'], ['apple', 'iPhone and iPad', 'ios'], ['android', 'Android', 'android'], ['terminal', 'Server', 'server']];
+    var chev = document.createElement('button');
+    chev.type = 'button'; chev.className = 'dl-chev'; chev.setAttribute('aria-label', 'Other platforms'); chev.setAttribute('aria-haspopup', 'true'); chev.setAttribute('aria-expanded', 'false');
+    chev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var menu = document.createElement('div');
+    menu.className = 'dl-menu'; menu.hidden = true;
+    menu.innerHTML = ITEMS.map(function (i) { return '<a href="' + DIR + '#' + i[2] + '">' + icon(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') + '<a class="all" href="' + DIR + '"><span>All downloads</span></a>';
+    btn.insertAdjacentElement('afterend', chev);
+    chev.insertAdjacentElement('afterend', menu);
+    btn.classList.add('has-chev');
+    function set(open) { if (open) { var r = chev.getBoundingClientRect(); menu.style.right = Math.max(8, innerWidth - r.right) + 'px'; menu.style.top = (r.bottom + 8) + 'px'; } menu.hidden = !open; chev.setAttribute('aria-expanded', String(open)); }
+    chev.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
   // Chrome and Edge name the chip on request: an Intel Mac then gets the Intel build.
   var uad = navigator.userAgentData;
   if (MAC_SPLIT && mine === 'mac' && uad && uad.getHighEntropyValues) {

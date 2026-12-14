@@ -58,9 +58,9 @@
           <h2>Computer</h2>
           <p class="dl-lede">Mac, Windows and Linux.</p>
           <div class="dl-lines">
-            <div class="dl-os dl-line" data-os="mac"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><b>macOS</b><span class="dl-chips"><a class="chip main" data-file="Taskdesk-arm64.dmg">Apple silicon<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x64.dmg">Intel<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
-            <div class="dl-os dl-line" data-os="windows"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#windows"/></svg><b>Windows</b><span class="dl-chips"><a class="chip main" data-file="TaskdeskSetup.exe">Windows 10, 11<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
-            <div class="dl-os dl-line" data-os="linux"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#linux"/></svg><b>Linux</b><span class="dl-chips"><a class="chip main" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">Ubuntu, Debian<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">Fedora<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">AppImage<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
+            <div class="dl-os dl-line" data-os="mac" id="mac"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><b>macOS</b><span class="dl-chips"><a class="chip main" data-file="Taskdesk-arm64.dmg">Apple silicon<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x64.dmg">Intel<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
+            <div class="dl-os dl-line" data-os="windows" id="windows"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#windows"/></svg><b>Windows</b><span class="dl-chips"><a class="chip main" data-file="TaskdeskSetup.exe">Windows 10, 11<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
+            <div class="dl-os dl-line" data-os="linux" id="linux"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#linux"/></svg><b>Linux</b><span class="dl-chips"><a class="chip main" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">Ubuntu, Debian<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">Fedora<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">AppImage<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
           </div>
           <p class="dl-note">AppImage: run <code>chmod +x Taskdesk-*.AppImage</code> once, then double-click it.</p>
           <div class="dl-os" data-os="terminal">
@@ -78,10 +78,10 @@
           <h2>Mobile</h2>
           <p class="dl-lede">iPhone, iPad and Android.</p>
           <div class="dl-rows">
-            <div class="dl-os" data-os="ios">
+            <div class="dl-os" data-os="ios" id="ios">
               <a class="badge" href="https://apps.apple.com/app/id6838464799" data-store="https://apps.apple.com/app/id6838464799" data-beta-store="https://testflight.apple.com/join/5MjGPRa6"><img src="media/badge-app-store.svg" width="150" height="50" alt="Download on the App Store"><em data-store-label hidden>Beta on TestFlight</em></a>
             </div>
-            <div class="dl-os" data-os="android">
+            <div class="dl-os" data-os="android" id="android">
               <span class="badge soon" aria-disabled="true"><img src="media/badge-google-play.png" width="168" height="50" alt="Get it on Google Play"><em>Coming soon</em></span>
             </div>
           </div>
@@ -90,7 +90,7 @@
         <div class="dl-card" data-card="server">
           <h2>Server</h2>
           <p class="dl-lede">Runs your agents around the clock.</p>
-          <div class="dl-os" data-os="server">
+          <div class="dl-os" data-os="server" id="server">
             <div class="term-box"><code data-server-cmd></code><button type="button" class="copy-c" data-copy>Copy</button></div>
             <p class="term-note">On a fresh Ubuntu server, as root or with sudo.</p>
           </div>
