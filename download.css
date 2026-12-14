@@ -172,3 +172,4 @@ body.beta { --line: #f1dfb8; }
 .dl-card .copy-c { align-self: center; }
 @media (max-width: 520px) { .dl-card .term-box { gap: 8px; padding-left: 12px; } .dl-card .term-box code { font-size: 11px; } }
 @media (max-width: 520px) { .dl-card .term-box code { white-space: normal; word-break: normal; overflow-wrap: break-word; line-height: 1.5; } }
+.dl-card h2 { max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
