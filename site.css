@@ -322,12 +322,15 @@ footer a:hover { color: var(--ink); }
 /* Top bar: GitHub with its logo and the star count (stars.json, written at deploy) */
 .gh .lg { width: 16px; height: 16px; color: currentColor; }
 .gh .stars { margin-left: 2px; padding-left: 9px; border-left: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; color: var(--muted); }
-.top.ondark .gh .stars { border-left-color: #3d3834; color: #a8a29e; }
+.top .gh { border: 0; gap: 7px; color: var(--muted); font-weight: 500; }
+.top .gh > span:not(.stars) { display: none; }
+.top .gh .stars { margin: 0; padding: 0; border: 0; color: inherit; }
+.top.ondark .gh { color: var(--band-muted); }
+.top .gh:is(:hover, :focus-visible), .top.ondark .gh:is(:hover, :focus-visible) { color: var(--live); background: transparent; }
 .dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
 /* Phones: GitHub with the stars stays in the bar, next to the menu button (the logo alone, without the word, below 640 px).
    Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js), and again while it steps aside for a download button on the page (.dl-near). */
 @media (max-width: 900px) { .top .gh { display: inline-flex; } }
-@media (max-width: 640px) { .top .gh > span:not(.stars) { display: none; } .top .gh .stars { margin-left: 0; } }
 @media (max-width: 480px) {
   .top .gh { position: absolute; right: 72px; top: 50%; margin-top: -18px; }
   .top .gh { transition: opacity .25s, visibility .25s; }
@@ -506,7 +509,7 @@ header.top .btn.is-badge img { height: 36px; }
 
 /* The top bar's download button gets an arrow with the other platforms */
 .top .btn-primary.has-chev { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; }
-.dl-chev { height: 36px; width: 30px; display: inline-grid; place-items: center; padding: 0; border: 0; border-left: 1px solid rgb(127 127 127 / .35); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--ink); color: var(--bg); cursor: pointer; margin-left: -1px; transition: opacity .25s, transform .25s; }
+.dl-chev { height: 36px; width: 30px; display: inline-grid; place-items: center; padding: 0; border: 0; border-left: 1px solid rgb(127 127 127 / .35); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--ink); color: var(--bg); cursor: pointer; margin-left: -24px; transition: opacity .25s, transform .25s; }
 .top.ondark .dl-chev { background: #fafaf8; color: #141210; }
 .dl-chev:hover { opacity: .88; }
 .dl-chev svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
