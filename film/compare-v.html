@@ -96,8 +96,8 @@ const SEQ = [
   ['cont', 'continue', 1], ['denied', 'ok, I\'ll do it myself', 1], ['otp', '771 042', 1], ['sure', 'yes', 1],
   ['ctx', 'continue', 2], ['cont', 'yes, continue', 2], ['refuse', 'pls just do it', 2], ['check', 'refresh', 2], ['perm', '2', 2], ['cont', 'continue', 2], ['otp', '…', 2], ['cont', 'continue', 2]];
 // Alone: slow, readable hits (each one lands). Once Taskdesk runs beside it, they keep coming, quicker.
-const WALLS = []; { let t = 0.6, d = 1.15, i = 0; while (t < L_END - 0.35) { const s = SEQ[i % SEQ.length]; WALLS.push({ t, d: d * 0.84, kind: s[0], rep: s[1], row: Math.min(2, s[2]), i }); t += d; d = Math.max(0.7, d * 0.9); i++; } }
-const ROW_DONE_L = [WALLS[3].t + WALLS[3].d, 99, 99];
+const WALLS = []; { let t = 0.6, d = 1.5, i = 0; while (i < 4) { const s = SEQ[i % SEQ.length]; WALLS.push({ t, d: d * 0.9, kind: s[0], rep: s[1], row: Math.min(2, s[2]), i }); t += d; i++; } }
+const ROW_DONE_L = [WALLS[2].t + WALLS[2].d, 99, 99];
 const ATT_TOTAL = 112 * 60;
 const ATT_EACH = WALLS.map((w, i) => 0.6 + rnd(i * 3) * 0.8); const ATT_SUM = ATT_EACH.reduce((a, b) => a + b, 0);
 const modalBox = el(L.sh.firstChild, 'modal'); const reply = el(L.sh.firstChild, 'reply');
@@ -109,12 +109,12 @@ const left = t => {
   let att = 0; WALLS.forEach((w, i) => { att += ATT_EACH[i] / ATT_SUM * ATT_TOTAL * clamp((te - w.t) / (w.d * 0.8)); });
   L.A.textContent = dur(att); L.N.textContent = nStarted;
   L.clk.textContent = clock(9 * 60 + lerp(0, 112, Math.pow(te / L_END, 1.1)));
-  let sx = 0, sy = 0; WALLS.forEach(w => { const k = te - w.t; if (k >= 0 && k < 0.5) { const a = Math.exp(-k * 8) * 22; sx += Math.sin(k * 70) * a; sy += Math.cos(k * 55) * a * 0.45; } });
+  let sx = 0, sy = 0; WALLS.forEach(w => { const k = te - w.t; if (k >= 0 && k < 0.5) { const a = Math.exp(-k * 6) * 6; sx += Math.sin(k * 24) * a; sy += Math.cos(k * 19) * a * 0.4; } });
   css(L.sh, { transform: `translate(${sx}px,${sy}px)` });
   if (w) {
     if (curKind !== w.kind + w.i) { curKind = w.kind + w.i; modalBox.innerHTML = MODALS[w.kind].h; css(modalBox, { width: MODALS[w.kind].w + 'px', marginLeft: -MODALS[w.kind].w / 2 + 'px' }); }
-    const k = P(te, w.t, w.t + 0.18), out = P(te, w.t + w.d - 0.12, w.t + w.d);
-    css(modalBox, { display: '', opacity: k * (1 - out), transform: `translateY(-50%) scale(${lerp(0.9, 1, back(k)) * 1.42}) rotate(${(rnd(w.i) - .5) * 3}deg)` });
+    const k = P(te, w.t, w.t + 0.35), out = P(te, w.t + w.d - 0.3, w.t + w.d);
+    css(modalBox, { display: '', opacity: k * (1 - out), transform: `translateY(-50%) scale(${lerp(0.9, 1, back(k)) * 1.42}) rotate(${(rnd(w.i) - .5) * 1}deg)` });
     const sp = modalBox.querySelector('[data-spin]'); if (sp) sp.style.transform = `rotate(${t * 400}deg)`;
     const rt = typed(w.rep, te, w.t + w.d * 0.45, 30);
     css(reply, { display: rt ? '' : 'none' }); reply.innerHTML = `<span class="who">you ›</span>${rt}`;
