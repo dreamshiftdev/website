@@ -144,3 +144,21 @@ body.beta { --line: #f1dfb8; }
 .tf-badge small { font-size: 11px; font-weight: 500; letter-spacing: 0; }
 .badge.tf:hover .tf-badge { border-color: #fff; }
 @media (max-width: 440px) { .tf-badge { height: 42px; font-size: 17px; } .tf-badge svg { width: 22px; height: 26px; } }
+
+/* Which Mac chip: About This Mac, as a small picture */
+.dl-chipinfo { flex-basis: 100%; }
+.dl-chipinfo summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+.dl-chipinfo summary:hover { color: var(--ink); }
+.dl-chipinfo-body { display: flex; align-items: center; gap: 24px; padding: 14px 0 4px; }
+.dl-chipinfo-art { width: 280px; max-width: 100%; flex: none; }
+.dl-chipinfo-art .w { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+.dl-chipinfo-art .ic { fill: var(--hover); stroke: var(--line); }
+.dl-chipinfo-art .hl { fill: var(--ch-soft); stroke: var(--ch); stroke-width: 1.5; }
+.dl-chipinfo-art text { fill: var(--ink); font: 13px var(--sans); }
+.dl-chipinfo-art .t1 { font-weight: 700; font-size: 15px; }
+.dl-chipinfo-art .t2 { fill: var(--muted); font-size: 12px; }
+.dl-chipinfo-art .k { fill: var(--muted); } .dl-chipinfo-art .v { font-weight: 600; }
+.dl-chipinfo-body ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); font-size: 14px; }
+.dl-chipinfo-body ol b { color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .dl-chipinfo-body { flex-direction: column; align-items: flex-start; } }
+.dl-chipinfo-body ol b { flex: none; min-width: 0; font-size: inherit; }

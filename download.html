@@ -58,7 +58,29 @@
           <h2>Computer</h2>
           <p class="dl-lede">Mac, Windows and Linux.</p>
           <div class="dl-lines">
-            <div class="dl-os dl-line" data-os="mac" id="mac"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><b>macOS</b><span class="dl-chips"><a class="chip main" data-file="Taskdesk-arm64.dmg">Apple silicon<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x64.dmg">Intel<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><span class="dl-help"><button type="button" class="dl-q" aria-label="Apple silicon or Intel?" aria-expanded="false" aria-describedby="mac-tip">?</button><span class="dl-tip" id="mac-tip" role="tooltip">Apple menu › About This Mac<br>Chip <b>Apple M1, M2 …</b>: Apple silicon<br>Processor <b>Intel</b>: Intel</span></span></span></div>
+            <div class="dl-os dl-line" data-os="mac" id="mac"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#apple"/></svg><b>macOS</b><span class="dl-chips"><a class="chip main" data-file="Taskdesk-arm64.dmg">Apple silicon<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x64.dmg">Intel<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><span class="dl-help"><button type="button" class="dl-q" aria-label="Apple silicon or Intel?" aria-expanded="false" aria-describedby="mac-tip">?</button><span class="dl-tip" id="mac-tip" role="tooltip">Apple menu › About This Mac<br>Chip <b>Apple M1, M2 …</b>: Apple silicon<br>Processor <b>Intel</b>: Intel</span></span></span>
+              <details class="dl-chipinfo">
+                <summary>Which one do I have?</summary>
+                <div class="dl-chipinfo-body">
+                  <svg class="dl-chipinfo-art" viewBox="0 0 300 190" role="img" aria-label="The About This Mac window. Apple silicon Macs show the line Chip with Apple M2, Intel Macs show the line Processor with Intel Core.">
+                    <rect x="1" y="1" width="298" height="188" rx="12" class="w"/>
+                    <circle cx="20" cy="20" r="5" fill="#ff5f57"/><circle cx="38" cy="20" r="5" fill="#febc2e"/><circle cx="56" cy="20" r="5" fill="#28c840"/>
+                    <rect x="22" y="48" width="48" height="48" rx="12" class="ic"/>
+                    <text x="92" y="62" class="t1">MacBook Air</text>
+                    <text x="92" y="78" class="t2">13-inch, 2022</text>
+                    <rect x="86" y="92" width="200" height="28" rx="7" class="hl"/>
+                    <text x="94" y="111" class="t3"><tspan class="k">Chip</tspan><tspan x="172" class="v">Apple M2</tspan></text>
+                    <text x="94" y="146" class="t3"><tspan class="k">Processor</tspan><tspan x="172" class="v">Intel Core i5</tspan></text>
+                    <text x="92" y="174" class="t2">or, on an Intel Mac:</text>
+                  </svg>
+                  <ol>
+                    <li>Open the Apple menu in the top left corner of the screen.</li>
+                    <li>Choose <b>About This Mac</b>.</li>
+                    <li><b>Chip: Apple M1, M2, M3 …</b> means Apple silicon. <b>Processor: Intel</b> means Intel. Your Mac shows one of the two lines.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
             <div class="dl-os dl-line" data-os="windows" id="windows"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#windows"/></svg><b>Windows</b><span class="dl-chips"><a class="chip main" data-file="TaskdeskSetup.exe">Windows 10, 11<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
             <div class="dl-os dl-line" data-os="linux" id="linux"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#linux"/></svg><b>Linux</b><span class="dl-chips"><a class="chip main" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">Ubuntu, Debian<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">Fedora<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">AppImage<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
           </div>
