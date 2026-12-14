@@ -493,10 +493,14 @@ footer.foot .logo { color: var(--dk-ink); }
 .badge.soon img { height: 56px; filter: grayscale(1); opacity: .6; }
 
 /* Phones: the download button is the store's own badge */
-.btn.is-badge { background: none; border: 0; box-shadow: none; padding: 0; height: auto; min-width: 0; }
+/* The box is exactly the badge, wherever the button sits (the hero's full-width and dark-bar rules would otherwise give
+   it padding, a width and the bar button's light fill, which shows at the badge's rounded corners). */
+.btn.is-badge, .top.ondark .btn.is-badge, .dk .btn.is-badge, .band .btn.is-badge, .hero2 .dl-col .btn.is-badge { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; width: auto; height: auto; min-width: 0; }
 .btn.is-badge:hover { background: none; opacity: .88; }
 .btn.is-badge img { display: block; height: 52px; width: auto; }
 header.top .btn.is-badge img { height: 36px; }
+/* The gliding copy (site.js) changes its box from the page's badge to the bar's: the badge scales with it, never clipped. */
+.cta-fly.is-badge img { height: 100%; width: auto; }
 .dl-badge { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); font-size: 13px; }
 .dl-badge::after { content: none !important; }
 .dl-badge img { display: block; height: 52px; width: auto; }
