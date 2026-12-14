@@ -77,3 +77,14 @@ body.beta { --line: #f1dfb8; }
 .dl-why p { margin: 0; font-size: 18px; line-height: 1.5; }
 .dl-foot { margin-top: 28px; }
 @media (max-width: 980px) { .dl-cards { grid-template-columns: 1fr; } }
+
+/* v3: system icons in the file rows, the stores' own badges on mobile */
+.dl-os-ic { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.badge { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; text-decoration: none; color: var(--ch); font-size: 14px; }
+.badge::after { content: none !important; }
+.badge img { display: block; height: 50px; width: auto; }
+.badge em { font-style: normal; }
+.badge.soon { color: var(--muted); }
+.badge.soon img { height: 65px; margin: -7px 0 -7px -9px; opacity: .55; }
+.dl-card [data-os="ios"], .dl-card [data-os="android"] { display: block; }
+.dl-card [data-os="android"] { margin-top: 4px; }

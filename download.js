@@ -48,9 +48,7 @@
     // Phones have no files here: the store link flips with the channel (App Store for stable, TestFlight for beta).
     document.querySelectorAll('[data-store]').forEach(function (a) {
       a.href = a.getAttribute(chan === 'beta' ? 'data-beta-store' : 'data-store');
-      var l = a.querySelector('[data-store-label]');
-      if (!l.hasAttribute('data-stable-html')) l.setAttribute('data-stable-html', l.innerHTML);
-      l.innerHTML = chan === 'beta' ? l.getAttribute('data-beta-label') : l.getAttribute('data-stable-html');
+      a.querySelector('[data-store-label]').hidden = chan !== 'beta';
     });
     var rel = REPO + '/tag/' + (i ? i.tag : 'desktop');
     document.querySelectorAll('[data-rel]').forEach(function (a) { a.href = rel; });
