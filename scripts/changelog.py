@@ -458,9 +458,15 @@ def page(entries):
     tpl = (root / 'security.html').read_text()
     header = relink(tpl[tpl.index('<header'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', ''))
     footer = relink(tpl[tpl.index('<footer'):])
-    title = 'Changelog'
+    title = 'Changelog & Release Notes'
     desc = 'What changed in each Taskdesk release, newest first: server, web, desktop and phone apps.'
     url = f'{SITE}/changelog/'
+    ld = json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'name': 'Taskdesk Changelog & Release Notes', 'url': url, 'description': desc},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Changelog', 'item': url}]}
+    ]}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     body = '\n'.join(entry_html(e) for e in entries) or '    <p>No releases yet.</p>'
     return f'''<!doctype html>
 <html lang="en">
@@ -476,7 +482,12 @@ def page(entries):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/icon.png">
+<meta property="og:image" content="{SITE}/og/changelog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@taskdeskapp">
+<script type="application/ld+json">{ld}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">

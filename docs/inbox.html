@@ -11,8 +11,10 @@
 <meta property="og:title" content="The Inbox">
 <meta property="og:description" content="One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.">
 <meta property="og:url" content="https://taskdesk.dev/docs/inbox.html">
-<meta property="og:image" content="https://taskdesk.dev/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://taskdesk.dev/og/docs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@taskdeskapp">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The Inbox","description":"One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.","url":"https://taskdesk.dev/docs/inbox.html","mainEntityOfPage":"https://taskdesk.dev/docs/inbox.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"The Inbox","item":"https://taskdesk.dev/docs/inbox.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
@@ -73,7 +75,7 @@
 <li>An inbox from before (with sessions per conversation): conversations that had a session or a draft count as looked at, once (<code>v: 2</code> in inbox.json).</li>
 </ul>
 <h2 id="a-conversations-own-chat">A conversation's own chat</h2>
-<p>A conversation gets a session of its own only when the person opens one: Open a chat (<code>POST /api/inbox/threads/:id/session</code>), A (ask its agent), Shorter, More formal (<code>thread.task</code>, a task with <code>channel: 'inbox'</code>: hidden from the task lists until the person writes in it, no push, no orchestrator; its turn ends back in Needs you of the Inbox).</p>
+<p>A conversation gets a session of its own only when the person opens one: its first message in the chat view on the conversation's right side (<code>POST /api/inbox/threads/:id/session</code> with <code>{text}</code>: the session starts with that message as the person's own; the agent alone gets which thread it is about, <code>send</code> option <code>context</code>; until then the right side is the normal chat view, empty, and nothing runs), A (ask its agent), Shorter, More formal (<code>thread.task</code>, a task with <code>channel: 'inbox'</code>: hidden from the task lists until the person writes in it, no push, no orchestrator; its turn ends back in Needs you of the Inbox).</p>
 <ul>
 <li>Its prompt is <code>inboxThreadNote</code>: the thread, the rules for drafts and Send, the level, and that channel's style profile. A decision also goes on a normal card (<code>ask_user</code>).</li>
 <li>New messages of that conversation are still sorted by the manager (it drafts nothing while that chat works on it).</li>

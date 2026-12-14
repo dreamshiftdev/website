@@ -1,8 +1,11 @@
 # Search engines and AI assistants are welcome on every page.
 # For agents: a short index of the site is at https://taskdesk.dev/llms.txt,
-# the full text of the docs at https://taskdesk.dev/llms-full.txt.
+# the full text of the docs at https://taskdesk.dev/llms-full.txt,
+# agent skills at https://taskdesk.dev/.well-known/agent-skills/index.json,
+# and API catalog at https://taskdesk.dev/.well-known/api-catalog.
 User-agent: *
 Allow: /
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 # AI crawlers and assistants, named so that a default block elsewhere never applies here.
 User-agent: GPTBot

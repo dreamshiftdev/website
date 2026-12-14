@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "taskdesk-self-host",
+      "type": "skill-md",
+      "description": "Install and configure Taskdesk, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac.",
+      "url": "https://taskdesk.dev/.well-known/agent-skills/taskdesk-self-host/SKILL.md",
+      "digest": "sha256:01d1caa10344e83c42c7a0ce62946a5b03c137b93fe26ab052daa52069024032"
+    },
+    {
+      "name": "taskdesk-bot-setup",
+      "type": "skill-md",
+      "description": "Set up a standing Taskdesk Bot with bot.md, a cron schedule, a zero-cost shell gate, and a scoped autonomy level.",
+      "url": "https://taskdesk.dev/.well-known/agent-skills/taskdesk-bot-setup/SKILL.md",
+      "digest": "sha256:0d883e7f7490d03dd2e954072f9c4253a71a74ab1cd5c7c1a62b9fd2bb621765"
+    }
+  ]
+}

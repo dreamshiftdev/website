@@ -1,0 +1,46 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://taskdesk.dev/",
+      "describedby": [
+        {
+          "href": "https://taskdesk.dev/llms.txt",
+          "type": "text/plain",
+          "title": "Taskdesk index for AI agents"
+        },
+        {
+          "href": "https://taskdesk.dev/llms-full.txt",
+          "type": "text/plain",
+          "title": "Taskdesk full documentation for AI agents"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://taskdesk.dev/docs/",
+          "type": "text/html",
+          "title": "Taskdesk Documentation"
+        },
+        {
+          "href": "https://taskdesk.dev/faq.html",
+          "type": "text/html",
+          "title": "Taskdesk FAQ"
+        },
+        {
+          "href": "https://taskdesk.dev/compare/",
+          "type": "text/html",
+          "title": "Compare Taskdesk"
+        }
+      ]
+    },
+    {
+      "anchor": "https://taskdesk.dev/changelog/",
+      "alternate": [
+        {
+          "href": "https://taskdesk.dev/changelog/feed.xml",
+          "type": "application/rss+xml",
+          "title": "Taskdesk Releases RSS"
+        }
+      ]
+    }
+  ]
+}

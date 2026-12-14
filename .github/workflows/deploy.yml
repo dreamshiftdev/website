@@ -66,6 +66,7 @@ jobs:
         run: |
           mkdir _site
           tar -C site --exclude='./.*' --exclude=./README.md --exclude=./LICENSE --exclude=./help -cf - . | tar -C _site -xf -
+          if [ -d site/.well-known ]; then cp -r site/.well-known _site/.well-known; fi
           cp app/scripts/bootstrap.sh _site/install.sh
           mkdir -p _site/linux _site/rpm
           cp app/deploy/linux/taskdesk.asc app/deploy/linux/taskdesk.repo app/deploy/linux/taskdesk.sources _site/linux/

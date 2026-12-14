@@ -1,6 +1,6 @@
 # Taskdesk
 
-> Taskdesk runs Claude Code, Codex and other agents on your own server, with your own tools, logins and connectors. They work until a task is done and bring you only what needs you. Any engine (Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, local models), with web, desktop, iPhone and Android apps. Open source, MIT license.
+> Taskdesk runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background AI agents on your own server, with your tools, zero-knowledge logins and connectors. They work until a task is done and bring you only real decisions as cards. Web, desktop, iPhone and Android apps. Open source, MIT license.
 
 Source code: https://github.com/taskdeskdev/taskdesk
 
@@ -2077,7 +2077,7 @@ One fixed Bot per person does the Inbox's work on its own (`server/inboxmanager.
 
 ## A conversation's own chat
 
-A conversation gets a session of its own only when the person opens one: Open a chat (`POST /api/inbox/threads/:id/session`), A (ask its agent), Shorter, More formal (`thread.task`, a task with `channel: 'inbox'`: hidden from the task lists until the person writes in it, no push, no orchestrator; its turn ends back in Needs you of the Inbox).
+A conversation gets a session of its own only when the person opens one: its first message in the chat view on the conversation's right side (`POST /api/inbox/threads/:id/session` with `{text}`: the session starts with that message as the person's own; the agent alone gets which thread it is about, `send` option `context`; until then the right side is the normal chat view, empty, and nothing runs), A (ask its agent), Shorter, More formal (`thread.task`, a task with `channel: 'inbox'`: hidden from the task lists until the person writes in it, no push, no orchestrator; its turn ends back in Needs you of the Inbox).
 
 - Its prompt is `inboxThreadNote`: the thread, the rules for drafts and Send, the level, and that channel's style profile. A decision also goes on a normal card (`ask_user`).
 - New messages of that conversation are still sorted by the manager (it drafts nothing while that chat works on it).
@@ -2818,7 +2818,7 @@ A to-do is an issue the person does themselves (`assignee` = them). `/api/todos`
 
 ---
 
-Source: https://taskdesk.dev/docs/webhooks.html (updated 2026-12-13)
+Source: https://taskdesk.dev/docs/webhooks.html (updated 2026-12-14)
 
 # Incoming webhooks
 
@@ -2889,11 +2889,11 @@ These services post their own JSON, without a `text` field. Paste the webhook UR
 - The task's title says what happened, for example `GitHub workflow_run completed: CI` or `Sentry issue created: TypeError …`. The text is the delivery's JSON (GitHub's API links and account pages left out, cut to 32,000 characters), framed as untrusted input like any other webhook text.
 - GitHub: either content type works (`application/json`, or the default `application/x-www-form-urlencoded`). GitHub's `ping`, sent when you add the hook, gets `200 OK` and starts no task.
 - A redelivery (a timeout, a `5xx`, or **Redeliver** in GitHub) within 15 minutes gets the first answer again, with `Idempotent-Replay: true`, instead of starting a second task. Taskdesk matches it by the delivery's id (`X-GitHub-Delivery`, Sentry's `Request-ID`, `Linear-Delivery`). Any other caller can do the same with an `Idempotency-Key` header.
-- Pick only the events you want a task for: every delivery starts a task, and the 10-per-minute limit below still holds. Deliveries over 64 KiB (a push with many commits, for example) are refused with `413`.
+- Pick only the events you want a task for: every delivery starts a task, and the 10-per-minute limit below still holds. Deliveries over 1 MiB (a push with very many commits, for example) are refused with `413`.
 
 ## Limits and status codes (`404` vs `429`)
 
-- **Body size:** 64 KiB maximum (`413 Payload Too Large` when exceeded); `text` is limited to 32,000 characters.
+- **Body size:** 64 KiB maximum, 1 MiB for a delivery from GitHub, Sentry or Linear (`413 Payload Too Large` when exceeded); `text` is limited to 32,000 characters.
 - **Rate limit:** 10 requests per minute per webhook token. The counter runs **only after** a valid token is matched:
   - Unknown, malformed, or revoked tokens always receive **`404 Not Found`** (so unauthenticated callers cannot probe whether webhooks are enabled or guess valid tokens).
   - A valid token that exceeds 10 requests per minute receives **`429 Too Many Requests`** with a `Retry-After` header.
@@ -3407,7 +3407,7 @@ Try things without touching your real tasks on a second instance:
 env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKDESK_PORT=5271 node server/index.ts   # then open http://127.0.0.1:5271
 ```
 
-`env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET` keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets.
+`env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET` keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets. A test instance still runs as you and sees your own Claude Code setup (`~/.claude`, your memory); it never changes your `~/.claude/settings.json`, but only a separate `HOME` (`HOME=/tmp/td-home`) isolates it fully.
 
 [CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md) explains how the code base runs and its rules; [.claude/rules/](https://github.com/taskdeskdev/taskdesk/blob/master/.claude/rules) has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.
 

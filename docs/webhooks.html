@@ -11,10 +11,12 @@
 <meta property="og:title" content="Incoming webhooks">
 <meta property="og:description" content="A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.">
 <meta property="og:url" content="https://taskdesk.dev/docs/webhooks.html">
-<meta property="og:image" content="https://taskdesk.dev/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://taskdesk.dev/og/docs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Incoming webhooks","description":"A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.","url":"https://taskdesk.dev/docs/webhooks.html","mainEntityOfPage":"https://taskdesk.dev/docs/webhooks.html","dateModified":"2026-12-13","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Incoming webhooks","item":"https://taskdesk.dev/docs/webhooks.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Incoming webhooks","description":"A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.","url":"https://taskdesk.dev/docs/webhooks.html","mainEntityOfPage":"https://taskdesk.dev/docs/webhooks.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Incoming webhooks","item":"https://taskdesk.dev/docs/webhooks.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -95,11 +97,11 @@
 <li>The task's title says what happened, for example <code>GitHub workflow_run completed: CI</code> or <code>Sentry issue created: TypeError …</code>. The text is the delivery's JSON (GitHub's API links and account pages left out, cut to 32,000 characters), framed as untrusted input like any other webhook text.</li>
 <li>GitHub: either content type works (<code>application/json</code>, or the default <code>application/x-www-form-urlencoded</code>). GitHub's <code>ping</code>, sent when you add the hook, gets <code>200 OK</code> and starts no task.</li>
 <li>A redelivery (a timeout, a <code>5xx</code>, or <strong>Redeliver</strong> in GitHub) within 15 minutes gets the first answer again, with <code>Idempotent-Replay: true</code>, instead of starting a second task. Taskdesk matches it by the delivery's id (<code>X-GitHub-Delivery</code>, Sentry's <code>Request-ID</code>, <code>Linear-Delivery</code>). Any other caller can do the same with an <code>Idempotency-Key</code> header.</li>
-<li>Pick only the events you want a task for: every delivery starts a task, and the 10-per-minute limit below still holds. Deliveries over 64 KiB (a push with many commits, for example) are refused with <code>413</code>.</li>
+<li>Pick only the events you want a task for: every delivery starts a task, and the 10-per-minute limit below still holds. Deliveries over 1 MiB (a push with very many commits, for example) are refused with <code>413</code>.</li>
 </ul>
 <h2 id="limits-and-status-codes-404-vs-429">Limits and status codes (<code>404</code> vs <code>429</code>)</h2>
 <ul>
-<li><strong>Body size:</strong> 64 KiB maximum (<code>413 Payload Too Large</code> when exceeded); <code>text</code> is limited to 32,000 characters.</li>
+<li><strong>Body size:</strong> 64 KiB maximum, 1 MiB for a delivery from GitHub, Sentry or Linear (<code>413 Payload Too Large</code> when exceeded); <code>text</code> is limited to 32,000 characters.</li>
 <li><strong>Rate limit:</strong> 10 requests per minute per webhook token. The counter runs <strong>only after</strong> a valid token is matched:</li>
 <li>Unknown, malformed, or revoked tokens always receive <strong><code>404 Not Found</code></strong> (so unauthenticated callers cannot probe whether webhooks are enabled or guess valid tokens).</li>
 <li>A valid token that exceeds 10 requests per minute receives <strong><code>429 Too Many Requests</code></strong> with a <code>Retry-After</code> header.</li>
@@ -112,7 +114,7 @@
 <li><strong>Reverse proxy (Caddy, nginx, etc.):</strong> forward <code>POST /webhook</code> and <code>POST /webhook/*</code> to Taskdesk, preserving a <code>Host</code> (or <code>X-Forwarded-Host</code> on the unix socket) that Taskdesk recognizes in its allowed public hosts.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-13. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/webhooks.md">docs/webhooks.md</a> on GitHub. Plain text: <a href="webhooks.md">webhooks.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/webhooks.md">docs/webhooks.md</a> on GitHub. Plain text: <a href="webhooks.md">webhooks.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
