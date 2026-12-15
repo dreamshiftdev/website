@@ -9,7 +9,7 @@ Compare / Devin
 
 # Taskdesk vs Devin
 
-Devin is a hosted AI software engineer: you hand it tickets from Slack, Teams, Linear or Jira and it works in its own cloud workspace. Taskdesk runs agents on a server you own, with the model accounts you already have, and also handles work outside code.
+Devin is a hosted AI software engineer: you hand it tickets from Slack, Teams, Linear or Jira and it works in its own cloud workspace. Taskdesk runs agents on your own computer or server, with the model accounts you already have, and also handles work outside code.
 
 Facts about Devin are as of December 2026, from its official site and docs (sources below). Prices change; check the source before you decide.
 
@@ -17,19 +17,19 @@ Facts about Devin are as of December 2026, from its official site and docs (sour
 
 | What it is | Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and brings you only real decisions, as cards with buttons. T | An autonomous AI software engineer that writes, runs and tests code, with its own shell, IDE and browser. 2 |
 
-| Where the agent runs | Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server. T | Devin Cloud, hosted by Cognition. Enterprise can deploy in your own virtual private cloud (VPC). 1 |
+| Where the agent runs | Your own computer (the desktop app on a Mac or Linux) or your own Linux server. On a server, agents keep working while your computer sleeps. T | Devin Cloud, hosted by Cognition. Enterprise can deploy in your own virtual private cloud (VPC). 1 |
 
 | Models | Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next. T | Frontier models from OpenAI, Anthropic, Google and others on Pro and up; limited models on Free. 1 |
 
-| Price | Free. You bring your own model account (a subscription, an API key or a local model) and pay for the server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB. T | Free $0, Pro $20 a month, Max $200 a month, Teams $80 a month flat for up to 100 members, Enterprise custom. 1 |
+| Price | Free. You bring your own model account (a subscription, an API key or a local model). A server is optional: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB. T | Free $0, Pro $20 a month, Max $200 a month, Teams $80 a month flat for up to 100 members, Enterprise custom. 1 |
 
-| Self-hosting | Yes, that is the only way it runs. There is no hosted Taskdesk service. T | VPC deployment on the Enterprise plan. 1 |
+| Self-hosting | Yes: it runs on your own computer or a server you own. T | VPC deployment on the Enterprise plan. 1 |
 
 | Open source | Yes, MIT license. T | A commercial hosted product; no open-source license is listed. 1 |
 
-| Where you follow along | Web app, desktop apps (macOS, Windows, Linux), iPhone (App Store), Android, and chat on WhatsApp, Telegram, Slack, Discord or email. T | Web app, Slack and Teams threads, Linear and Jira tickets, an API and a CLI. 2 |
+| Where you follow along | Web app, desktop apps (macOS, Windows, Linux), iPhone and iPad (App Store), Android (coming to Google Play), and chat on WhatsApp, Telegram, Slack, Discord or email. T | Web app, Slack and Teams threads, Linear and Jira tickets, an API and a CLI. 2 |
 
-| Beyond code | A browser with your saved sign-ins, logins and payment cards from your password manager (approved by you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots. T | Focused on software engineering. 2 |
+| Beyond code | A browser with your saved sign-ins, logins and payment cards from Taskdesk's own password vaults or your password manager (approved by you per use), SMS codes, mail and calendar, an inbox that drafts replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots. T | Focused on software engineering. 2 |
 
 ## Where Devin is better
 
@@ -39,8 +39,8 @@ Facts about Devin are as of December 2026, from its official site and docs (sour
 
 ## What Taskdesk asks of you
 
-- You run the server yourself: install, updates and backups are yours.
-- Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your real accounts, so read the security page first.
+- You run Taskdesk yourself, on your computer or your own server. It updates itself, but the machine and its backups are yours.
+- Agents run with bypass permissions as your user (on a shared server, each person's own Linux user), not in a fresh sandbox per task. They act with your real accounts, so read the security page first.
 
 ## When to pick which
 
@@ -52,11 +52,11 @@ Pick Taskdesk when you want agents on your own machine with the model subscripti
 
 ### What does Taskdesk cost?
 
-Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider.
+Taskdesk itself is free and open source under the MIT license. You bring your own model account. It runs on your Mac or Linux computer at no extra cost; a server, for agents that keep working while your computer sleeps, costs from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the provider.
 
 ### What does it take to try Taskdesk?
 
-An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine's user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects your model account. Nothing about your Devin setup has to change.
+On a Mac or Linux computer, download the desktop app: its welcome tour installs what Taskdesk needs and connects your model account. For a server, an Ubuntu 24.04 machine and about 15 minutes, most of it waiting: the desktop app walks you through it at your hosting provider, then joins it. Nothing about your Devin setup has to change.
 
 ## Sources
 
@@ -66,4 +66,4 @@ An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup
 
 T: the Taskdesk column is from the Taskdesk README on GitHub.
 
-Checked 2026-12-08. Something wrong or out of date? Open an issue and we'll fix it.
+Checked 2026-12-15. Something wrong or out of date? Open an issue and we'll fix it.

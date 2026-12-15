@@ -9,11 +9,11 @@ source: https://taskdesk.dev/compare/
 
 How Taskdesk differs from other ways to run AI agents in the background, and where the others are the better choice. Every claim about another product links to its official site or docs, as of December 2026.
 
-Taskdesk runs agents such as Claude Code and Codex on a server you own, with your own model accounts, and brings you only the decisions that need you. It is free and open source (MIT). Most products below are hosted services: less to operate, less control. Several of them run the same agents Taskdesk runs, so they are not always either/or.
+Taskdesk runs agents such as Claude Code and Codex on your own computer or a server you own, with your own model accounts, and brings you only the decisions that need you. It is free and open source (MIT). Most products below are hosted services: less to operate, less control. Several of them run the same agents Taskdesk runs, so they are not always either/or.
 
 | | Where the agent runs | Open source |
 
-| Taskdesk | Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they run on a server. | Yes, MIT license. |
+| Taskdesk | Your own computer (the desktop app on a Mac or Linux) or your own Linux server. On a server, agents keep working while your computer sleeps. | Yes, MIT license. |
 
 | Devin | Devin Cloud, hosted by Cognition. Enterprise can deploy in your own virtual private cloud (VPC). | A commercial hosted product; no open-source license is listed. |
 
@@ -39,4 +39,4 @@ Taskdesk runs agents such as Claude Code and Codex on a server you own, with you
 
 - Taskdesk vs Conductor Two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing.
 
-Checked 2026-12-08. Each page lists its sources. Something wrong or out of date? Open an issue .
+Checked 2026-12-15. Each page lists its sources. Something wrong or out of date? Open an issue .

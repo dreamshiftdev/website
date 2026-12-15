@@ -8,7 +8,7 @@ SITE = 'https://taskdesk.dev'
 REPO = 'https://github.com/taskdeskdev/taskdesk'
 README = f'{REPO}#readme'
 AS_OF = 'December 2026'
-CHECKED = '2026-12-08'
+CHECKED = '2026-12-15'
 root = pathlib.Path(__file__).resolve().parent.parent
 
 # The rows every table has, in order: key, label.
@@ -27,25 +27,28 @@ ROWS = [
 TASKDESK = {
     'what': 'Background agents with your own tools, logins and connectors. An orchestrator answers routine stops and '
             'brings you only real decisions, as cards with buttons.',
-    'runs': 'Your own Linux server (recommended) or your Mac. Agents keep working while your computer sleeps when they '
-            'run on a server.',
+    'runs': 'Your own computer (the desktop app on a Mac or Linux) or your own Linux server. On a server, agents keep '
+            'working while your computer sleeps.',
     'models': 'Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible '
               'endpoint, per task. When one runs out of quota, the task moves to the next.',
-    'price': 'Free. You bring your own model account (a subscription, an API key or a local model) and pay for the '
-             'server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.',
-    'selfhost': 'Yes, that is the only way it runs. There is no hosted Taskdesk service.',
+    'price': 'Free. You bring your own model account (a subscription, an API key or a local model). A server is '
+             'optional: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.',
+    'selfhost': 'Yes: it runs on your own computer or a server you own.',
     'source': 'Yes, MIT license.',
-    'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone (App Store), Android, and chat on '
-             'WhatsApp, Telegram, Slack, Discord or email.',
-    'beyond': 'A browser with your saved sign-ins, logins and payment cards from your password manager (approved by '
-              'you per use), SMS codes, mail and calendar, MCP connectors, schedules and long-running Bots.',
+    'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone and iPad (App Store), Android (coming to Google '
+             'Play), and chat on WhatsApp, Telegram, Slack, Discord or email.',
+    'beyond': 'A browser with your saved sign-ins, logins and payment cards from Taskdesk\'s own password vaults or '
+              'your password manager (approved by you per use), SMS codes, mail and calendar, an inbox that drafts '
+              'replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots.',
 }
 
 # Things that are true of Taskdesk on every page and that a fair comparison has to say.
 TASKDESK_COSTS = [
-    'You run the server yourself: install, updates and backups are yours.',
-    'Agents run with bypass permissions as their own Linux user, not in a fresh sandbox per task. They act with your '
-    'real accounts, so read the <a href="../security.html">security page</a> first.',
+    'You run Taskdesk yourself, on your computer or your own server. It updates itself, but the machine and its '
+    'backups are yours.',
+    'Agents run with bypass permissions as your user (on a shared server, each person\'s own Linux user), not in a '
+    'fresh sandbox per task. They act with your real accounts, so read the <a href="../security.html">security '
+    'page</a> first.',
 ]
 
 PRODUCTS = [
@@ -54,7 +57,7 @@ PRODUCTS = [
         desc='Taskdesk vs Devin: self-hosted, open-source agents next to a hosted AI software engineer. Where each '
              'runs, models, pricing, with sources.',
         intro='Devin is a hosted AI software engineer: you hand it tickets from Slack, Teams, Linear or Jira and it '
-              'works in its own cloud workspace. Taskdesk runs agents on a server you own, with the model accounts you '
+              'works in its own cloud workspace. Taskdesk runs agents on your own computer or server, with the model accounts you '
               'already have, and also handles work outside code.',
         cells={
             'what': ('An autonomous AI software engineer that writes, runs and tests code, with its own shell, IDE and '
@@ -90,7 +93,7 @@ PRODUCTS = [
              'can run Codex with your ChatGPT plan. With sources.',
         intro='Codex cloud runs coding tasks on OpenAI\'s infrastructure, each in its own workspace, as part of a '
               'ChatGPT plan. Taskdesk is not a replacement for the Codex agent: it can run Codex as one of its engines, '
-              'on your own server, next to Claude Code and others.',
+              'on your own computer or server, next to Claude Code and others.',
         cells={
             'what': ('Coding tasks that run in the cloud, from investigating bugs to building features. Each task '
                      'has its own workspace.', ['cloud']),
@@ -102,7 +105,7 @@ PRODUCTS = [
             'selfhost': ('The cloud docs describe no self-hosted option. The Codex CLI runs on your own machine.',
                          ['cloud', 'cli']),
             'source': ('The Codex CLI is open source (Apache-2.0). Codex cloud is a hosted service.', ['cli']),
-            'reach': ('Web, CLI, IDE extension and iOS.', ['pricing']),
+            'reach': ('Web, CLI, IDE extension, desktop app and iOS.', ['pricing', 'cloud']),
             'beyond': ('Focused on code, with repositories from GitHub or GitLab and per-environment network '
                        'settings.', ['cloud']),
         },
@@ -128,7 +131,7 @@ PRODUCTS = [
              'Taskdesk runs Claude Code on your own server.',
         intro='Claude Code on the web runs Claude Code sessions on Anthropic\'s infrastructure, started from the '
               'browser, the Claude apps or the terminal. Taskdesk runs Claude Code too, through the Claude Agent SDK '
-              'with your own Claude account, but on your server and with more engines to pick from.',
+              'with your own Claude account, but on your own computer or server and with more engines to pick from.',
         cells={
             'what': ('Claude Code sessions that run in the cloud and keep running after you close your laptop.',
                      ['web']),
@@ -141,9 +144,10 @@ PRODUCTS = [
                          'your hosts, while the control plane and the conversation stay with Anthropic.',
                          ['selfhosted']),
             'source': ('Claude Code is proprietary; use is subject to Anthropic\'s Commercial Terms.', ['license']),
-            'reach': ('Browser, the Claude mobile and desktop apps, and the terminal.', ['web']),
-            'beyond': ('Focused on code. Cloning repositories and creating pull requests in Anthropic-hosted '
-                       'environments require GitHub.', ['web']),
+            'reach': ('Browser, the Claude mobile and desktop apps, the terminal and cloud scheduled tasks.', ['web']),
+            'beyond': ('Focused on code, with scheduled cloud runs. Cloning repositories in Anthropic-hosted '
+                       'environments and creating pull requests require GitHub; other git hosts only as an uploaded '
+                       'bundle that cannot push back.', ['web']),
         },
         better=[
             'Nothing to set up on Pro or Max: sessions start from claude.ai/code.',
@@ -168,8 +172,8 @@ PRODUCTS = [
         desc='Taskdesk vs Cursor background agents (now cloud agents): cloud VMs, models, plans and self-hosted '
              'machines, next to self-hosted Taskdesk.',
         intro='Cursor\'s background agents are now called cloud agents. They run in isolated cloud VMs and you start '
-              'them from the desktop app, cursor.com/agents, Slack, GitHub, Linear or the API. Cursor\'s docs now '
-              'live under the Grok Build name at docs.grok.com. Taskdesk runs agents on your own server instead.',
+              'them from the desktop app, the web app, Slack, GitHub, Linear or the API. Cursor is now called Grok Build, '
+              'and its docs live at docs.grok.com. Taskdesk runs agents on your own computer or server instead.',
         cells={
             'what': ('Agents with the same fundamentals as Cursor\'s editor agents, running in the cloud with full '
                      'development environments. Formerly called Background Agents.', ['cloud']),
@@ -179,9 +183,9 @@ PRODUCTS = [
                       'Enterprise; seats are Premium $30, Super $100 or Ultra $200 per user a month. Free and Plus '
                       'do not include them.', ['cloud', 'pricing']),
             'selfhost': ('Self-Hosted Machines move tool execution to your machine; the agent loop, inference and '
-                         'planning stay with Grok Build.', ['selfhosted']),
-            'source': ('A commercial product; no open-source license is listed.', ['pricing']),
-            'reach': ('Desktop app, cursor.com/agents, iOS, Android (web app), Slack, GitHub and Bitbucket comments, '
+                         'planning stay with Grok Build. Shared pools of machines need Enterprise.', ['selfhosted']),
+            'source': ('A commercial product; no open-source license is listed.', ['pricing', 'home']),
+            'reach': ('Desktop app, web app, iOS, Android (web app), Slack, GitHub and Bitbucket comments, '
                       'Linear and an API.', ['cloud']),
             'beyond': ('Focused on code, with GitHub, GitLab, Bitbucket Cloud and Azure DevOps.', ['cloud']),
         },
@@ -195,9 +199,10 @@ PRODUCTS = [
         pick_us='You want to own where the agent loop runs, use the model subscriptions you already have across '
                 'several engines, and have agents that also work outside the repository.',
         sources={
-            'cloud': ('Cursor docs: cloud agents (now at docs.grok.com)', 'https://cursor.com/docs/cloud-agent'),
+            'cloud': ('Grok Build docs: cloud agents', 'https://docs.grok.com/build/agents-window/cloud-agent'),
             'pricing': ('Grok Build docs: team pricing', 'https://docs.grok.com/build/agents-window/account/teams/pricing'),
             'selfhosted': ('Grok Build docs: self-hosted machines', 'https://docs.grok.com/build/agents-window/cloud-agent/self-hosted'),
+            'home': ('Cursor (now Grok Build)', 'https://cursor.com/'),
         },
     ),
     dict(
@@ -205,21 +210,21 @@ PRODUCTS = [
         desc='Taskdesk vs Manus: a general AI agent in a hosted sandbox next to self-hosted, open-source Taskdesk. '
              'Where each runs, models, credits, with sources.',
         intro='Manus is a general AI agent: it works in a cloud sandbox with its own virtual computer and delivers '
-              'research, websites, slides and more. Taskdesk runs agents such as Claude Code and Codex on your own server '
-              'and lets them work in your browser, mail and accounts too, for code, admin and business jobs alike.',
+              'research, websites, slides and more. Taskdesk runs agents such as Claude Code and Codex on your own computer or '
+              'server and lets them work in your browser, mail and accounts too, for code, admin and business jobs alike.',
         cells={
             'what': ('An autonomous general AI agent with its own computer that plans, executes and delivers work '
                      'products.', ['welcome']),
             'runs': ('A cloud sandbox: a virtual computer with internet access and a persistent file system. Manus '
                      'Studio (macOS, Windows) can also work on your own computer.', ['welcome', 'studio']),
             'models': ('Manus\'s own modes (Manus 2.0 Lite, 2.0, 2.0 Max). Manus Flex (beta) runs it with your own '
-                       'API key from OpenAI, Anthropic, Google AI Studio, xAI or Meta.', ['pricing', 'flex']),
+                       'API key from OpenAI, Anthropic, Google AI Studio, xAI, Meta, OpenRouter, Fireworks or Modal.', ['pricing', 'flex']),
             'price': ('Free $0 with 300 credits a day, Pro $20 a month with 4,000 credits, Max $200 a month with '
                       '40,000 credits; 17% off when billed yearly.', ['pricing']),
             'selfhost': ('No self-hosted option is described; Manus Studio runs tasks on your own computer.',
                          ['studio']),
             'source': ('A commercial product; no open-source license is listed.', ['pricing']),
-            'reach': ('Web, desktop app, mobile app, Slack and email.', ['pricing', 'llms']),
+            'reach': ('Web, desktop app, mobile app, Slack, email and an API.', ['pricing', 'llms']),
             'beyond': ('Research, slides, websites with hosting, images and video, connectors such as Gmail, Notion, '
                        'Slack and GitHub, and scheduled or triggered automations.', ['welcome', 'automations']),
         },
@@ -239,7 +244,7 @@ PRODUCTS = [
             'studio': ('Manus docs: Manus Studio', 'https://manus.im/docs/features/desktop'),
             'flex': ('Manus docs: Manus Flex', 'https://manus.im/docs/models/manus-flex'),
             'automations': ('Manus docs: automations', 'https://manus.im/docs/automations'),
-            'llms': ('Manus docs index (Mail Manus, Slack)', 'https://manus.im/docs/llms.txt'),
+            'llms': ('Manus docs index (Mail Manus, Slack, API)', 'https://manus.im/docs/llms.txt'),
         },
     ),
     dict(
@@ -256,9 +261,11 @@ PRODUCTS = [
             'runs': ('Your Mac; local sessions end when you close the app or shut down the Mac. Cloud workspaces run '
                      'in Vercel sandboxes (us-east-1).', ['faq', 'cloudfaq']),
             'models': ('The agents above, with your own subscriptions or API keys.', ['faq', 'home']),
-            'price': ('Cloud workspaces are on Pro, Teams and Enterprise plans, with no extra fee for cloud compute '
-                      'for now. The official site lists no plan prices we could cite.', ['cloudfaq']),
-            'selfhost': ('Local workspaces run on your Mac. No self-hosted server is described.', ['faq']),
+            'price': ('The Mac app is free for now (Conductor says it does not make money yet). Cloud workspaces are '
+                      'on Pro, Teams and Enterprise plans, with no extra fee for cloud compute for now. The official '
+                      'site lists no plan prices we could cite.', ['faq', 'cloudfaq']),
+            'selfhost': ('Local workspaces run on your Mac. Using your own cloud machines is not available yet; a '
+                         'self-hosted cloud is being built for Enterprise.', ['cloudfaq']),
             'source': ('A commercial product from Meta; no open-source license is listed.', ['home']),
             'reach': ('macOS app, iOS app and the Conductor API.', ['home']),
             'beyond': ('Focused on code. Cloud workspaces support GitHub repositories only.', ['cloudfaq']),
@@ -274,9 +281,9 @@ PRODUCTS = [
                 'questions, reach you on your phone or WhatsApp, and also work outside the repository.',
         sources={
             'home': ('Conductor', 'https://www.conductor.build/'),
-            'intro': ('Conductor docs: introduction', 'https://docs.conductor.build/'),
-            'faq': ('Conductor docs: FAQ', 'https://docs.conductor.build/faq'),
-            'cloudfaq': ('Conductor docs: Cloud FAQ', 'https://docs.conductor.build/cloud/faq'),
+            'intro': ('Conductor docs: introduction', 'https://www.conductor.build/docs'),
+            'faq': ('Conductor docs: FAQ', 'https://www.conductor.build/docs/faq'),
+            'cloudfaq': ('Conductor docs: Cloud FAQ', 'https://www.conductor.build/docs/cloud/faq'),
         },
     ),
 ]
@@ -351,13 +358,15 @@ def faq(p):
     """Two questions the sections above do not answer, shown on the page and repeated in the FAQPage data word for word."""
     return [
         ('What does Taskdesk cost?',
-         'Taskdesk itself is free and open source under the MIT license. You bring your own model account and run it '
-         'on your own server: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on '
-         'the provider.'),
+         'Taskdesk itself is free and open source under the MIT license. You bring your own model account. It runs '
+         'on your Mac or Linux computer at no extra cost; a server, for agents that keep working while your computer '
+         'sleeps, costs from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB, depending on the '
+         'provider.'),
         ('What does it take to try Taskdesk?',
-         'An Ubuntu 24.04 server and about 15 minutes, most of it waiting: paste the setup into the new machine\'s '
-         'user data, then join it from the desktop or phone app with the code it prints. The welcome tour connects '
-         f'your model account. Nothing about your {p["full"]} setup has to change.'),
+         'On a Mac or Linux computer, download the desktop app: its welcome tour installs what Taskdesk needs and '
+         'connects your model account. For a server, an Ubuntu 24.04 machine and about 15 minutes, most of it '
+         'waiting: the desktop app walks you through it at your hosting provider, then joins it. Nothing about your '
+         f'{p["full"]} setup has to change.'),
     ]
 
 
@@ -432,7 +441,7 @@ def main():
         (out / name).write_text(page(f'compare/{name}', f'Taskdesk vs {p["name"]}', p['desc'], product_body(p),
                                      [faq_ld(p)]))
     for f in out.iterdir():
-        if f.name not in keep:
+        if f.suffix == '.html' and f.name not in keep:  # the .md mirrors are scripts/agent-discovery.py's
             f.unlink()
             print('removed', f.name)
 
@@ -444,7 +453,7 @@ def main():
         f'<span>{html.escape(short(p))}</span></a></li>' for p in PRODUCTS)
     hub = f'''    <h1>Compare Taskdesk</h1>
     <p class="lede">How Taskdesk differs from other ways to run AI agents in the background, and where the others are the better choice. Every claim about another product links to its official site or docs, as of {AS_OF}.</p>
-    <p class="cmp-intro">Taskdesk runs agents such as Claude Code and Codex on a server you own, with your own model accounts, and brings you only the decisions that need you. It is free and open source (MIT). Most products below are hosted services: less to operate, less control. Several of them run the same agents Taskdesk runs, so they are not always either/or.</p>
+    <p class="cmp-intro">Taskdesk runs agents such as Claude Code and Codex on your own computer or a server you own, with your own model accounts, and brings you only the decisions that need you. It is free and open source (MIT). Most products below are hosted services: less to operate, less control. Several of them run the same agents Taskdesk runs, so they are not always either/or.</p>
     <table class="cmp">
     <thead><tr><th scope="col"></th><th scope="col">Where the agent runs</th><th scope="col">Open source</th></tr></thead>
     <tbody>
