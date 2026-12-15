@@ -4,9 +4,10 @@
 #   curl -fsSL https://taskdesk.dev/app.sh | sh
 #   curl -fsSL https://taskdesk.dev/app.sh | TASKDESK_CHANNEL=beta sh
 #
-# macOS: Taskdesk.dmg into /Applications, then opens it. Linux: the .deb with apt or the .rpm with dnf (both ask for
-# your password through sudo), else the AppImage into ~/Applications (it updates itself). Stable files come from the
-# release `desktop`; beta from the build the pointer release `desktop-beta` names. Safe to run again: it updates.
+# macOS: the build for this Mac's chip (arm64 or x64) into /Applications, then opens it. Linux: the .deb with apt or
+# the .rpm with dnf (both ask for your password through sudo), else the AppImage into ~/Applications (it updates
+# itself). Stable files come from the release `desktop`; beta from the pointer release `desktop-beta`, which carries
+# them. Safe to run again: it updates.
 # The server install is another script: https://taskdesk.dev/install.sh
 set -eu
 
@@ -18,11 +19,7 @@ command -v curl >/dev/null 2>&1 || die "needs curl"
 
 case $channel in
   stable) tag=desktop ;;
-  beta)
-    tag=$(curl -fsSL https://api.github.com/repos/taskdeskdev/taskdesk/releases/tags/desktop-beta \
-      | grep -o 'desktop-v[0-9][0-9.]*' | head -n 1) || true
-    [ -n "$tag" ] || die "the beta build is not reachable right now; try again later or use stable"
-    ;;
+  beta) tag=desktop-beta ;;
   *) die "unknown channel '$channel' (stable or beta)" ;;
 esac
 base=$repo/download/$tag
@@ -32,9 +29,14 @@ get() { say "downloading $1 ($channel)"; curl -fL --progress-bar -o "$tmp/$1" "$
 
 case $(uname -s) in
   Darwin)
-    get Taskdesk.dmg
+    case $(uname -m) in
+      arm64) dmg=Taskdesk-arm64.dmg ;;
+      x86_64) dmg=Taskdesk-x64.dmg ;;
+      *) die "no build for $(uname -m) (arm64 and x86_64 only)" ;;
+    esac
+    get "$dmg"
     mkdir "$tmp/mnt"
-    hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/Taskdesk.dmg"
+    hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/$dmg"
     rm -rf /Applications/Taskdesk.app.new
     ditto "$tmp/mnt/Taskdesk.app" /Applications/Taskdesk.app.new
     hdiutil detach -quiet "$tmp/mnt"
