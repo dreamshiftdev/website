@@ -522,6 +522,8 @@ header.top .btn.is-badge img { height: 36px; }
 .top .btn-primary.has-chev { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; }
 .dl-chev { height: 36px; width: 30px; display: inline-grid; place-items: center; padding: 0; border: 0; border-left: 1px solid rgb(127 127 127 / .35); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--ink); color: var(--bg); cursor: pointer; margin-left: -24px; transition: opacity .25s, transform .25s; }
 .top.ondark .dl-chev { background: #fafaf8; color: #141210; }
+.top .is-badge + .dl-chev { margin-left: -20px; width: 36px; border: 0; border-radius: var(--r-sm); background: transparent; color: inherit; }
+.top .is-badge + .dl-chev:is(:hover, :focus-visible, [aria-expanded="true"]) { background: color-mix(in srgb, currentColor 10%, transparent); }
 .dl-chev:hover { opacity: .88; }
 .dl-chev svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dl-chev[aria-expanded="true"] svg { transform: rotate(180deg); }
