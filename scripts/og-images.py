@@ -15,7 +15,7 @@ OUT = ROOT / "og"
 OUT.mkdir(exist_ok=True)
 
 CARDS = [
-    ("home", "Open-source · Self-hosted · MIT", "Background AI agents that work until done", "Run Claude Code, OpenAI Codex, Gemini and local models on your own server. Web, desktop, iPhone and Android apps."),
+    ("home", "Self-hosted · MIT", "The Open Source AI Workspace", "Run Claude Code, Codex and Google Antigravity 24/7 on your own server."),
     ("download", "macOS · Windows · Linux · iPhone · Android", "Download Taskdesk", "Install the desktop and phone apps, or set up your own private Linux server in 15 minutes with one command."),
     ("bots", "Standing Agents · Level 0 to 3", "Taskdesk Bots", "Hire standing background agents on a schedule with a shell gate, a budget, and approval cards only when needed."),
     ("compare", "6 Sourced Comparisons", "Compare Taskdesk", "Taskdesk vs Devin, Codex cloud, Claude Code on the web, Cursor background agents, Manus and Conductor."),
@@ -115,7 +115,7 @@ def render_card(chrome, icon_b64, font_b64, slug, pill, title, subtitle):
     </div>
     <div class="foot">
       <strong>taskdesk.dev</strong>
-      <span>Claude Code · Codex · Gemini · OpenRouter · Local Models</span>
+      <span>Web · Desktop · iOS · Android</span>
     </div>
   </div>
 </body>

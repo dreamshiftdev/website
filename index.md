@@ -1,13 +1,13 @@
 ---
-title: Taskdesk: self-hosted background agents for Claude Code and Codex
+title: Taskdesk: The Open Source AI Workspace
 source: https://taskdesk.dev/
 ---
 
-> Open-source app that runs Claude Code, Codex and other agents on your own server. They work until done and ask you only for real decisions.
+> Run Claude Code, Codex, Google Antigravity and other agents 24/7 on your own server. They work until done and ask when they need you.
 
 Taskdesk
 
-# The Open Source AI Workspace for Founders for Small Teams for Developers for Agencies for Freelancers for Operators for Indie Hackers
+# The Open Source AI Workspace for Founders for Small Teams for Developers for Researchers for Agencies for Freelancers for Operators for Indie Hackers
 
 Your final interface for Claude, Codex, Antigravity and other agents that run 24/7.
 
