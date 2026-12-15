@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Memory","description":"One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.","url":"https://taskdesk.dev/docs/memory.html","mainEntityOfPage":"https://taskdesk.dev/docs/memory.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Memory","item":"https://taskdesk.dev/docs/memory.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Memory","description":"One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.","url":"https://taskdesk.dev/docs/memory.html","mainEntityOfPage":"https://taskdesk.dev/docs/memory.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Memory","item":"https://taskdesk.dev/docs/memory.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -127,8 +127,8 @@
 <li>at most 300 notes.</li>
 </ul>
 <p>A forgotten note goes to <code>.trash/</code> (restore in Settings › Memory; the last 200 for 180 days) and leaves a tombstone in <code>.tombstones.json</code>. A restored note gets a time newer than its tombstone, so the sync keeps it and brings it back on the other side too.</p>
-<h2 id="claude-codes-own-memory-comes-in">Claude Code's own memory comes in</h2>
-<p>Claude Code keeps memory of its own in <code>~/.claude/memory</code>, in <code>autoMemoryDirectory</code> and in every project's <code>~/.claude/projects/&lt;project&gt;/memory</code>. Taskdesk imports them into the store at start, every 6 hours, before every sync from the person's computer, and with Import from Claude Code (Settings › Memory, <code>POST /api/memory/import</code>):</p>
+<h2 id="each-models-own-memory-comes-in">Each model's own memory comes in</h2>
+<p>Claude Code keeps memory of its own in <code>~/.claude/memory</code>, in <code>autoMemoryDirectory</code> and in every project's <code>~/.claude/projects/&lt;project&gt;/memory</code>. Taskdesk imports them into the store at start, every 6 hours, before every sync from the person's computer, and with Import the models' own memories (Settings › Memory, <code>POST /api/memory/import</code>), together with Codex's and Antigravity's (below):</p>
 <ul>
 <li>a note that is new or changed since the last import comes in (<code>.imported.json</code> keeps what came in and which file each note came from); a note from a project's folder says which project in its <code>source</code> and is scoped to that folder (<code>project</code>, when the folder still exists), so it only shows there;</li>
 <li>two folders with a note of the same name (two projects' <code>user_role.md</code>) keep both: the second one comes in as <code>&lt;name&gt;--&lt;project&gt;</code>;</li>
@@ -136,11 +136,17 @@
 <li>a note with a secret (a key, token or password written out) never comes in: the store goes to every model, Claude Code's own folder only to Anthropic. <code>lint.secrets</code> names such notes in the store (Claude Code can write them natively), and the nightly run takes the secret out;</li>
 <li>Claude Code outside Taskdesk (a terminal) is pointed at the store too: <code>~/.claude/settings.json</code> gets <code>autoMemoryDirectory: ~/.taskdesk/memory</code> (or <code>TASKDESK_MEMORY_DIR</code>), only when it was unset or one of Claude Code's own folders (never a folder the person chose; the file before is kept as <code>settings.json.before-taskdesk-memory</code>; a settings file that is a link stays a link, the change goes to the file it points at). Only the service does this, by the person's mode; the sync from the computer only imports.</li>
 </ul>
+<p>Codex and Antigravity come in the same way (<code>importOthers</code> in <code>kit/lib/memstore.mjs</code>; same state file, tombstones, secret check and "newer wins"), so the three models are treated alike. Neither keeps notes in the store's format, so each item becomes one note:</p>
+<ul>
+<li><strong>Codex</strong> (its memories feature, off by default in Codex): <code>$CODEX_HOME</code> (else <code>~/.codex</code>) <code>/memories_v2/</code> or <code>/memories/</code>. Each <code># Task Group:</code> of its <code>MEMORY.md</code> becomes a <code>project</code> note <code>codex-&lt;title&gt;</code> (description: its <code>scope:</code> line; scoped to the <code>applies_to: cwd=</code> folder); the <code>## User Profile</code> and <code>## User preferences</code> sections of <code>memory_summary.md</code> and <code>MEMORY.md</code> become <code>codex-user-profile</code> (<code>user</code>) and <code>codex-user-preferences</code> (<code>feedback</code>). Its intake files (<code>raw_memories.md</code>, <code>rollout_summaries/</code>, the sqlite queue) stay out.</li>
+<li><strong>Antigravity</strong>: its Knowledge Items, <code>~/.gemini/antigravity/knowledge/&lt;item&gt;/</code> (and <code>~/.gemini/antigravity-cli/knowledge/</code> once the CLI keeps them): one <code>reference</code> note <code>antigravity-&lt;title&gt;</code> per item, description from <code>metadata.json</code> (<code>summary</code>, else <code>description</code> or the title), body the item's <code>artifacts/*.md</code>. Rules files (<code>GEMINI.md</code>, <code>AGENTS.md</code>) are instructions, not memory, and stay out like <code>CLAUDE.md</code>.</li>
+</ul>
+<p>Both formats are read defensively (Codex documents only the folders, Antigravity neither): an item that does not parse is skipped. A body over the store's limit is shortened.</p>
 <h2 id="modes">Modes</h2>
 <p>Settings › Memory (⌘K "Memory"; agents: <code>POST /api/settings</code> with <code>{memory}</code>), each person's own:</p>
 <ul>
 <li><strong>Taskdesk memory</strong> (default): as above.</li>
-<li><strong>Each model its own</strong>: Claude Code keeps its own memory; the other models get none from Taskdesk; no memory tools.</li>
+<li><strong>Each model its own</strong>: each agent keeps its own memory, if it has one (Claude Code its auto memory); Taskdesk adds none and gives no memory tools.</li>
 <li><strong>Off</strong>: no memory, also Claude Code's own is off (<code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code>).</li>
 </ul>
 <p>Picking "each model its own" or "off" gives Claude Code its own folder back at once (<code>autoMemoryDirectory</code> as it was before, or unset; only while it still points at the store). Picking Taskdesk memory again imports and points it at the store again.</p>
@@ -167,7 +173,7 @@
 <li><code>kit/lib/memsync.mjs</code>, <code>kit/lib/memory-io.mjs</code>: the sync, with tombstones.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/memory.md">docs/memory.md</a> on GitHub. Plain text: <a href="memory.md">memory.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

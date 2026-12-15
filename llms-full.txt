@@ -420,7 +420,7 @@ Every step by hand, with all options: [SETUP.md](https://github.com/taskdeskdev/
 
 ---
 
-Source: https://taskdesk.dev/docs/mesh.html (updated 2026-12-13)
+Source: https://taskdesk.dev/docs/mesh.html (updated 2026-12-15)
 
 # The Taskdesk network
 
@@ -455,7 +455,7 @@ It is an option next to Tailscale, not instead of it. A server can run both; a p
 A connector's OAuth sign-in (and a Google account's Sign in again, and OpenRouter's) ends with the provider sending the browser back to the server. The server's name on the network (`taskdesk.mesh.internal`) opens only inside the apps, so the server takes the sign-in back itself on the network's public name, which already has a Let's Encrypt certificate: `https://<TASKDESK_MESH_HOST>:8444/oauth/cb/<person>/<connector>` (`server/signinreturn.ts`). It works from every device: the phone app, a browser, the server browser, with no Tailscale and no network on that device. The desktop app keeps its own way when it offers its loopback listener (below). Nothing goes through a central service.
 
 - **Bound to the browser that started it:** Taskdesk hands out `https://<name>:8444/oauth/start/<nonce>`, not the provider's address. That link (single use, 15 minutes) sets an HttpOnly, Secure, SameSite=Lax cookie for `/oauth/` with a secret of this one sign-in and sends the browser on to the provider (or the Google page). The way back counts only with that cookie, so someone who gets the provider's link and consents with their own account in their own browser cannot finish your sign-in (connector, Google and OpenRouter alike). Lax cookies go along on the provider's redirect back (a top-level GET) in a browser, the iPhone's in-app sign-in (ASWebAuthenticationSession, shared session), an Android Custom Tab, the desktop app's system browser and the server browser.
-- **What it serves:** only the start links, the provider's answer (`GET /oauth/cb/<person>/<connector>?code|error&state`), a Google account's sign-in page with its 15-minute ticket (`GET /oauth/google/<connector>?t=…` and `…/status`) and OpenRouter's answer (`GET /oauth/cb/openrouter`). Everything else is 404: no web UI, no API, and no identity header counts (Tailscale-* headers are dropped). A callback counts only as the answer to a sign-in Taskdesk started for that person and connector in the last 15 minutes (single use, matched by its state); the person's kit then checks the state and its PKCE verifier again. Per address at most 120 requests a minute and 20 open connections, a TLS handshake within 5 seconds (a socket that sends nothing is dropped then), addresses up to 8 KB, no request body; no-store, no-referrer and a CSP of `default-src 'none'` (the Google page's script runs only with its nonce).
+- **What it serves:** only the start links, the provider's answer (`GET /oauth/cb/<person>/<connector>?code|error&state`), a Google account's sign-in page with its 15-minute ticket (`GET /oauth/google/<connector>?t=…` and `…/status`) OpenRouter's answer (`GET /oauth/cb/openrouter`) and a phone code typed by hand (`GET /pair/<code>`: the phone's invite link as JSON, once; wrong tries limited; docs/phone-setup.md "Type the code"). Everything else is 404: no web UI, no API, and no identity header counts (Tailscale-* headers are dropped). A callback counts only as the answer to a sign-in Taskdesk started for that person and connector in the last 15 minutes (single use, matched by its state); the person's kit then checks the state and its PKCE verifier again. Per address at most 120 requests a minute and 20 open connections, a TLS handshake within 5 seconds (a socket that sends nothing is dropped then), addresses up to 8 KB, no request body; no-store, no-referrer and a CSP of `default-src 'none'` (the Google page's script runs only with its nonce).
 - **After it:** back into the phone app (`taskdesk://logins`) when it started there; to the web app's public name when it started there (that window closes itself); else a short page that says it worked and to go back to Taskdesk (the desktop app reads the list again when its window gets the focus).
 - **Set up by `mesh.sh`** (step 5): the port in ufw, `TASKDESK_SIGNIN_PORT` (8444; 8443 is published pages') and `TASKDESK_SIGNIN_ADDR` (the public IPv4, like Headscale) in `/etc/taskdesk/env`, and `taskdesk-signin-cert.{service,path,timer}`, which copy Headscale's certificate file for that name (in `/var/lib/headscale/cache`, 0600 in a 0700 folder Headscale resets on every start) to `/var/lib/taskdesk-signin/cert.pem` (headscale:taskdesk 0640, the folder 2750) whenever Headscale renews it, and daily. The copy runs as `headscale`, never follows a link (`scripts/server/signin-cert-copy.sh`, O_NOFOLLOW) and may write only that folder (ProtectSystem=strict, ProtectHome, NoNewPrivileges, no network). The service takes a renewed certificate without a restart; without a usable one it does not listen and says why in its log and in the sign-in's error. `TASKDESK_SIGNIN_PORT=off sudo scripts/server/mesh.sh` leaves it out. **A firewall in front of the server must let in 8444/tcp too**, like 443/tcp; the setup page's steps per provider name it. The service notes the first finished TLS handshake from an address that is not the server's own (`<data>/signin-return.json`); until then the Connectors page and `doctor-server.sh` say that nothing outside has reached it yet. On a cloud with 1:1 NAT the public IP is on no interface: `mesh.sh` then binds `0.0.0.0` (like Headscale); an address set by hand that is on no interface makes the listener log why and sign-ins fall back.
 - **Redirect choice:** this address for every start except the desktop app's when it offers its loopback listener (that way works as before: a public name, else the listener); else a public name (`TASKDESK_PUBLIC_HOSTS`, not the network's name); else the desktop app's loopback listener (`electron/oauthcallback.cjs`); else the sign-in says it cannot start and why. A connector with an OAuth app of your own (or a client metadata document) must name the new address once (next to the one the desktop app uses): the Connectors page and `GET /api/logins/redirect` show it. Self-registered clients follow by themselves (the kit keeps one per redirect).
@@ -584,6 +584,8 @@ it names, behind the same login as Taskdesk itself, never public.
   such a request to the server's own name with `X-Taskdesk-Share: <id>` (the server's node answers only its own names,
   `tailscale serve` has no wildcard), and the server routes it like the `<id>.share.<name>` Host (`shareIdOf`); a browser on
   Tailscale opens `/s/<id>/` on its own origin (`web/netlinks.ts` `shareUrlHere`).
+  A share link's own window (`openShareWindow` in `electron/main.cjs`) stays on the share (`staysInShare` in
+  `electron/mesh.cjs`): a new window or a link to another site opens in the default browser.
 - **The phone apps** load it through their API like a task's files, on an origin of the app's own per share (iOS
   `taskdesk-share://<id>/…`, Android `https://<id>.share.taskdesk.invalid/…`): the phone listener serves
   `/s/<id>/<page>` to requests with the phone's bearer token (`servePhoneShare`), at the page's root and never on
@@ -752,7 +754,7 @@ The web UI and the Mac app can notify you too (⌘K → "Browser notifications: 
 
 ---
 
-Source: https://taskdesk.dev/docs/android.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/android.html (updated 2026-12-15)
 
 # The Android app
 
@@ -802,7 +804,8 @@ push: set the four `taskdesk.fcm.*` values (android/gradle.properties says where
 
 A server that runs its own network (docs/mesh.md) pairs the phone with the code of Settings › Environments › Taskdesk network › Add a
 phone: `taskdesk://join?control=…&target=<name>:5272&key=…&token=…`, scanned or pasted on the pairing screen (or opened
-as a link). The app then needs neither the Tailscale app nor a VPN.
+as a link). The app then needs neither the Tailscale app nor a VPN. When the camera cannot scan, "Type the code
+instead" takes the server's address and the short code shown under the QR code (docs/phone-setup.md, "Type the code").
 
 - The node is the Go package `mesh/mobile`, built by `scripts/mesh-android.sh` with gomobile (pinned in
   `mesh/go.mod` as a `tool`) and the pinned NDK into `android/app/build/mesh/taskdesk-net.aar` (not in git; the
@@ -858,7 +861,7 @@ the server" moves it to the server under the same name, at "Asks you".
 
 ---
 
-Source: https://taskdesk.dev/docs/security-model.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/security-model.html (updated 2026-12-15)
 
 # Security model
 
@@ -945,7 +948,7 @@ Taskdesk itself sends **no telemetry** and no analytics. The desktop app does no
 | GitHub, the public `taskdeskdev/taskdesk` repository | the nightly care run with your own GitHub login, on by default: a public issue (or a comment on the same one) for a failure whose cause is in Taskdesk itself, written from the masked report. Your own scripts' failures are never reported. Settings › Maintenance › Send problems to the Taskdesk team › Off stops it ([care.md](care.html#4-report-upstream)) |
 | GitHub's public API | the version check: how far the running code is behind the newest release (at most twice an hour; `TASKDESK_VERSION_CHECK=off`). Also the star prompt: only when you click Star, with your own `gh` login |
 | OpenRouter, Anthropic, OpenAI, Google (public pages and lists) | price lists for the Usage page: OpenRouter's public model list and the vendors' public pricing pages, every 12 hours (`TASKDESK_PRICES=off`). No account data is sent |
-| OpenRouter, OpenAI | voice messages: the audio goes to the transcription models with the person's own OpenRouter key (Voxtral) and an OpenAI key; turn voice input off in Settings › Sessions |
+| OpenRouter, OpenAI | voice messages: the audio goes to the transcription models with the person's own OpenRouter key (Voxtral) and an OpenAI key; turn voice input off in Settings › Voice |
 | Google, Microsoft | only for connectors that ask you: the token exchange at sign-in and approval |
 | WhatsApp | only when you link a WhatsApp number (the WhatsApp chat). It uses the unofficial Baileys library, which WhatsApp does not allow: a linked number can be banned. Use a number you can lose. |
 | Hugging Face, npm, Homebrew, apt | at install time: the dictation models, packages |
@@ -955,7 +958,7 @@ The agents themselves reach whatever their task needs: the connectors you set up
 
 ---
 
-Source: https://taskdesk.dev/docs/passwords.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/passwords.html (updated 2026-12-15)
 
 # Taskdesk's own password manager
 
@@ -1148,8 +1151,9 @@ same `GET /api/vault/passwords` and changes the level with the same `POST /api/v
   never fills the old one). Unpairing deletes the copy.
 - Filling other apps: an `AutofillService` and, from Android 14, a Credential Manager `CredentialProviderService`.
   Suggestions come from the cache without opening anything and are locked; picking one opens the fill screen, which
-  asks for the approval and only then opens the vault. A page's address counts only from a known browser (any other
-  app could name any site in its views); an app fits only a login that names it as `androidapp://<package>`.
+  asks for the approval and only then opens the vault. A page's address counts only from a known browser signed
+  with its own key (the privileged browsers list passkeys use; any other app could name any site in its views, or take
+  a browser's package name); an app fits only a login that names it as `androidapp://<package>`.
   Everything else is the person's own pick from the list, which names the app. Same host rule as `login_fill`: the
   same host, a subdomain, then the same registrable domain. A lone email field (a contact form) offers nothing. All
   levels fill (they are the person's own devices; "never" is about agents). New logins can be saved from other
@@ -1264,7 +1268,7 @@ The browser extension stays out for now.
 
 ---
 
-Source: https://taskdesk.dev/docs/logins.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/logins.html (updated 2026-12-15)
 
 # Website logins from 1Password
 
@@ -1402,7 +1406,7 @@ is then the provider's account, so it is the one to keep in a vault:
 - A fill without an approval asks the phone: a push, and the request on Settings → Passwords and keys → Your devices → Website logins (site, item, vault, task,
   reason). Requests of one task within 2 minutes join the open request: one push, one card, one Face ID. The phone
   approves the revision it showed (`rev`): an item that joined since is refused until the person looks again; once
-  approved, nothing joins. At most 4 requests per task in 10 minutes. A site with no known item asks for one vault
+  approved, nothing joins. At most 4 requests per task in 10 minutes that the person did not approve (open, denied, failed): approved ones never count, so a workflow that asks again on every run is not locked out after a yes. A site with no known item asks for one vault
   at a time.
 - Approve: Face ID, the phone opens the sealed token(s) and sends them over the phone listener (Tailscale + the
   person's bearer token). A token must hash to the one of the vault's setup (`tokenHash`). Taskdesk fetches exactly the request's item(s) with them (one `item get` each; a site with
@@ -2040,7 +2044,7 @@ device's Keychain (`SMSInbox`), and posts a local notification when an agent wai
 
 ---
 
-Source: https://taskdesk.dev/docs/inbox.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/inbox.html (updated 2026-12-15)
 
 # The Inbox
 
@@ -2110,22 +2114,11 @@ The Inbox manager decides where each conversation belongs, every time it looks a
 - The list: one thin line per conversation (channel logo, sender, a pill only when something is going on, subject, the summary in gray, time; ✓ and snooze on hover), grouped Needs you, Drafts ready, Handled by the agent, FYI. A conversation whose session you wrote to also shows that session's mark before the subject, the same as in the task lists: the wave while its agent works on your message, "?" when it is your turn again.
 - A conversation: the subject big on top, the messages as one stack like Superhuman (`foldThread` in `web/inbox-rules.ts`: the newest message and the ones not answered yet open, older ones one line each, a long run folded into "N more messages"; chats show every message), and the draft right under it as the reply (To, the text, Send ⌘↵, Shorter, More formal, Other changes).
 
-## Splits
-
-The Inbox view is split into tabs across the top of the list, like Superhuman's split inbox: "Important 3 · Other 12 · Slack 4" (the active tab dark, a small count after each). Rules in `web/inboxsplits.ts` (pure, tested), the tabs and the editor in `web/InboxPage.tsx`, styles in `web/css/inbox-split.css`.
-
-- Kinds: Important (the agent's Needs you and Drafts ready), Other (everything no other split takes; always there), a channel (e.g. Slack), or a search (`from:github.com`, the search's own matching, `web/inboxsearch.ts`; `from:` also matches the sender's address).
-- Every open conversation shows in one split: search and channel splits first, in tab order, then Important, then Other. Inside a split the list keeps the agent's groups.
-- Defaults: Important, Other, and one split per other kind of channel when there is more than one kind (mail stays in Important and Other).
-- The person's own list is kept next to `rules` in the inbox file (`splits`; `POST /api/inbox/splits {splits}`, null = the defaults). Only the person's own click changes it (agents get 403). Each edit is one undo step (Z).
-- Add: search (/), then Make a split, or the + and Edit splits (the pencil): rename, move left or right, remove; in place, no dialog. ⌘K has every split, Next and Previous split, Edit splits and Make a split from this search.
-- Keys: Tab and ⇧Tab move between splits. The picked split is kept on this device (`inbox:split`); J/K in an open thread stay in it.
-
 ## Search
 
 Like Superhuman's: `/` in the list (or the search button in its header) opens a search bar at the top; Esc closes it and the list is back as it was.
 
-- Instantly, while typing: every conversation the Inbox knows, in every view (Inbox, Archive, Later), newest first (`web/inboxsearch.ts`, tests `web/inboxsearch.test.ts`). It looks at the subject, the people, the summary, the messages' text, senders and attachment names. Plain words must all match, in any order; upper and lower case and accents do not count (`é` = `e`). Operators: `"a phrase"`, `-word`, `from:` (`from:me`), `to:` / `cc:`, `subject:`, `is:unread` / `is:read`, `is:starred`, `has:attachment`, `in:inbox`, `in:done` (`in:archive`), `in:later`; a value may be quoted (`from:"Jane Weber"`). The rows mark the found words and show the message text around them.
+- Instantly, while typing: every conversation the Inbox knows, in every view (Inbox, Archive, Later), newest first (`web/inboxsearch.ts`, tests `web/inboxsearch.test.ts`). It looks at the subject, the people, the summary, the messages' text, senders (name and address) and attachment names. Plain words must all match, in any order; upper and lower case and accents do not count (`é` = `e`). Operators: `"a phrase"`, `-word`, `from:` (`from:me`), `to:` / `cc:`, `subject:`, `is:unread` / `is:read`, `is:starred`, `has:attachment`, `in:inbox`, `in:done` (`in:archive`), `in:later`; a value may be quoted (`from:"Jane Weber"`). The rows mark the found words and show the message text around them.
 - Then the whole mailbox, about 350 ms after the last key (or at once with Enter): `GET /api/inbox/search?q=` (read only; agents may call it too). The service matches the known threads again over their whole history (the page has only each thread's newest message) and asks each Gmail and Slack channel's own search, as the person, in code (`searchMail` in `kit/lib/inboxsync.mjs`, through `kit()` like the sync): Gmail `threads.list` with the query as typed (Gmail's own operators work, `after:`, `label:`, …; `in:done` becomes `-in:inbox`), at most 20 threads, each read as metadata (From, Subject, Date, snippet, labels), paced like the sync (its quota helpers); Slack `search.messages` with the plain words and phrases. A hit the Inbox already has shows once, among the conversations (also when only Gmail knew it matched, e.g. `is:starred`); the others come under "In your mailbox", with "Searching your mailbox…" while it runs. The same query again within a minute is answered from memory.
 - Opening a hit from the mailbox: a Gmail thread or a Slack conversation comes into the Inbox and opens (`POST /api/inbox/open {source, ext}`: `fetchThread` reads it whole, also outside the Gmail inbox; a Slack hit by its conversation key, `slackExt`: the thread of a channel message, or a DM with its newest messages, read like the sync; it goes to the Archive unless Gmail has it in the inbox, and no session starts for it). It then reads and answers like any Slack conversation ("Reading Slack", "Answering in Slack"). A hit of a channel the Inbox does not read in code opens in that app.
 - Keys: J/K or ↑/↓ move over the results (the conversations first, then the mailbox's), ↵ opens, E and H act on a conversation as in the list (the row stays and shows its new state), `/` goes back to the field, Esc closes. In the field ↑/↓ move too and Enter runs the mailbox search at once and hands the keys to the results. The search stays as it was when you open a result and come back.
@@ -2211,7 +2204,7 @@ Like Superhuman's compose: C in the Inbox (or the pencil in its header, or ⌘K 
 
 Like Superhuman's: saved texts with a name, an optional subject and optional To, Cc and Bcc. `web/Snippets.tsx` (picker, Save as snippet, the page), pure rules in `web/snippets.ts` (tests `web/snippets.test.ts`), the store `server/snippets.ts` and `server/routes/snippets.ts` (tests `server/snippets.test.ts`).
 
-- Insert: in any compose (Reply, Reply all, Forward, New mail) ⌘; (Ctrl+; on Windows and Linux) or ";" plus the name typed at a word's start opens the picker: fuzzy search over the names (then the text), ↑/↓, ↵ or Tab, Esc. The picker fades and scales in (about 120 ms; none with reduced motion).
+- Insert: in any compose (Reply, Reply all, Forward, New mail) ⌘; (Ctrl+; on Windows and Linux) or ";" plus the name typed at a word's start opens the picker: fuzzy search over the names (then the text; case and accents do not count), ↑/↓, ↵ or Tab, Esc. The picker fades and scales in (about 120 ms; none with reduced motion).
 - Variables: {first_name} and {name} of the first person the compose goes to (its To; a Slack reply: the sender answered), {my_name} (the person's name, `userName()`), {date} (today, in the browser's language). Every other {word}, and a variable without a value, is a field: after the insert the cursor selects the first one, Tab and ⇧Tab move between them.
 - A snippet's To, Cc and Bcc join the compose's fields (each address once); its subject goes in only while the subject is empty. A reply takes To and Cc only: it keeps the thread's subject, and a reply has no Bcc.
 - Save as snippet: the text button in a compose's bar (or ⌘K) saves its text under a name; from New mail optionally the subject and recipients too.
@@ -2222,7 +2215,7 @@ Like Superhuman's: saved texts with a name, an optional subject and optional To,
 
 Undo send, Send later and "Remind me if no reply", for replies, forwards and New mail. The service holds every send that waits (`server/inboxsend.ts`, routes `server/routes/inboxsend.ts`), never the browser: closing the window still sends it. The page's side is `web/SendTiming.tsx`; the pure rules (presets, time zones, reminders, the scheduler's steps) are `web/sendlater.ts`. Tests `web/sendlater.test.ts` (fake clock), `server/inboxsend.test.ts` (fake Gmail: restart, reminders, the routes and 403s).
 
-- **Undo send.** Send (⌘↵) posts `POST /api/inbox/outbox {key, kind: reply|compose, thread | source, body}`; the send waits the person's undo window (Settings › Sessions › Undo send: off, 5, 10 (default) or 20 s; `POST /api/inbox/outbox/settings`, kept in `inbox-out.json`). A toast at the bottom middle says "Sending in 8 s… Undo (Z)" with a bar; Z or Undo cancels it on the service (`/cancel`) and puts the compose back exactly as it was (text, Reply / Reply all / Forward, recipients, the reminder). With the window off it goes out in the same call.
+- **Undo send.** Send (⌘↵) posts `POST /api/inbox/outbox {key, kind: reply|compose, thread | source, body}`; the send waits the person's undo window (Settings › Sessions › Undo send: off, 5, 10 (default) or 20 s; `POST /api/inbox/outbox/settings`, kept in `inbox-out.json`). A toast at the bottom middle says "Sending in 8 s… Undo (Z)" with a bar; Z or Undo cancels it on the service (`/cancel`) and puts the compose back exactly as it was (text, Reply / Reply all / Forward, recipients, the reminder). Undo while the send's own POST has not answered yet cancels it by its send key at once, tried once more after that POST settled (`cancelInFlight`), and says "undone" only when the cancel went through. With the window off it goes out in the same call.
 - **Send later.** ⌘⇧↵ (or the clock next to Send) opens a picker: Tomorrow 8:00, Monday 8:00 (wall-clock times in the person's own time zone, `sendLaterPresets`), In 1 hour, or a time in words (`suggestWhen`, `remindAtOf` of `web/when.ts`). The page sends the instant (`sendAt`) and its zone (`tz`). A reply's conversation goes to Done and shows "Scheduled for …" with Edit (the text back into the compose) and Cancel (Z brings it back, `/restore`, refused with 409 when the text in the compose was changed since: the old text never goes out); the Inbox's Scheduled view lists every send later (J/K, ↵ opens or edits, ⌫ cancels) and the ones that failed.
 - **Remind me if no reply.** In a reply (⇧H, ⌘⇧H while typing) or New mail (⌘⇧H): 1 day, 3 days, 1 week or a time. Counted from the real send. When it comes due and nobody else wrote in the conversation since, it comes back to the top of the Inbox, unread, marked "No reply yet" (also in Gmail's inbox), and the sync's "answered by the person → Done" leaves it there (`isNudged`). A message from someone else before then ends it: after every sync and every agent-written thread (`settleFollowUps`). Archive, Later or a new message of the person clears the mark.
 - **Never twice.** A send's id is the page's key, one per send attempt: the same key again returns the same send. The page keeps the key until the service answered (a network error keeps it, so the retry cannot make a second send; any answer, also an error, ends it). The state is written (and flushed) as `sending` before anything goes out; a service that stops in the middle finds it there at the next start and marks it failed "Not sure it went out", never sends it again. A send that does not finish within 60 s (`SEND_TIMEOUT`) ends the same way, failed and unsure, and never holds up the other sends: each due send goes out on its own. A restart during the wait sends it when the service is up again (at most a day late; later it fails clearly and the text goes back to the draft). Cancel works only while it waits (409 after). It goes out through the same path as a Send now (`sendNow`, `compose` in `routes/inbox.ts`); New mail reuses its key there too.
@@ -2477,7 +2470,7 @@ Only the numbers on your allowlist. Every other sender, every group, status and 
 
 ---
 
-Source: https://taskdesk.dev/docs/voice-transcription.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/voice-transcription.html (updated 2026-12-15)
 
 # Voice transcription
 
@@ -2492,7 +2485,7 @@ Maintainers: how the cloud models were picked and tested is in [maintainers/voic
 | **A model on this machine** | A downloaded speech model run by [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) (the `transcribe-cpp` npm package, prebuilt for macOS, Windows and Linux x64/arm64) in a worker process (`server/speech/`). | Nothing |
 | **Apple speech** (Mac, macOS 26) | Apple's on-device `SpeechAnalyzer` through the helper `~/.taskdesk/bin/taskdesk-applespeech` (`native/applespeech.swift`, built by `install.sh`). The iPhone app has the same choice for its own mic (iOS 26). | Nothing |
 | **Cloud** | OpenAI, OpenRouter, xAI, ElevenLabs, or your own OpenAI-compatible server (speaches/faster-whisper, LocalAI, vLLM), with your key. | The recording |
-| **Automatic** (default) | A downloaded model when there is one, else what Taskdesk did before (table below). | Depends |
+| **Automatic** (default) | Apple speech where it runs (a Mac on macOS 26; the person's language must be one Apple has), else a downloaded model when there is one, else what Taskdesk did before (table below). The order per platform is `automaticEngines` in `server/speech/prefs.ts`. | Depends |
 | **Off** | Nothing; the mic is hidden. | |
 
 ## On your own device
@@ -2549,7 +2542,7 @@ Parts of the recommendation rules, filler-word lists and the dictionary's matchi
 
 ---
 
-Source: https://taskdesk.dev/docs/memory.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/memory.html (updated 2026-12-15)
 
 # Memory
 
@@ -2607,9 +2600,9 @@ The four tools are taskdesk tools (`server/tools.ts`), so every engine has them,
 
 A forgotten note goes to `.trash/` (restore in Settings › Memory; the last 200 for 180 days) and leaves a tombstone in `.tombstones.json`. A restored note gets a time newer than its tombstone, so the sync keeps it and brings it back on the other side too.
 
-## Claude Code's own memory comes in
+## Each model's own memory comes in
 
-Claude Code keeps memory of its own in `~/.claude/memory`, in `autoMemoryDirectory` and in every project's `~/.claude/projects/<project>/memory`. Taskdesk imports them into the store at start, every 6 hours, before every sync from the person's computer, and with Import from Claude Code (Settings › Memory, `POST /api/memory/import`):
+Claude Code keeps memory of its own in `~/.claude/memory`, in `autoMemoryDirectory` and in every project's `~/.claude/projects/<project>/memory`. Taskdesk imports them into the store at start, every 6 hours, before every sync from the person's computer, and with Import the models' own memories (Settings › Memory, `POST /api/memory/import`), together with Codex's and Antigravity's (below):
 
 - a note that is new or changed since the last import comes in (`.imported.json` keeps what came in and which file each note came from); a note from a project's folder says which project in its `source` and is scoped to that folder (`project`, when the folder still exists), so it only shows there;
 - two folders with a note of the same name (two projects' `user_role.md`) keep both: the second one comes in as `<name>--<project>`;
@@ -2617,12 +2610,19 @@ Claude Code keeps memory of its own in `~/.claude/memory`, in `autoMemoryDirecto
 - a note with a secret (a key, token or password written out) never comes in: the store goes to every model, Claude Code's own folder only to Anthropic. `lint.secrets` names such notes in the store (Claude Code can write them natively), and the nightly run takes the secret out;
 - Claude Code outside Taskdesk (a terminal) is pointed at the store too: `~/.claude/settings.json` gets `autoMemoryDirectory: ~/.taskdesk/memory` (or `TASKDESK_MEMORY_DIR`), only when it was unset or one of Claude Code's own folders (never a folder the person chose; the file before is kept as `settings.json.before-taskdesk-memory`; a settings file that is a link stays a link, the change goes to the file it points at). Only the service does this, by the person's mode; the sync from the computer only imports.
 
+Codex and Antigravity come in the same way (`importOthers` in `kit/lib/memstore.mjs`; same state file, tombstones, secret check and "newer wins"), so the three models are treated alike. Neither keeps notes in the store's format, so each item becomes one note:
+
+- **Codex** (its memories feature, off by default in Codex): `$CODEX_HOME` (else `~/.codex`) `/memories_v2/` or `/memories/`. Each `# Task Group:` of its `MEMORY.md` becomes a `project` note `codex-<title>` (description: its `scope:` line; scoped to the `applies_to: cwd=` folder); the `## User Profile` and `## User preferences` sections of `memory_summary.md` and `MEMORY.md` become `codex-user-profile` (`user`) and `codex-user-preferences` (`feedback`). Its intake files (`raw_memories.md`, `rollout_summaries/`, the sqlite queue) stay out.
+- **Antigravity**: its Knowledge Items, `~/.gemini/antigravity/knowledge/<item>/` (and `~/.gemini/antigravity-cli/knowledge/` once the CLI keeps them): one `reference` note `antigravity-<title>` per item, description from `metadata.json` (`summary`, else `description` or the title), body the item's `artifacts/*.md`. Rules files (`GEMINI.md`, `AGENTS.md`) are instructions, not memory, and stay out like `CLAUDE.md`.
+
+Both formats are read defensively (Codex documents only the folders, Antigravity neither): an item that does not parse is skipped. A body over the store's limit is shortened.
+
 ## Modes
 
 Settings › Memory (⌘K "Memory"; agents: `POST /api/settings` with `{memory}`), each person's own:
 
 - **Taskdesk memory** (default): as above.
-- **Each model its own**: Claude Code keeps its own memory; the other models get none from Taskdesk; no memory tools.
+- **Each model its own**: each agent keeps its own memory, if it has one (Claude Code its auto memory); Taskdesk adds none and gives no memory tools.
 - **Off**: no memory, also Claude Code's own is off (`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`).
 
 Picking "each model its own" or "off" gives Claude Code its own folder back at once (`autoMemoryDirectory` as it was before, or unset; only while it still points at the store). Picking Taskdesk memory again imports and points it at the store again.
@@ -2886,7 +2886,7 @@ With **May reply to existing tasks** on, a delivery without `taskId` that names 
 
 These services post their own JSON, without a `text` field. Paste the webhook URL into their webhook settings as it is; Taskdesk tells them apart by their event header (`X-GitHub-Event`, `Sentry-Hook-Resource`, `Linear-Event`):
 
-- The task's title says what happened, for example `GitHub workflow_run completed: CI` or `Sentry issue created: TypeError …`. The text is the delivery's JSON (GitHub's API links and account pages left out, cut to 32,000 characters), framed as untrusted input like any other webhook text.
+- The task's title says what happened, for example `GitHub workflow_run completed: CI` or `Sentry issue created: TypeError …`. The text is the delivery's JSON (GitHub's API links and account pages left out — with PR references in CI payloads turned into their web links so replies route back to the PR's task — cut to 32,000 characters), framed as untrusted input like any other webhook text.
 - GitHub: either content type works (`application/json`, or the default `application/x-www-form-urlencoded`). GitHub's `ping`, sent when you add the hook, gets `200 OK` and starts no task.
 - A redelivery (a timeout, a `5xx`, or **Redeliver** in GitHub) within 15 minutes gets the first answer again, with `Idempotent-Replay: true`, instead of starting a second task. Taskdesk matches it by the delivery's id (`X-GitHub-Delivery`, Sentry's `Request-ID`, `Linear-Delivery`). Any other caller can do the same with an `Idempotency-Key` header.
 - Pick only the events you want a task for: every delivery starts a task, and the 10-per-minute limit below still holds. Deliveries over 1 MiB (a push with very many commits, for example) are refused with `413`.
@@ -3308,8 +3308,8 @@ that runs a checkout by hand (no channel file) refuses. The phone listener allow
 
 | Call | Body / answer |
 | --- | --- |
-| `GET /api/care[?days=7]` | `{settings: {repair, reports}, nightly: {available, on, taskId, cron, nextRunAt, lastRunAt, last, summary, summaryAt}, update: {mode: 'server'|'computer', …server-update fields, version}, summary: {total, open, fixed, repairs, reported, taskdesk}, failures: [...], repo, github, sending}` |
-| `POST /api/care/settings` | `{repair?: boolean, reports?: 'issue'|'off', nightly?: boolean}` → the status (the person or their own sessions) |
+| `GET /api/care[?days=7]` | `{settings: {repair, reports}, nightly: {available, on, taskId, cron, nextRunAt, lastRunAt, last, summary, summaryAt}, update: {mode: 'server'\|'computer', …server-update fields, version}, summary: {total, open, fixed, repairs, reported, taskdesk}, failures: [...], repo, github, sending}` |
+| `POST /api/care/settings` | `{repair?: boolean, reports?: 'issue'\|'off', nightly?: boolean}` → the status (the person or their own sessions) |
 | `POST /api/care/failures/<id>` | `{cause?, note?, fixed?, report?: {url}}` → the row (repair turns and the nightly run) |
 | `GET /api/care/failures/<id>/report` | the masked report |
 | `POST /api/care/failures/<id>/send` | sends it privately; 403 while reports are `off`, 409 when `TASKDESK_REPORT_URL=off` |
@@ -3355,7 +3355,7 @@ Thanks for your interest. Bug reports, ideas and pull requests are welcome.
 
 You do not need to write code to help: **an issue is enough.** The Taskdesk team reads every issue and fixes the bugs and builds the ideas we agree on. A pull request is welcome when you (or your agent) can make the change, but never required.
 
-- **Questions and setup help:** [Discussions](https://github.com/taskdeskdev/taskdesk/discussions).
+- **Questions and setup help:** [Discussions](https://github.com/taskdeskdev/taskdesk/discussions) or the [Discord server](https://discord.gg/2MFMbFEd).
 - **Bugs and ideas:** open an issue with the templates.
 - **Security issues:** do not open a public issue. See [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md).
 - **Bigger changes:** open an issue first, so we can agree on the approach before you spend time on it.
@@ -3489,7 +3489,7 @@ A personal Microsoft mailbox (outlook.com, live.de, hotmail) works the same way:
 taskdesk add linear --account acme
 ```
 
-This adds `linear-acme` next to `linear`. To give the first one a matching name, so they sort together: `taskdesk rename linear linear-work` (the login stays). Recipes ask for their own key, stored as `LINEAR_API_KEY_ACME`; OAuth connectors get their own login under `/mcp`.
+This adds `linear-acme` next to `linear`. To give the first one a matching name, so they sort together: `taskdesk rename linear linear-work` (the login and a `max-age` limit stay; a sign-in sealed at "Asks you" stays sealed). Recipes ask for their own key, stored as `LINEAR_API_KEY_ACME`; OAuth connectors get their own login under `/mcp`.
 
 ## Manage
 
@@ -3540,7 +3540,7 @@ Limits: "Asks you" needs a shared server (the approval path runs there; on a com
 
 **Where the sign-ins live.** At "Fills at once" a connector's key or sign-in is on the server (or this computer), in the kit's store. At "Asks you" Taskdesk seals it to the person's devices (`server/connseal.ts`, `lib/credseal.mjs`): `taskdesk cred export <name>` prints the sign-in (gateway-logins.json entry, Google or Microsoft token files) for Taskdesk, which stores it in the person's vault that asks; `taskdesk cred drop <name> --hash <h>` then deletes the clear copies (only while they are what was sealed) and marks the connector `"sealed"` once nothing is left in the clear (a connector with keys only is marked right away); `taskdesk cred import <name>` (stdin) writes it back when the person takes it to "Fills at once" after an approval on a device. Its own keys follow it to "Asks you" unless a connector that does not ask uses them too. Without an approval the gateway answers `initialize` and `tools/list` from the answers it kept before sealing. With one, Taskdesk hands the opened sign-in to the gateway once (`POST /u/<person>/grant`, loopback; `-32050` asks for it again after a gateway restart): a remote connector uses it in memory, a local one gets its own server with its token files in the approval's folder on tmpfs (`TASKDESK_KIT_GRANT_ENV`, its keys in `TASKDESK_KIT_GRANT_KEYS`). A renewed token goes back to Taskdesk at once (`/kitapi/connector/reseal`) and is sealed again. The bundle names what it was sealed for (`def`: a remote connector's URL, a local one's command and arguments without version pins); the gateway refuses it for a connector changed since. Setting the level in a terminal (`level free`), renaming or removing the connector makes Taskdesk forget its seal at the next read: it then needs a new sign-in. A new sign-in at "Asks you" is in the clear until Taskdesk's next read of the person's connectors seals it; until then it is used as usual. `level free` drops the `sealed` mark. While an approval runs, the clear sign-in is in memory and on tmpfs: that limit stays (docs/security-model.md).
 
-**Phone-held accounts (until 2027-06-30).** Earlier, a Google or Microsoft account could be added in the phone app with its sign-in on the phone (code name `protected`). Nothing adds new ones now. Existing ones keep working until 2027-06-30 (`PHONE_ACCOUNTS_UNTIL` in `server/vault.ts` and `kit/lib/protected.mjs`) and show in Connectors with "Sign in again on the server". That button runs `taskdesk protect move <name>`, which makes the kit's own `google` or `ms365` connector under the same name and address at "Asks you". The phone-held account is then gone, and the person signs in on the server: Google in the server browser, Microsoft with a device code in a terminal. `TASKDESK_VAULT_GOOGLE_CLIENT_ID` and `TASKDESK_VAULT_MICROSOFT_CLIENT_ID` only serve these accounts and go with them.
+**Phone-held accounts (until 2027-06-30).** Earlier, a Google or Microsoft account could be added in the phone app with its sign-in on the phone (code name `protected`). Nothing adds new ones now. Existing ones keep working until 2027-06-30 (`PHONE_ACCOUNTS_UNTIL` in `server/vault.ts` and `kit/lib/protected.mjs`) and show in Connectors with "Sign in again on the server". That button runs `taskdesk protect move <name>`, which makes the kit's own `google` or `ms365` connector under the same name and address at "Asks you". The phone-held account is then gone, and the person signs in on the server: Google in the server browser, Microsoft with a device code the server gets and every app shows (web, desktop and phone apps; `GET /api/logins/device/<id>`, `server/msdevice.ts`). `TASKDESK_VAULT_GOOGLE_CLIENT_ID` and `TASKDESK_VAULT_MICROSOFT_CLIENT_ID` only serve these accounts and go with them.
 
 
 ## Recipes
@@ -3585,6 +3585,8 @@ The *sensitive* and *highly sensitive* variants only unlock properties marked as
 One local server (`workspace-mcp`) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs `uv` (`brew install uv`) and, for now, one OAuth client per team (below).
 
 **Taskdesk Cloud has its own client; a self-hosted install uses one of its own.** Google's API terms ([developers.google.com/terms](https://developers.google.com/terms), 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file `/etc/taskdesk/oauth/google.json` ([docs/cloud-clients.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/cloud-clients.md); `TASKDESK_GOOGLE_CLIENT=off` turns it off). Every other install makes its own client, as below; the person's own client always wins.
+
+**What it may reach on Taskdesk Cloud.** Google verifies an app for a fixed list of scopes, and the sign-in must ask for exactly that list. With Taskdesk Cloud's client the connector asks for the scopes in the operator file's `desktop.scopes` (default: Calendar only) plus your email address, and offers only the tools those scopes run (`kit/lib/google-scopes.py` starts workspace-mcp with them; `cloudScopes` in `kit/lib/googleclient.mjs`). Today that is Calendar; Drive and Gmail (read, organize, drafts and send) follow once Google approves them. Docs, Sheets, Slides, Forms, Contacts, Tasks, Chat, Apps Script and Gmail settings (filters) are not part of Taskdesk Cloud's app: Drive still reads and exports Docs and Sheets files and imports files into them. Your own client (below) keeps every service.
 
 **How Taskdesk's Connect does it** (Settings › Connectors › Connect a service › Google Workspace, on the web and in the phone apps; the brief is `connectPrompt` in `web/connectorCatalog.ts`, `GET /api/connectors/prompt?id=google`). A task asks which Google account, then takes the first way that needs no new Google Cloud project:
 
@@ -3705,7 +3707,7 @@ taskdesk setup --no-strict
 
 ---
 
-Source: https://taskdesk.dev/docs/connector-gateway.html (updated 2026-12-14)
+Source: https://taskdesk.dev/docs/connector-gateway.html (updated 2026-12-15)
 
 [← README](https://github.com/taskdeskdev/taskdesk/blob/master/kit/README.md)
 
@@ -3746,7 +3748,7 @@ taskdesk gateway login <name> --finish '<the address the browser was sent to>'
 # {"connector":"…","ok":true}    on failure: {"ok":false,"error":"…"} and exit 1
 ```
 
-`--start` registers a client for that redirect when needed (dynamic client registration; reused for the same redirect), keeps the PKCE verifier and the token endpoint it found in `gateway-pending.json` (600, 15 minutes, by `state`) and prints only what the browser needs. `--redirect` must be `https`, or `http` on `localhost`/`127.0.0.1`; without it the redirect is `http://localhost:53682/callback`. The app sends the browser to `url`, receives the redirect, and passes its full address to `--finish`, which checks the state, exchanges the code at that token endpoint and saves the login for the gateway. No token or verifier is ever printed. The login keeps that token endpoint: its refreshes go there, never where the server's metadata points later, and a code, refresh token or client secret goes only to an `https` token endpoint (or `http` on this machine). The secret of an OAuth app of the person's own (`--client-id`) stays in the key store and is read there at each refresh, so a rotated one counts; it is not copied into the login.
+`--start` registers a client for that redirect when needed (dynamic client registration; reused for the same redirect), keeps the PKCE verifier and the token endpoint it found in `gateway-pending.json` (600, 15 minutes, by `state`) and prints only what the browser needs. `--redirect` must be `https`, or `http` on `localhost`/`127.0.0.1`; without it the redirect is `http://localhost:53682/callback`. The app sends the browser to `url`, receives the redirect, and passes its full address to `--finish`, which checks the state, exchanges the code at that token endpoint and saves the login for the gateway. No token or verifier is ever printed. The login keeps that token endpoint: its refreshes go there, never where the server's metadata points later, and a code, refresh token or client secret goes only to an `https` token endpoint (or `http` on this machine). The token is asked for the connector's own address (`resource`): a resource the server's metadata names counts only when it is that address or a parent of it on the same origin, never another service's (RFC 9728). The secret of an OAuth app of the person's own (`--client-id`) stays in the key store and is read there at each refresh, so a rotated one counts; it is not copied into the login.
 
 ### JSON for tools
 

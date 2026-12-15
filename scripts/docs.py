@@ -193,6 +193,7 @@ def main():
         md = fix_links(md, e['src'], entries)
         e['date'] = git_date(app, e['src'])
         body = markdown.markdown(md, extensions=['tables', 'fenced_code', 'toc', 'sane_lists'])
+        body = body.replace('\\|', '|')  # an escaped pipe inside a table cell's code span
         src_link = f'{REPO}/blob/master/{e["src"]}'
         body = (f'    <p class="doc-crumb"><a href="./">Docs</a> / {html.escape(e["title"])}</p>\n'
                 f'    <article class="doc-body">\n{body}\n    </article>\n'
