@@ -11,6 +11,8 @@ Mobile apps
 
 The same inbox on your phone, your computer and in the browser. Pick an option, answer by voice, start a task, and approve a login or a payment with your fingerprint or face.
 
+Download on TestFlight Beta
+
 Coming soon
 
 Beta on TestFlight for the newest iPhone builds.
@@ -55,26 +57,12 @@ Desktop
 
 The desktop app shows your Taskdesk in its own window and updates itself.
 
-### Windows
+macOS Apple silicon Intel ? Apple menu (top left corner of the screen) › About This Mac Chip Apple M1, M2 … : Apple silicon Processor Intel : Intel
 
-Windows 10 and 11, 64-bit. Code-signed, installs per person without admin rights.
+Windows Windows 10, 11
+Linux Ubuntu, Debian Fedora AppImage
 
-Download for Windows
-Or the zip without installer
-
-### Linux
-
-An AppImage that updates itself, or a package for apt and dnf that adds our signed repository.
-
-AppImage .deb .rpm
-arm64 and the repositories: SETUP.md
-
-### Mac
-
-Signed and notarized by Apple, updates itself. It can also run Taskdesk itself, right on your Mac. Apple menu › About This Mac shows your chip: Apple M… is Apple silicon.
-
-Apple silicon Intel
-Open it and drag Taskdesk to Applications. Or build it from a checkout: SETUP.md
+Signed, and it updates itself. Beta, a terminal install and the server: Downloads
 
 Private by design
 

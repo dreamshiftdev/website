@@ -1,5 +1,7 @@
 // The download page: every way to get Taskdesk in one place. Stable files live on the release `desktop` (fixed links);
 // beta files on the build the pointer release `desktop-beta` names (GitHub's public API). The channel colours the page.
+// mobile.html loads it too for its download rows and store badges: it has no channel picker, terminal or server box,
+// so every element below may be missing.
 (function () {
   var REPO = 'https://github.com/taskdeskdev/taskdesk/releases';
   var API = 'https://api.github.com/repos/taskdeskdev/taskdesk/releases/tags/';
@@ -12,7 +14,7 @@
 
   if (os) {
     var sec = document.querySelector('.dl-os[data-os="' + os + '"]');
-    if (sec) { sec.classList.add('me'); sec.closest('.dl-card').classList.add('me'); }
+    if (sec) { sec.classList.add('me'); var card = sec.closest('.dl-card'); if (card) card.classList.add('me'); }
   }
   // On a phone the phone apps come first, above the computer.
   if (os === 'ios' || os === 'android') {
@@ -34,9 +36,9 @@
   function showCmd() {
     var c = cmds()[tab];
     document.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-t') === tab)); });
-    code.textContent = c[0];
-    code.classList.toggle('ps', !!c[2]);
-    document.querySelector('[data-cmd-note]').innerHTML = c[1];
+    if (code) { code.textContent = c[0]; code.classList.toggle('ps', !!c[2]); }
+    var cn = document.querySelector('[data-cmd-note]');
+    if (cn) cn.innerHTML = c[1];
   }
   function ago(t) {
     var m = Math.round((Date.now() - Date.parse(t)) / 60000);
@@ -63,10 +65,11 @@
     document.querySelectorAll('[data-rel]').forEach(function (a) { a.href = rel; a.textContent = 'All files and checksums' + (build ? ' (desktop app, build ' + build[1] + ')' : ''); });
     var note = document.querySelector('[data-chan-note]');
     var relTag = i && (i.releaseTag || (/^v\d+\.\d+\.\d+/.test(i.ver) ? i.ver : ''));
-    note.href = relTag ? REPO + '/tag/' + relTag : rel;
-    note.textContent = !i ? '' : (i.ver ? i.ver + ' · ' : '') + (chan === 'beta' && !i.releaseTag ? 'built ' : 'released ') + ago(i.at) + ' ↗';
+    if (note) note.href = relTag ? REPO + '/tag/' + relTag : rel;
+    if (note) note.textContent = !i ? '' : (i.ver ? i.ver + ' · ' : '') + (chan === 'beta' && !i.releaseTag ? 'built ' : 'released ') + ago(i.at) + ' ↗';
     showCmd();
-    document.querySelector('[data-server-cmd]').textContent = cmds().server[0];
+    var srv = document.querySelector('[data-server-cmd]');
+    if (srv) srv.textContent = cmds().server[0];
   }
   function load(ch) {
     if (info[ch] !== undefined) return;
@@ -82,13 +85,13 @@
         if (chan === ch) apply();
       });
     }).catch(function () {
-      if (ch === 'beta' && chan === 'beta') { chan = 'stable'; pick('stable'); document.querySelector('[data-chan-note]').textContent = 'Beta is not reachable right now.'; }
+      if (ch === 'beta' && chan === 'beta') { chan = 'stable'; pick('stable'); var n = document.querySelector('[data-chan-note]'); if (n) n.textContent = 'Beta is not reachable right now.'; }
     });
   }
   function pick(ch) {
     chan = ch;
     document.querySelectorAll('[data-chan]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-chan') === ch)); });
-    if (history.replaceState) history.replaceState(null, '', (ch === 'beta' ? '?channel=beta' : location.pathname) + location.hash); // keep #mac, #android … so the page still scrolls there
+    if (history.replaceState && document.querySelector('[data-chan]')) history.replaceState(null, '', (ch === 'beta' ? '?channel=beta' : location.pathname) + location.hash); // keep #mac, #android … so the page still scrolls there
     load(ch); apply();
   }
   document.querySelectorAll('[data-chan]').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-chan')); }); });

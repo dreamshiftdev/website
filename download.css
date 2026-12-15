@@ -158,3 +158,11 @@ body.beta { --line: #f1dfb8; }
 @media (max-width: 520px) { .dl-card .term-box { gap: 8px; padding-left: 12px; } .dl-card .term-box code { font-size: 11px; } }
 @media (max-width: 520px) { .dl-card .term-box code { white-space: normal; word-break: normal; overflow-wrap: break-word; line-height: 1.5; } }
 .dl-card h2 { max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
+
+/* The same store badges on the apps page (mobile.html), outside a card */
+.app-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px 14px; margin-top: 34px; }
+.app-badges .dl-os { margin: 0; }
+@media (max-width: 440px) { .app-badges { gap: 10px; } .app-badges .badge img { height: 42px; } }
+/* The computer downloads on the apps page: the download page's card inside a dark section */
+.app-dl { margin: 40px 0 0; }
+.dk .app-dl .dl-card { color: var(--ink); }

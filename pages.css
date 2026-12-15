@@ -193,8 +193,8 @@
 .endcta .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
 
 /* ---------- Apps ---------- */
-.phones { position: relative; height: 560px; margin-top: 72px; }
-.phone { position: absolute; top: 0; left: 50%; width: 264px; aspect-ratio: 1080 / 1920; border-radius: 40px; padding: 9px; background: #0a0908; border: 1px solid #3d3834; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8); }
+.phones { position: relative; height: 600px; margin-top: 72px; }
+.phone { position: absolute; top: 0; left: 50%; width: 264px; aspect-ratio: 1080 / 2348; border-radius: 40px; padding: 9px; background: #0a0908; border: 1px solid #3d3834; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8); }
 .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 32px; }
 .phone.p1 { transform: translateX(-50%); z-index: 3; }
 .phone.p0 { transform: translateX(calc(-50% - 250px)) translateY(46px) rotate(-6deg); z-index: 2; }
