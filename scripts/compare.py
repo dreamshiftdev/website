@@ -279,6 +279,60 @@ PRODUCTS = [
             'cloudfaq': ('Conductor docs: Cloud FAQ', 'https://docs.conductor.build/cloud/faq'),
         },
     ),
+    dict(
+        slug='openclaw', name='OpenClaw', full='OpenClaw', checked='2026-12-15',
+        desc='Taskdesk vs OpenClaw: two open-source, self-hosted ways to work with AI agents. A personal assistant in '
+             'your chat apps next to a desk for background agents. With sources.',
+        intro='OpenClaw is a free, open-source personal AI assistant: you run it on your own computer and talk to it '
+              'in WhatsApp, Telegram, Slack and many other chat apps. Taskdesk is open source and self-hosted too, but '
+              'it is built around tasks: it runs agents such as Claude Code and Codex in the background on your server '
+              'and brings you only the decisions that need you.',
+        cells={
+            'what': ('An open-source AI assistant that runs on your own computer and meets you in the chat apps you '
+                     'already use. One Gateway runs it as a personal assistant or a shared one for a team.',
+                     ['readme']),
+            'runs': ('Your own computer (macOS, Linux or Windows) or a machine of its own, as a background service. A '
+                     'shared Gateway is one trust domain: for people who do not trust each other, the docs advise '
+                     'separate Gateways.', ['home', 'start', 'multiplayer']),
+            'models': ('Hosted and local providers: an existing Claude Code or Codex CLI login, a ChatGPT/Codex '
+                       'sign-in, a provider API key, or local models such as Ollama and LM Studio. Models and agent '
+                       'harnesses are swappable plugins.', ['home', 'start', 'providers', 'readme']),
+            'price': ('Free. No paid or enterprise edition; model providers charge their own fees.', ['home']),
+            'selfhost': ('Yes: it runs on your hardware, and state, memory and credentials stay there. No hosted '
+                         'service is described.', ['readme', 'home']),
+            'source': ('Yes, MIT license. Stewarded by the OpenClaw Foundation, an independent non-profit.',
+                       ['readme']),
+            'reach': ('More than 30 chat apps, among them WhatsApp, Telegram, Slack, Discord, Signal, iMessage and '
+                      'Microsoft Teams; a web Control UI, CLI and TUI; apps for macOS, iOS, Android, Windows and '
+                      'Linux.', ['channels', 'readme']),
+            'beyond': ('A browser tool (its own profile, or your signed-in Chrome), skills and plugins from ClawHub, '
+                       'scheduled automations, webhooks and Gmail triggers, and voice, camera and screen actions '
+                       'through companion apps.', ['browser', 'automations', 'readme']),
+        },
+        better=[
+            'Chat first: one assistant that answers in more than 30 messengers, with voice and device actions through '
+            'its companion apps.',
+            'Quick to try on the computer you have: one install script, and a quick start that reuses an existing '
+            'Claude Code or Codex login. Its guide says about 5 minutes to the first chat.',
+            'A large community and a public registry, ClawHub, with skills and plugins to install.',
+        ],
+        pick_them='You want one personal assistant that lives in your chat apps and on your devices, for your own '
+                  'errands, notes and automations, and a laptop or small machine is enough to run it.',
+        pick_us='You hand longer jobs, code included, to Claude Code, Codex and other engines as separate tasks that '
+                'keep running on a server; you want an orchestrator that answers routine stops and brings you only '
+                'decisions as cards; or several people share one server, each as their own Linux user with their own '
+                'accounts and keys.',
+        sources={
+            'home': ('OpenClaw', 'https://openclaw.ai/'),
+            'readme': ('openclaw/openclaw on GitHub (README, MIT)', 'https://github.com/openclaw/openclaw'),
+            'start': ('OpenClaw docs: getting started', 'https://docs.openclaw.ai/start/getting-started'),
+            'multiplayer': ('OpenClaw docs: multiplayer', 'https://docs.openclaw.ai/start/multiplayer'),
+            'providers': ('OpenClaw docs: model providers', 'https://docs.openclaw.ai/concepts/model-providers'),
+            'channels': ('OpenClaw docs: channels', 'https://docs.openclaw.ai/channels'),
+            'browser': ('OpenClaw docs: browser', 'https://docs.openclaw.ai/tools/browser'),
+            'automations': ('OpenClaw docs: automations', 'https://docs.openclaw.ai/automation/cron-jobs'),
+        },
+    ),
 ]
 
 with open(root / 'security.html') as f:
@@ -397,7 +451,24 @@ def product_body(p):
     </ol>
     <p id="src-td">T: the Taskdesk column is from the <a href="{README}">Taskdesk README</a> on GitHub.</p>
     </article>
-    <p class="doc-meta">Checked {CHECKED}. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a> and we'll fix it.</p>'''
+    <p class="doc-meta">Checked {checked_of(p)}. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a> and we'll fix it.</p>'''
+
+
+def checked_of(p):
+    return p.get('checked', CHECKED)
+
+
+def checked_on(path):
+    """For scripts/docs.py: the date a comparison page was last checked (the hub: the newest of its pages)."""
+    for p in PRODUCTS:
+        if path == f'compare/taskdesk-vs-{p["slug"]}.html':
+            return checked_of(p)
+    return max(checked_of(p) for p in PRODUCTS)
+
+
+def crumbs(*items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
 def faq_ld(p):
@@ -417,7 +488,7 @@ def short(p):
 def site_pages():
     """For scripts/docs.py: (path, title, one line) of every comparison page, the hub first."""
     out = [('compare/', 'Compare', 'Taskdesk compared with Devin, Codex cloud, Claude Code on the web, '
-                                   'Cursor background agents, Manus and Conductor, with sources.')]
+                                   'Cursor background agents, Manus, Conductor and OpenClaw, with sources.')]
     out += [(f'compare/taskdesk-vs-{p["slug"]}.html', f'Taskdesk vs {p["name"]}', short(p)) for p in PRODUCTS]
     return out
 
@@ -430,9 +501,11 @@ def main():
         name = f'taskdesk-vs-{p["slug"]}.html'
         keep.add(name)
         (out / name).write_text(page(f'compare/{name}', f'Taskdesk vs {p["name"]}', p['desc'], product_body(p),
-                                     [faq_ld(p)]))
+                                     [faq_ld(p), {'@context': 'https://schema.org', **crumbs(
+                                         ('Home', f'{SITE}/'), ('Compare', f'{SITE}/compare/'),
+                                         (f'Taskdesk vs {p["name"]}', f'{SITE}/compare/{name}'))}]))
     for f in out.iterdir():
-        if f.name not in keep:
+        if f.name not in keep and f.suffix != '.md':
             f.unlink()
             print('removed', f.name)
 
@@ -455,10 +528,15 @@ def main():
     <ul class="doc-list">
 {items}
     </ul>
-    <p class="doc-meta">Checked {CHECKED}. Each page lists its sources. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a>.</p>'''
-    (out / 'index.html').write_text(page('compare/', 'Compare Taskdesk',
-        'Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus and Conductor: where each '
-        'runs, models, pricing, self-hosting. With sources.', hub))
+    <p class="doc-meta">Checked {checked_on('compare/')}. Each page lists its sources. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a>.</p>'''
+    hub_desc = ('Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus, Conductor and OpenClaw: '
+                'where each runs, models, pricing, self-hosting. With sources.')
+    hub_ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'name': 'Compare Taskdesk', 'url': f'{SITE}/compare/',
+         'description': 'Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus, Conductor '
+                        'and OpenClaw, with sources.'},
+        crumbs(('Home', f'{SITE}/'), ('Compare', f'{SITE}/compare/'))]}
+    (out / 'index.html').write_text(page('compare/', 'Compare Taskdesk', hub_desc, hub, [hub_ld]))
     print(f'{len(PRODUCTS)} comparison pages')
 
 

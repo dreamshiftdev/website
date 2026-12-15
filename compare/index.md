@@ -3,7 +3,7 @@ title: Compare Taskdesk | Taskdesk
 source: https://taskdesk.dev/compare/
 ---
 
-> Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus and Conductor: where each runs, models, pricing, self-hosting. With sources.
+> Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus, Conductor and OpenClaw: where each runs, models, pricing, self-hosting. With sources.
 
 # Compare Taskdesk
 
@@ -27,6 +27,8 @@ Taskdesk runs agents such as Claude Code and Codex on a server you own, with you
 
 | Conductor | Your Mac; local sessions end when you close the app or shut down the Mac. Cloud workspaces run in Vercel sandboxes (us-east-1). | A commercial product from Meta; no open-source license is listed. |
 
+| OpenClaw | Your own computer (macOS, Linux or Windows) or a machine of its own, as a background service. A shared Gateway is one trust domain: for people who do not trust each other, the docs advise separate Gateways. | Yes, MIT license. Stewarded by the OpenClaw Foundation, an independent non-profit. |
+
 - Taskdesk vs Devin Self-hosted, open-source agents next to a hosted AI software engineer. Where each runs, models, pricing, with sources.
 
 - Taskdesk vs OpenAI Codex (cloud) Where they run, models, plans and self-hosting, and how Taskdesk can run Codex with your ChatGPT plan. With sources.
@@ -39,4 +41,6 @@ Taskdesk runs agents such as Claude Code and Codex on a server you own, with you
 
 - Taskdesk vs Conductor Two ways to run Claude Code, Codex and other agents in parallel with your own subscriptions. Where they run, cloud, pricing.
 
-Checked 2026-12-08. Each page lists its sources. Something wrong or out of date? Open an issue .
+- Taskdesk vs OpenClaw Two open-source, self-hosted ways to work with AI agents. A personal assistant in your chat apps next to a desk for background agents. With sources.
+
+Checked 2026-12-15. Each page lists its sources. Something wrong or out of date? Open an issue .
