@@ -122,3 +122,27 @@ test('no doc index (site down or not built yet): a clean 503, so the bubble fall
   assert.equal(res.headers.get('access-control-allow-origin'), 'https://taskdesk.dev');
   assert.deepEqual(await res.json(), { error: 'index' });
 });
+
+test('channels: excerpts say their channel and the question gets where each channel is', async () => {
+  const idx = buildIndex([
+    { doc: 'Memory', head: 'Import', url: 'https://x/v0.5.0/docs/memory.md', text: 'Memory imports Claude Code notes every 6 hours.', ch: 'stable' },
+    { doc: 'Memory', head: 'Import', url: 'https://x/master/docs/memory.md', text: 'Memory imports Claude Code and Codex notes every 6 hours.', ch: 'edge' },
+  ]);
+  idx.channels = { stable: { tag: 'v0.5.0', date: '2026-12-15' }, beta: null, edge: { commit: 'abc1234', date: '2026-12-16' } };
+  let seen;
+  const model = async function* (system, messages) { seen = { system, messages }; yield 'ok'; };
+  await (await handle(req(ask('Does memory import Codex notes?')), env(), { model, loadIndex: async () => idx })).text();
+  const q = seen.messages.at(-1).content;
+  assert.match(q, /^Channels right now: stable v0\.5\.0 \(2026-12-15\); beta: no beta newer than stable, so beta runs v0\.5\.0 too; edge: master at abc1234/);
+  assert.match(q, /channel="stable"/);
+  assert.match(q, /channel="edge"/);
+  assert.match(seen.system, /Assume the person runs stable/);
+});
+
+test('an index without channels (v1) sends no channel line', async () => {
+  let seen;
+  const model = async function* (system, messages) { seen = messages; yield 'ok'; };
+  await (await handle(req(ask('Install on a server?')), env(), { model, loadIndex: async () => index })).text();
+  assert.match(seen.at(-1).content, /^Doc excerpts:/);
+  assert.doesNotMatch(seen.at(-1).content, /channel=/);
+});

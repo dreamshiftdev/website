@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Builds the docs of the newest stable release tag, and of the newest beta tag when it is newer than the stable one,
-# from the app repository, into the site folder (docs/, docs/beta/, sitemap.xml, llms.txt, llms-full.txt).
-# Run by the deploy workflow; it fails on any problem, and the workflow then ships the committed copy of docs/.
-#   scripts/docs-release.sh <this repository's checkout> <the site folder being built>
+# from the app repository, into the site folder (docs/, docs/beta/, sitemap.xml, llms.txt, llms-full.txt), and the
+# support chat's help-index.json from stable, beta and edge (master; scripts/help-index.py).
+# Run by the deploy workflow; it fails on any problem, and the workflow then ships the committed copy of docs/ and a
+# help index of master alone.
+#   scripts/docs-release.sh <this repository's checkout> <the site folder being built> <a checkout of the app's master>
 # Needs gh (GH_TOKEN), jq, git, python3 with venv. APP_REPO defaults to taskdeskdev/taskdesk.
 set -euo pipefail
-site="$1"; out="$2"
+site="$1"; out="$2"; master="$3"
 repo="${APP_REPO:-taskdeskdev/taskdesk}"
 tmp="${RUNNER_TEMP:-$(mktemp -d)}"
 
@@ -23,10 +25,12 @@ fetch() { # tag, folder: only the docs of that tag
 rm -rf "$tmp/app-stable" "$tmp/app-beta" "$tmp/docs-out"; mkdir "$tmp/docs-out"
 fetch "$stable" "$tmp/app-stable"
 args=(--app "$tmp/app-stable" --version "$stable" --date "$sdate" --out "$tmp/docs-out")
+help=(--stable "$tmp/app-stable" --stable-tag "$stable" --stable-date "$sdate")
 used="$stable"
 if [ -n "$beta" ] && [[ "$bat" > "$sat" ]]; then # an ISO time compares as text
   fetch "$beta" "$tmp/app-beta"
   args+=(--beta-app "$tmp/app-beta" --beta-version "$beta" --beta-date "$bdate")
+  help+=(--beta "$tmp/app-beta" --beta-tag "$beta" --beta-date "$bdate")
   used="$stable and $beta"
 fi
 python3 -m venv "$tmp/venv"
@@ -35,4 +39,5 @@ python3 -m venv "$tmp/venv"
 rm -rf "$out/docs"
 cp -r "$tmp/docs-out/docs" "$out/docs"
 cp "$tmp/docs-out/sitemap.xml" "$tmp/docs-out/llms.txt" "$tmp/docs-out/llms-full.txt" "$out/"
+python3 "$site/scripts/help-index.py" "$master" "$out/help-index.json" "${help[@]}"
 echo "Docs built from $used." | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"

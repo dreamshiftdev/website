@@ -10,7 +10,8 @@ name: Deploy
 #   /stats.html, /stats.json  live numbers of its public repository (scripts/stats.py, built again on every run)
 #   /docs/       the docs of the newest stable release tag (vX.Y.Z), and /docs/beta/ the docs of the newest beta tag when a
 #                beta is newer than the stable release (scripts/docs.py); a new beta or release changes them within 10 minutes
-#   /help-index.json  the app's public docs (README, SETUP, docs/) in pieces for the support chat (help/, scripts/help-index.py)
+#   /help-index.json  the app's public docs (README, SETUP, docs/) in pieces for the support chat (help/, scripts/help-index.py):
+#                stable as the base, plus the pieces that differ in beta and on edge (master), each labelled
 # A push here deploys at once. The app repository cannot start this workflow (no token across repositories), so a
 # run every 10 minutes builds the site and deploys only when something changed (build.txt on the site holds the hash).
 on:
@@ -93,11 +94,12 @@ jobs:
           # The docs of the newest stable release tag, and of the newest beta when it is newer (docs/beta/, noindex),
           # resolved on every run, so a release or beta tagged in the app repository shows up within 10 minutes.
           # When GitHub or the build fails, the committed copy of docs/ goes out.
-          bash site/scripts/docs-release.sh site _site || echo "::warning title=docs::Not rebuilt from the release tags, the committed copy goes out."
+          bash site/scripts/docs-release.sh site _site app || echo "::warning title=docs::Not rebuilt from the release tags, the committed copy goes out."
           # Every page's CSS and JS links carry the file's hash, so a cached page never meets a stale stylesheet.
           python3 site/scripts/stamp.py _site
           # The support chat's knowledge (help/): the app's public docs in small pieces.
-          python3 site/scripts/help-index.py app _site/help-index.json
+          # (docs-release.sh above builds it from stable, beta and edge; this is the fallback: master alone)
+          test -f _site/help-index.json || python3 site/scripts/help-index.py app _site/help-index.json
           rm -rf _site/scripts
           # The GitHub button's star count, so the visitor's browser never asks GitHub itself.
           stars="$(gh api "repos/$APP_REPO" --jq .stargazers_count 2>/dev/null || echo 0)"
