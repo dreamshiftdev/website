@@ -78,9 +78,9 @@ for everyone.
 
 When the cause of a failure is in Taskdesk itself (its code, prompts, kit or an update; not the person's own job or
 script, not a service outside), the nightly run reports it to the Taskdesk project, **on by default**, without a click.
-This is the one exception to "nothing leaves without a click" ([bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md)); the manual flows stay as they are.
+This is the one exception to "nothing leaves without a click" ([bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md)); the manual flows stay as they are.
 
-**In short** (the summaries in [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md) and [security-model.md](security-model.html) point here):
+**In short** (the summaries in [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md) and [security-model.md](security-model.html) point here):
 
 - **Default:** on (`issue`) for every person, on servers and computers alike.
 - **What goes without a click:** only the nightly care run's reports of failures whose cause is in Taskdesk itself. The

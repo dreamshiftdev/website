@@ -6,7 +6,7 @@ You do not need to write code to help: **an issue is enough.** The Taskdesk team
 
 - **Questions and setup help:** [Discussions](https://github.com/taskdeskdev/taskdesk/discussions) or the [Discord server](https://discord.gg/2MFMbFEd).
 - **Bugs and ideas:** open an issue with the templates.
-- **Security issues:** do not open a public issue. See [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/master/SECURITY.md).
+- **Security issues:** do not open a public issue. See [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md).
 - **Bigger changes:** open an issue first, so we can agree on the approach before you spend time on it.
 
 ## Report with your agent (the preferred way)
@@ -24,7 +24,7 @@ Taskdesk can also send a report privately to the team (Send privately); use that
 
 ## First run (Linux or macOS, about 5 minutes)
 
-You need Node 22.18 or newer and pnpm. With nvm, run `nvm install` before `nvm use`: `.nvmrc` selects major version 22, and `nvm use` on its own can pick an older installed 22.x that is below 22.18. Check `node -v` reports 22.18 or higher. On Windows use WSL: [docs/windows-wsl.md](windows-wsl.html) walks you through it.
+You need Node 22.18 or newer and pnpm. With nvm, run `nvm install` before `nvm use`: `.nvmrc` selects major version 22, and `nvm use` on its own can pick an older installed 22.x that is below 22.18. Check `node -v` reports 22.18 or higher. On Windows use WSL: [docs/windows-wsl.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/windows-wsl.md) walks you through it.
 
 ```bash
 git clone https://github.com/taskdeskdev/taskdesk && cd taskdesk
@@ -42,7 +42,7 @@ Looking for something to start with? Issues labelled [good first issue](https://
 
 ## Develop
 
-You need Node 22.18 or newer and pnpm (`pnpm install`, then `pnpm typecheck` and `pnpm test` work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with `./scripts/install.sh` (see [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md)). Taskdesk itself then runs its own copy of the trunk (`~/.taskdesk/app`, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with `TASKDESK_INSTALL_HERE=1 ./scripts/install.sh` (back to the copy: `./scripts/update-mac.sh`), then:
+You need Node 22.18 or newer and pnpm (`pnpm install`, then `pnpm typecheck` and `pnpm test` work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with `./scripts/install.sh` (see [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md)). Taskdesk itself then runs its own copy of the trunk (`~/.taskdesk/app`, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with `TASKDESK_INSTALL_HERE=1 ./scripts/install.sh` (back to the copy: `./scripts/update-mac.sh`), then:
 
 | You changed | Do this |
 | --- | --- |
@@ -58,25 +58,25 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKD
 
 `env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET` keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets. A test instance still runs as you and sees your own Claude Code setup (`~/.claude`, your memory); it never changes your `~/.claude/settings.json`, but only a separate `HOME` (`HOME=/tmp/td-home`) isolates it fully.
 
-[CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/master/CLAUDE.md) explains how the code base runs and its rules; [.claude/rules/](https://github.com/taskdeskdev/taskdesk/blob/master/.claude/rules) has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.
+[CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CLAUDE.md) explains how the code base runs and its rules; [.claude/rules/](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/.claude/rules) has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.
 
 ## Pull requests
 
 - Before starting on an issue, check its comments and open pull requests first, and leave a short comment saying you take it so nobody else duplicates the work. A claim with no PR after ~3 days is free again.
 - One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.
 - Before you push: `pnpm typecheck` and `pnpm test`. `pnpm test` gives every test file a data folder of its own under the tmp folder, never your real `~/.taskdesk`; to run one file by hand: `node --import ./server/testenv.ts --test server/x.test.ts`. CI runs both and a build, plus `pnpm licenses:check` (run it when you change dependencies) and `shellcheck -S warning` on every shell script (when you change one: `shellcheck -S warning <file>`; CI finds the scripts itself, every `*.sh` and every file with a sh or bash shebang).
-- UI changes: add a screenshot or a short video. Build with the shared parts and tokens ([docs/design-system.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/design-system.md), the gallery at `#/design`); `pnpm design:check` runs in CI, and the "Design audit" workflow checks every page in a browser.
+- UI changes: add a screenshot or a short video. Build with the shared parts and tokens ([docs/design-system.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/design-system.md), the gallery at `#/design`); `pnpm design:check` runs in CI, and the "Design audit" workflow checks every page in a browser.
 - Keyboard first: every new action gets a key, shows it in its tooltip and is listed in the `?` help and the ⌘K palette.
 - No keys, tokens or personal data in code, tests or fixtures.
 - Pull requests are squash-merged.
 
 ## License of contributions
 
-Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same [MIT license](https://github.com/taskdeskdev/taskdesk/blob/master/LICENSE), as GitHub's terms already say ([section D.6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license)). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.
+Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same [MIT license](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/LICENSE), as GitHub's terms already say ([section D.6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license)). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.
 
 ## Conduct
 
-Be kind and assume good intent. The [Code of Conduct](https://github.com/taskdeskdev/taskdesk/blob/master/CODE_OF_CONDUCT.md) applies everywhere in the project.
+Be kind and assume good intent. The [Code of Conduct](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CODE_OF_CONDUCT.md) applies everywhere in the project.
 
 ## Thank you
 

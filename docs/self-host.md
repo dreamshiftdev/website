@@ -9,7 +9,7 @@ The setup takes about 15 minutes, mostly waiting.
 You need:
 
 - A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).
-- The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the [README](https://github.com/taskdeskdev/taskdesk/blob/master/README.md), all on the release
+- The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the [README](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/README.md), all on the release
   [desktop](https://github.com/taskdeskdev/taskdesk/releases/tag/desktop)) or the phone app, on the device you open
   Taskdesk on. Connecting to the server from the desktop app also sets that computer up as yours: nothing to install
   or allow on top.
@@ -33,7 +33,7 @@ Tailscale address to type anywhere. The plain user data below works as well; the
 ## 1. The machine
 
 Pick a size with **4 vCPU and 8 GB RAM** (2 vCPU / 4 GB is the least; a team wants 8 vCPU / 16 GB), **Ubuntu 24.04**,
-any region near you, add your SSH key as usual, and paste [deploy/cloud-init.yaml](https://github.com/taskdeskdev/taskdesk/blob/master/deploy/cloud-init.yaml) into the
+any region near you, add your SSH key as usual, and paste [deploy/cloud-init.yaml](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/deploy/cloud-init.yaml) into the
 user data field as it is:
 
 ```yaml
@@ -75,7 +75,7 @@ A code is good for one device for 30 minutes. Every SSH login shows a fresh one 
 `sudo taskdesk-join` makes one any time. Your next devices: Settings › Environments › Taskdesk network in the app (C a computer, P a
 phone). Someone else connects as their own person:
 `sudo /srv/taskdesk/app/scripts/add-person.sh <id> --login <id>@taskdesk.invalid`, then `sudo taskdesk-join <id>`
-([SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
+([SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
 Tailscale server their login) shows the invite link at the end; the ⋯ menu of a person's row there changes their role
 or removes them from the server (`scripts/remove-person.sh` by hand).
 
@@ -87,7 +87,7 @@ The recommended way: no SSH at all. You watch the install live and connect from 
 
 1. Make a setup token: the desktop app's welcome tour (No, set one up for me › a provider with steps: it makes the token by itself and
    copies the user data for the provider you pick, with that provider's steps; the list is `CREATE` in
-   [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/master/electron/setupclaim.cjs)), its start page › **Set up a new server** › Make a setup
+   [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/setupclaim.cjs)), its start page › **Set up a new server** › Make a setup
    token (also File › Set Up a New Server…), or [taskdesk.dev/setup/](https://taskdesk.dev/setup/) › Make a setup token (a page with no
    analytics and a strict content policy). Both make it on your device and print the user data with the token inside:
 
@@ -127,8 +127,8 @@ How it works and what it keeps:
   report too, and nobody can take an id before the server reports. The server keeps the token root-only in
   `/etc/taskdesk/claim`, with its creation time in `/etc/taskdesk/claim-created`, and never logs it.
 - The server seals its progress with a key derived from the token (HKDF-SHA256, AES-256-GCM;
-  [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/master/electron/setupclaim.cjs) is the format) and puts it on the Taskdesk team's setup relay
-  ([setup-relay/](https://github.com/taskdeskdev/taskdesk/blob/master/setup-relay/README.md), `https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1`); your page reads and opens it.
+  [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/setupclaim.cjs) is the format) and puts it on the Taskdesk team's setup relay
+  ([setup-relay/](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/setup-relay/README.md), `https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1`); your page reads and opens it.
   The relay sees only the token's id and the sealed blob, keeps the newest one only, and deletes it after 48 hours.
   What is in it: the steps, the server's public address and network name, a guess of its provider, the log's last lines
   when a step fails (keys and codes removed), and the invite link.
@@ -235,7 +235,7 @@ Not here: Scaleway (creating a server there needs a project id or the access key
 more calls); use "Without SSH" with its console.
 
 **Sign in instead of a token** (for the maintainers; the code is ready for it in `OAUTH` of
-[electron/cloudcreate.cjs](https://github.com/taskdeskdev/taskdesk/blob/master/electron/cloudcreate.cjs), the page still asks for a token): DigitalOcean takes a public
+[electron/cloudcreate.cjs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/cloudcreate.cjs), the page still asks for a token): DigitalOcean takes a public
 OAuth client (authorization code with PKCE S256, a loopback redirect `http://127.0.0.1/…` on any port); register it
 once (Dynamic Client Registration at `https://cloud.digitalocean.com/v1/oauth/register`, keep the
 `registration_access_token`) and ship its client id as `TASKDESK_OAUTH_DIGITALOCEAN_CLIENT_ID`. Akamai (Linode): an
@@ -253,8 +253,8 @@ curl -fsSL https://taskdesk.dev/install.sh | sudo bash
 It asks nothing, installs, and prints your invite link with a QR code at the end.
 
 Before you run a script from the internet as root, read it:
-[scripts/bootstrap.sh](https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh) (it clones this repository to `/opt/taskdesk-deploy` and runs
-[scripts/install-server.sh](https://github.com/taskdeskdev/taskdesk/blob/master/scripts/install-server.sh) and [scripts/server/mesh-first.sh](https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/mesh-first.sh)).
+[scripts/bootstrap.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/bootstrap.sh) (it clones this repository to `/opt/taskdesk-deploy` and runs
+[scripts/install-server.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/install-server.sh) and [scripts/server/mesh-first.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/mesh-first.sh)).
 
 ## Your own name
 
@@ -273,7 +273,7 @@ If you already use Tailscale, the server can live on your tailnet instead: gener
 lines (or `curl -fsSL https://taskdesk.dev/install.sh | sudo TS_AUTHKEY=tskey-auth-… bash`; with
 `TASKDESK_NETWORK=tailscale` and no key, in a terminal, it prints a sign-in link). The web UI is then at
 `https://taskdesk.<your tailnet>.ts.net/`, the tailnet's owner is the first person, and SSH goes over Tailscale SSH
-([scripts/server/tailnet.sh](https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/tailnet.sh)). With Tailnet Lock on, sign the new machine afterwards. A
+([scripts/server/tailnet.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/tailnet.sh)). With Tailnet Lock on, sign the new machine afterwards. A
 server keeps the network it was set up with; both can run side by side
 (`sudo /opt/taskdesk-deploy/scripts/server/mesh.sh` adds the Taskdesk network to a tailnet server).
 
@@ -281,12 +281,12 @@ server keeps the network it was set up with; both can run side by side
 
 1. Clones Taskdesk to `/opt/taskdesk-deploy`, on the newest release (`TASKDESK_UPDATE_CHANNEL=beta` takes betas a few
    days before a release, `TASKDESK_UPDATE_CHANNEL=edge` every merge).
-2. Runs [scripts/install-server.sh](https://github.com/taskdeskdev/taskdesk/blob/master/scripts/install-server.sh): Node, Claude Code, Google Chrome for the server
+2. Runs [scripts/install-server.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/install-server.sh): Node, Claude Code, Google Chrome for the server
    browser, Docker, the systemd units, each person's agents as their own Linux user; and the base hardening
    (automatic security updates; a firewall that lets in only SSH and the network's ports 443/tcp, 3478/udp,
    41642/udp and the sign-in port 8444/tcp; SSH with keys only when root has an authorized key, which cloud providers put there, root keeping its
    key login; with no key at all SSH stays as it was and the install says so).
-3. Runs [scripts/server/mesh-first.sh](https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/mesh-first.sh): Headscale (the network's coordination server
+3. Runs [scripts/server/mesh-first.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/mesh-first.sh): Headscale (the network's coordination server
    and relay, public on 443/tcp and 3478/udp), the server's own sign-in address (8444/tcp, the same certificate; only
    connector sign-ins coming back), the server's own node that serves the web UI to the network only, you
    as the first person (id `admin`; `TASKDESK_OWNER_ID` picks another), the login message and your invite link.
@@ -299,7 +299,7 @@ Afterwards:
   Settings › Maintenance › Server updates (Update now, ⇧U; the channel; pause). Agents can do the same through
   `POST /api/server-update`. By hand: `sudo /opt/taskdesk-deploy/scripts/update-server.sh`.
 - **Check:** `sudo /srv/taskdesk/app/scripts/doctor-server.sh`.
-- **Backups, memory limits, quiet reboots:** [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Optional server scripts".
+- **Backups, memory limits, quiet reboots:** [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Optional server scripts".
 
 ## Updates: how it fits together
 
@@ -334,4 +334,4 @@ the timer off.
   it prints a sign-in link instead. A tagged machine (an auth key with tags) has no owner: run
   `sudo TASKDESK_OWNER_LOGIN=<your Tailscale login> /opt/taskdesk-deploy/scripts/server/tailnet.sh`.
 
-Every step by hand, with all options: [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md), "Server".
+Every step by hand, with all options: [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Server".

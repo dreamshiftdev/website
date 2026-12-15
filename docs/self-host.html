@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run Taskdesk on your own server","description":"Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.","url":"https://taskdesk.dev/docs/self-host.html","mainEntityOfPage":"https://taskdesk.dev/docs/self-host.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Run Taskdesk on your own server","item":"https://taskdesk.dev/docs/self-host.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run Taskdesk on your own server","description":"Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.","url":"https://taskdesk.dev/docs/self-host.html","mainEntityOfPage":"https://taskdesk.dev/docs/self-host.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"Run Taskdesk on your own server","item":"https://taskdesk.dev/docs/self-host.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -53,7 +53,7 @@ The setup takes about 15 minutes, mostly waiting.</p>
 <p>You need:</p>
 <ul>
 <li>A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).</li>
-<li>The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the <a href="https://github.com/taskdeskdev/taskdesk/blob/master/README.md">README</a>, all on the release
+<li>The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/README.md">README</a>, all on the release
   <a href="https://github.com/taskdeskdev/taskdesk/releases/tag/desktop">desktop</a>) or the phone app, on the device you open
   Taskdesk on. Connecting to the server from the desktop app also sets that computer up as yours: nothing to install
   or allow on top.</li>
@@ -74,7 +74,7 @@ Tailscale address to type anywhere. The plain user data below works as well; the
 (step 2).</p>
 <h2 id="1-the-machine">1. The machine</h2>
 <p>Pick a size with <strong>4 vCPU and 8 GB RAM</strong> (2 vCPU / 4 GB is the least; a team wants 8 vCPU / 16 GB), <strong>Ubuntu 24.04</strong>,
-any region near you, add your SSH key as usual, and paste <a href="https://github.com/taskdeskdev/taskdesk/blob/master/deploy/cloud-init.yaml">deploy/cloud-init.yaml</a> into the
+any region near you, add your SSH key as usual, and paste <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/deploy/cloud-init.yaml">deploy/cloud-init.yaml</a> into the
 user data field as it is:</p>
 <pre><code class="language-yaml">#cloud-config
 write_files:
@@ -144,7 +144,7 @@ App by default; for production, register your own app first and set it in Settin
 <code>sudo taskdesk-join</code> makes one any time. Your next devices: Settings › Environments › Taskdesk network in the app (C a computer, P a
 phone). Someone else connects as their own person:
 <code>sudo /srv/taskdesk/app/scripts/add-person.sh &lt;id&gt; --login &lt;id&gt;@taskdesk.invalid</code>, then <code>sudo taskdesk-join &lt;id&gt;</code>
-(<a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
+(<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md">SETUP.md</a>, "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
 Tailscale server their login) shows the invite link at the end; the ⋯ menu of a person's row there changes their role
 or removes them from the server (<code>scripts/remove-person.sh</code> by hand).</p>
 <p>Watching the install: the same SSH, <code>tail -f /var/log/taskdesk-bootstrap.log</code>.</p>
@@ -153,7 +153,7 @@ or removes them from the server (<code>scripts/remove-person.sh</code> by hand).
 <ol>
 <li>Make a setup token: the desktop app's welcome tour (No, set one up for me › a provider with steps: it makes the token by itself and
    copies the user data for the provider you pick, with that provider's steps; the list is <code>CREATE</code> in
-   <a href="https://github.com/taskdeskdev/taskdesk/blob/master/electron/setupclaim.cjs">electron/setupclaim.cjs</a>), its start page › <strong>Set up a new server</strong> › Make a setup
+   <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/setupclaim.cjs">electron/setupclaim.cjs</a>), its start page › <strong>Set up a new server</strong> › Make a setup
    token (also File › Set Up a New Server…), or <a href="https://taskdesk.dev/setup/">taskdesk.dev/setup/</a> › Make a setup token (a page with no
    analytics and a strict content policy). Both make it on your device and print the user data with the token inside:</li>
 </ol>
@@ -189,8 +189,8 @@ or removes them from the server (<code>scripts/remove-person.sh</code> by hand).
   report too, and nobody can take an id before the server reports. The server keeps the token root-only in
   <code>/etc/taskdesk/claim</code>, with its creation time in <code>/etc/taskdesk/claim-created</code>, and never logs it.</li>
 <li>The server seals its progress with a key derived from the token (HKDF-SHA256, AES-256-GCM;
-  <a href="https://github.com/taskdeskdev/taskdesk/blob/master/electron/setupclaim.cjs">electron/setupclaim.cjs</a> is the format) and puts it on the Taskdesk team's setup relay
-  (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/setup-relay/README.md">setup-relay/</a>, <code>https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1</code>); your page reads and opens it.
+  <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/setupclaim.cjs">electron/setupclaim.cjs</a> is the format) and puts it on the Taskdesk team's setup relay
+  (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/setup-relay/README.md">setup-relay/</a>, <code>https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1</code>); your page reads and opens it.
   The relay sees only the token's id and the sealed blob, keeps the newest one only, and deletes it after 48 hours.
   What is in it: the steps, the server's public address and network name, a guess of its provider, the log's last lines
   when a step fails (keys and codes removed), and the invite link.</li>
@@ -320,7 +320,7 @@ instead. The picker also lists <strong>Taskdesk hosting</strong> as "Coming soon
 <p>Not here: Scaleway (creating a server there needs a project id or the access key besides the secret key, and three
 more calls); use "Without SSH" with its console.</p>
 <p><strong>Sign in instead of a token</strong> (for the maintainers; the code is ready for it in <code>OAUTH</code> of
-<a href="https://github.com/taskdeskdev/taskdesk/blob/master/electron/cloudcreate.cjs">electron/cloudcreate.cjs</a>, the page still asks for a token): DigitalOcean takes a public
+<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/cloudcreate.cjs">electron/cloudcreate.cjs</a>, the page still asks for a token): DigitalOcean takes a public
 OAuth client (authorization code with PKCE S256, a loopback redirect <code>http://127.0.0.1/…</code> on any port); register it
 once (Dynamic Client Registration at <code>https://cloud.digitalocean.com/v1/oauth/register</code>, keep the
 <code>registration_access_token</code>) and ship its client id as <code>TASKDESK_OAUTH_DIGITALOCEAN_CLIENT_ID</code>. Akamai (Linode): an
@@ -332,8 +332,8 @@ client gets the implicit flow (a 2-hour token, no refresh). Hetzner, Vultr and H
 </code></pre>
 <p>It asks nothing, installs, and prints your invite link with a QR code at the end.</p>
 <p>Before you run a script from the internet as root, read it:
-<a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">scripts/bootstrap.sh</a> (it clones this repository to <code>/opt/taskdesk-deploy</code> and runs
-<a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/install-server.sh">scripts/install-server.sh</a> and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/mesh-first.sh">scripts/server/mesh-first.sh</a>).</p>
+<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/bootstrap.sh">scripts/bootstrap.sh</a> (it clones this repository to <code>/opt/taskdesk-deploy</code> and runs
+<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/install-server.sh">scripts/install-server.sh</a> and <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/mesh-first.sh">scripts/server/mesh-first.sh</a>).</p>
 <h2 id="your-own-name">Your own name</h2>
 <p>The network's public name is <code>&lt;the IP with dashes&gt;.sslip.io</code> (a public DNS name for any address, so no domain is
 needed; the certificate comes from Let's Encrypt). With a domain of yours, point an A record at the machine and add
@@ -348,19 +348,19 @@ days; after many reinstalls on one IP the install takes <code>&lt;the IP&gt;.nip
 lines (or <code>curl -fsSL https://taskdesk.dev/install.sh | sudo TS_AUTHKEY=tskey-auth-… bash</code>; with
 <code>TASKDESK_NETWORK=tailscale</code> and no key, in a terminal, it prints a sign-in link). The web UI is then at
 <code>https://taskdesk.&lt;your tailnet&gt;.ts.net/</code>, the tailnet's owner is the first person, and SSH goes over Tailscale SSH
-(<a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/tailnet.sh">scripts/server/tailnet.sh</a>). With Tailnet Lock on, sign the new machine afterwards. A
+(<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/tailnet.sh">scripts/server/tailnet.sh</a>). With Tailnet Lock on, sign the new machine afterwards. A
 server keeps the network it was set up with; both can run side by side
 (<code>sudo /opt/taskdesk-deploy/scripts/server/mesh.sh</code> adds the Taskdesk network to a tailnet server).</p>
 <h2 id="what-the-install-does">What the install does</h2>
 <ol>
 <li>Clones Taskdesk to <code>/opt/taskdesk-deploy</code>, on the newest release (<code>TASKDESK_UPDATE_CHANNEL=beta</code> takes betas a few
    days before a release, <code>TASKDESK_UPDATE_CHANNEL=edge</code> every merge).</li>
-<li>Runs <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/install-server.sh">scripts/install-server.sh</a>: Node, Claude Code, Google Chrome for the server
+<li>Runs <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/install-server.sh">scripts/install-server.sh</a>: Node, Claude Code, Google Chrome for the server
    browser, Docker, the systemd units, each person's agents as their own Linux user; and the base hardening
    (automatic security updates; a firewall that lets in only SSH and the network's ports 443/tcp, 3478/udp,
    41642/udp and the sign-in port 8444/tcp; SSH with keys only when root has an authorized key, which cloud providers put there, root keeping its
    key login; with no key at all SSH stays as it was and the install says so).</li>
-<li>Runs <a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/server/mesh-first.sh">scripts/server/mesh-first.sh</a>: Headscale (the network's coordination server
+<li>Runs <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/mesh-first.sh">scripts/server/mesh-first.sh</a>: Headscale (the network's coordination server
    and relay, public on 443/tcp and 3478/udp), the server's own sign-in address (8444/tcp, the same certificate; only
    connector sign-ins coming back), the server's own node that serves the web UI to the network only, you
    as the first person (id <code>admin</code>; <code>TASKDESK_OWNER_ID</code> picks another), the login message and your invite link.</li>
@@ -373,7 +373,7 @@ server keeps the network it was set up with; both can run side by side
   Settings › Maintenance › Server updates (Update now, ⇧U; the channel; pause). Agents can do the same through
   <code>POST /api/server-update</code>. By hand: <code>sudo /opt/taskdesk-deploy/scripts/update-server.sh</code>.</li>
 <li><strong>Check:</strong> <code>sudo /srv/taskdesk/app/scripts/doctor-server.sh</code>.</li>
-<li><strong>Backups, memory limits, quiet reboots:</strong> <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Optional server scripts".</li>
+<li><strong>Backups, memory limits, quiet reboots:</strong> <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md">SETUP.md</a>, "Optional server scripts".</li>
 </ul>
 <h2 id="updates-how-it-fits-together">Updates: how it fits together</h2>
 <p>The service runs as the unprivileged user <code>taskdesk</code> and never gets root, so it cannot update itself. Root does it:
@@ -405,9 +405,9 @@ the timer off.</p>
   it prints a sign-in link instead. A tagged machine (an auth key with tags) has no owner: run
   <code>sudo TASKDESK_OWNER_LOGIN=&lt;your Tailscale login&gt; /opt/taskdesk-deploy/scripts/server/tailnet.sh</code>.</li>
 </ul>
-<p>Every step by hand, with all options: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a>, "Server".</p>
+<p>Every step by hand, with all options: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md">SETUP.md</a>, "Server".</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
+    <p class="doc-meta">Taskdesk v0.5.0, released 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/deploy.md">docs/deploy.md</a> on GitHub. Plain text: <a href="self-host.md">self-host.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

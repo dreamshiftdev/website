@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@taskdeskapp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"iPhone and iPad app","description":"Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.","url":"https://taskdesk.dev/docs/iphone.html","mainEntityOfPage":"https://taskdesk.dev/docs/iphone.html","dateModified":"2026-12-14","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"iPhone and iPad app","item":"https://taskdesk.dev/docs/iphone.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"iPhone and iPad app","description":"Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.","url":"https://taskdesk.dev/docs/iphone.html","mainEntityOfPage":"https://taskdesk.dev/docs/iphone.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://taskdesk.dev/film/poster.jpg","author":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/"},"publisher":{"@type":"Organization","name":"Taskdesk","url":"https://taskdesk.dev/","logo":"https://taskdesk.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Taskdesk","url":"https://taskdesk.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taskdesk","item":"https://taskdesk.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://taskdesk.dev/docs/"},{"@type":"ListItem","position":3,"name":"iPhone and iPad app","item":"https://taskdesk.dev/docs/iphone.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -48,12 +48,12 @@
 <p>Get the app from the <a href="https://apps.apple.com/app/id6838464799">App Store</a> (Taskdesk: AI Agents), or try the newest builds in the <a href="https://testflight.apple.com/join/5MjGPRa6">beta on TestFlight</a>. Its first
 screen has Try the demo (sample tasks, nothing leaves the phone) next to the pairing. Paired with your own Taskdesk, it
 gets push notifications through the Taskdesk push relay. They are end-to-end encrypted: the relay and Apple only see
-"A task needs you", and the app decrypts the real text on the phone (<a href="https://github.com/taskdeskdev/taskdesk/blob/master/push-relay/README.md">push-relay/README.md</a>;
+"A task needs you", and the app decrypts the real text on the phone (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/push-relay/README.md">push-relay/README.md</a>;
 <code>TASKDESK_PUSH_RELAY=off</code> turns it off). The app itself reaches only the Taskdesk you pair it with, over Tailscale or the Taskdesk network (<a href="mesh.html">mesh.md</a>).
 The rest of this page is for building the app yourself on a Mac with Xcode and your own Apple ID. A build of your own
 uses your own push key and never the relay.</p>
 <p>Maintainers: how the TestFlight and App Store builds are made and released, and the app's security review, are in
-<a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md">maintainers/iphone.md</a>.</p>
+<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/iphone.md">maintainers/iphone.md</a>.</p>
 <p>What you get: the task lists, the chat with question and done cards, replies (typed or dictated), new tasks, and the
 approvals (website logins, payments, jobs on your computer) with Face ID. With a paid Apple developer team, push notifications too.</p>
 <h2 id="what-you-need">What you need</h2>
@@ -175,7 +175,7 @@ The web UI and the Mac app can notify you too (⌘K → "Browser notifications: 
   the other app.</li>
 </ul>
     </article>
-    <p class="doc-meta">Updated 2026-12-14. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
+    <p class="doc-meta">Taskdesk v0.5.0, released 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/iphone.md">docs/iphone.md</a> on GitHub. Plain text: <a href="iphone.md">iphone.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

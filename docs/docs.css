@@ -35,3 +35,4 @@
 .cmp sup a { text-decoration: none; color: var(--muted); }
 .cmp-src li { overflow-wrap: anywhere; }
 @media (max-width: 640px) { .dpage table.cmp { display: block; table-layout: auto; } .cmp th[scope="row"] { width: auto; } }
+.doc-beta { margin: 0 0 24px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card, transparent); color: var(--muted); font-size: var(--fs-small); }

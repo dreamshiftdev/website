@@ -1,11 +1,19 @@
 # Builds the public docs on taskdesk.dev from the app repository's Markdown, step by step: only the pages listed in
 # docs-published.txt go out. Writes docs/<slug>.html (the site's look) and docs/<slug>.md (plain text for LLMs),
-# docs/index.html, sitemap.xml and llms.txt. The output is committed, so the deploy stays without a build step.
+# docs/index.html, sitemap.xml, llms.txt and llms-full.txt.
 #
-#   python3 scripts/docs.py --app ~/Source/taskdesk      (a checkout of taskdeskdev/taskdesk, its master branch)
+# The docs follow the releases: docs/ is built from the newest stable tag of the app repository (vX.Y.Z), and when a
+# beta is newer, docs/beta/ from the newest beta tag (vX.Y.Z-beta.N; noindex, its canonical link is the stable page).
+# The deploy (.github/workflows/deploy.yml) picks both tags itself on every run, so a new beta or release changes the
+# docs within 10 minutes. The committed copy is only the fallback for a run where GitHub does not answer.
+#
+#   python3 scripts/docs.py --app <checkout at the stable tag> --version v0.5.0 --date 2026-12-15 \
+#       [--beta-app <checkout at the beta tag> --beta-version v0.5.1-beta.2 --beta-date 2026-12-16] [--out DIR]
+#
+# Without --version it builds from a plain checkout of master (the per-file git dates, links to master), as before.
 #
 # Needs Python 3 with the markdown package (pip install markdown).
-import argparse, datetime, html, json, pathlib, re, subprocess, sys
+import argparse, datetime, html, json, pathlib, re, shutil, subprocess, sys
 
 import markdown
 
@@ -38,10 +46,9 @@ PAGES = [
 
 # Docs that are for maintainers and advanced setups, not for a new user: the hub lists them in their own group.
 # The hub's order: first steps first. Pages not named here follow in the order of docs-published.txt.
-ORDER = ['overview', 'self-host', 'mesh', 'iphone', 'android', 'security-model', 'passwords', 'logins', 'inbox',
-         'messengers', 'whatsapp', 'voice-transcription', 'memory', 'secrets', 'todos', 'webhooks', 'devservers', 'recipes', 'care', 'chrome', 'support', 'contributing',
-         'connectors', 'connector-gateway', 'accounts', 'coordinator', 'leftovers', 'windows-wsl']
-ADVANCED = {'windows-wsl', 'contributing', 'connectors', 'connector-gateway', 'accounts', 'coordinator', 'leftovers'}
+ORDER = ['overview', 'self-host', 'mesh', 'iphone', 'android', 'security-model', 'passwords', 'logins', 'secrets',
+         'inbox', 'messengers', 'whatsapp', 'memory', 'todos', 'care', 'github-app', 'support', 'contributing', 'connectors']
+ADVANCED = {'contributing', 'connectors'}
 
 # The comparison pages (scripts/compare.py keeps their list).
 sys.dont_write_bytecode = True
@@ -62,7 +69,7 @@ def read_list():
     return entries
 
 
-def fix_links(md, src, published):
+def fix_links(md, src, published, ref='master'):
     """Links between docs: to the published page when it is on the site, else to the file on GitHub."""
     by_src = {e['src']: e['slug'] for e in published}
     base = pathlib.PurePosixPath(src).parent
@@ -76,7 +83,7 @@ def fix_links(md, src, published):
         if norm in by_src:
             url = by_src[norm] + '.html'
         else:
-            url = f'{REPO}/blob/master/{norm}'
+            url = f'{REPO}/blob/{ref}/{norm}'
         return f'[{text}]({url}{"#" + frag if frag else ""})'
 
     return re.sub(r'\[([^\]]*)\]\(([^)\s]+)\)', repl, md)
@@ -109,19 +116,21 @@ def ld(title, desc, path, date):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
 
 
-def page(title, desc, path, body, current='', date=None):
-    url = f'{SITE}/{path}'
+def page(title, desc, path, body, current='', date=None, canon=None):
+    """canon: the page this one is a copy of (a beta page): its canonical link, and the page is noindex."""
+    url = f'{SITE}/{canon or path}'
     t = html.escape(title)
     d = html.escape(desc, quote=True)
-    data = ld(title, desc, path, date) if date else ''
-    return f'''<!doctype html>
+    data = ld(title, desc, canon or path, date) if date and not canon else ''
+    robots = '<meta name="robots" content="noindex">\n' if canon else ''
+    shell = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t} | Taskdesk docs</title>
 <meta name="description" content="{d}">
-<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="{t}">
@@ -157,7 +166,7 @@ def page(title, desc, path, body, current='', date=None):
 </header>
 <main class="dpage">
   <div class="wrap doc-wrap">
-{body}
+@@BODY@@
   </div>
 </main>
 <footer class="foot dk">
@@ -174,6 +183,9 @@ def page(title, desc, path, body, current='', date=None):
 </body>
 </html>
 '''
+    if canon:  # a beta page sits one folder deeper: the site's files are one level further up
+        shell = shell.replace('"../', '"../../').replace('href="docs.css"', 'href="../docs.css"')
+    return shell.replace('@@BODY@@', body)
 
 
 def git_date(app, src):
@@ -181,57 +193,95 @@ def git_date(app, src):
     return out or datetime.date.today().isoformat()
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--app', required=True, help='checkout of taskdeskdev/taskdesk')
-    app = pathlib.Path(ap.parse_args().app).expanduser()
-    entries = read_list()
-    out = root / 'docs'
-    out.mkdir(exist_ok=True)
-    keep = {'index.html', 'docs.css'}
+def build(app, entries, out, ref, version, date, beta=False):
+    """Writes the docs pages and the hub of one release into `out`; `ref` is the git ref its links to GitHub use."""
+    out.mkdir(parents=True, exist_ok=True)
+    keep = {'index.html', 'docs.css', 'beta'}
+    prefix = 'docs/beta/' if beta else 'docs/'
+    built = []
     for e in entries:
+        e = dict(e)
         md = (app / e['src']).read_text()
-        md = fix_links(md, e['src'], entries)
-        e['date'] = git_date(app, e['src'])
+        md = fix_links(md, e['src'], entries, ref)
+        e['date'] = date or git_date(app, e['src'])
         body = markdown.markdown(md, extensions=['tables', 'fenced_code', 'toc', 'sane_lists'])
         body = body.replace('\\|', '|')  # an escaped pipe inside a table cell's code span
-        src_link = f'{REPO}/blob/master/{e["src"]}'
-        body = (f'    <p class="doc-crumb"><a href="./">Docs</a> / {html.escape(e["title"])}</p>\n'
+        src_link = f'{REPO}/blob/{ref}/{e["src"]}'
+        meta = (f'Taskdesk {version}, released {e["date"]}.' if version else f'Updated {e["date"]}.')
+        banner = (f'    <p class="doc-beta"><b>Beta docs.</b> These pages describe Taskdesk {html.escape(version)}, which is not stable yet. '
+                  f'<a href="../{e["slug"]}.html">Read the stable docs</a>.</p>\n') if beta else ''
+        body = (f'    <p class="doc-crumb"><a href="./">Docs</a> / {html.escape(e["title"])}</p>\n{banner}'
                 f'    <article class="doc-body">\n{body}\n    </article>\n'
-                f'    <p class="doc-meta">Updated {e["date"]}. Source: <a href="{src_link}">{e["src"]}</a> on GitHub. '
+                f'    <p class="doc-meta">{meta} Source: <a href="{src_link}">{e["src"]}</a> on GitHub. '
                 f'Plain text: <a href="{e["slug"]}.md">{e["slug"]}.md</a>.</p>')
-        (out / f'{e["slug"]}.html').write_text(page(e['title'], e['desc'], f'docs/{e["slug"]}.html', body, date=e['date']))
+        pg = page(e['title'], e['desc'], f'{prefix}{e["slug"]}.html', body, date=e['date'],
+                  canon=f'docs/{e["slug"]}.html' if beta else None)
+        (out / f'{e["slug"]}.html').write_text(pg)
         (out / f'{e["slug"]}.md').write_text(md)
         e['md'] = md
+        built.append(e)
         keep |= {f'{e["slug"]}.html', f'{e["slug"]}.md'}
     for f in out.iterdir():
         if f.name not in keep:
-            f.unlink()
+            shutil.rmtree(f) if f.is_dir() else f.unlink()
             print('removed', f.name)
 
     def items(group):
         return '\n'.join(
             f'      <li><a href="{e["slug"]}.html"><b>{html.escape(e["title"])}</b><span>{html.escape(e["desc"])}</span></a></li>'
-            for e in sorted(entries, key=lambda e: ORDER.index(e['slug']) if e['slug'] in ORDER else len(ORDER))
+            for e in sorted(built, key=lambda e: ORDER.index(e['slug']) if e['slug'] in ORDER else len(ORDER))
             if (e['slug'] in ADVANCED) == group)
+    if beta:
+        lede = (f'<p class="doc-beta"><b>Beta docs.</b> These pages describe Taskdesk {html.escape(version)}, which is not stable yet. '
+                f'<a href="../">Read the stable docs</a>.</p>\n    ')
+    else:
+        lede = ''
+    which = ('' if beta else
+             (f'These pages describe Taskdesk {html.escape(version)}, the newest stable release.' if version else ''))
     hub = (f'    <h1>Taskdesk docs</h1>\n'
-           f'    <p class="lede">How to install, run and use Taskdesk. We\'re adding pages. Until then, the rest is in '
-           f'<a href="{REPO}/tree/master/docs">the docs folder on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>\n'
+           f'    {lede}<p class="lede">How to install, run and use Taskdesk. {which + ' ' if which else ''}The full docs folder, with developer notes, is '
+           f'<a href="{REPO}/tree/{ref}/docs">on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>\n'
            f'    <h2>Guides</h2>\n'
            f'    <ul class="doc-list">\n{items(False)}\n    </ul>\n'
-           f'    <h2>For maintainers and advanced setups</h2>\n'
-           f'    <p>Contributing, connector internals and the tools we use to build Taskdesk with Claude Code.</p>\n'
+           f'    <h2>For contributors and advanced setups</h2>\n'
+           f'    <p>Contributing and the connector catalog.</p>\n'
            f'    <ul class="doc-list">\n{items(True)}\n    </ul>')
+    desc = 'Taskdesk documentation: install on your own server, Bots, memory, messengers, security and more.'
     hub_ld = json.dumps({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage', 'name': 'Taskdesk Documentation', 'url': f'{SITE}/docs/',
-         'description': 'Taskdesk documentation: install on your own server, Bots, memory, messengers, security and more.'},
+        {'@type': 'CollectionPage', 'name': 'Taskdesk Documentation', 'url': f'{SITE}/docs/', 'description': desc},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Docs', 'item': f'{SITE}/docs/'}]}
     ]}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    hub_page = page('Taskdesk Documentation', 'Taskdesk documentation: install on your own server, Bots, memory, messengers, security and more.', 'docs/', hub, 'docs')
-    hub_page = hub_page.replace('</head>', f'<script type="application/ld+json">{hub_ld}</script>\n</head>')
+    hub_page = page('Taskdesk Documentation', desc, prefix, hub, 'docs', canon='docs/' if beta else None)
+    if not beta:
+        hub_page = hub_page.replace('</head>', f'<script type="application/ld+json">{hub_ld}</script>\n</head>')
     (out / 'index.html').write_text(hub_page)
+    return built
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--app', required=True, help='checkout of taskdeskdev/taskdesk (the stable tag, or master)')
+    ap.add_argument('--version', help='the stable tag the checkout is at, e.g. v0.5.0')
+    ap.add_argument('--date', help='its release date, YYYY-MM-DD')
+    ap.add_argument('--beta-app', help='checkout at the newest beta tag, when it is newer than the stable one')
+    ap.add_argument('--beta-version')
+    ap.add_argument('--beta-date')
+    ap.add_argument('--out', default=str(root), help='the folder the site is built in (default: this repository)')
+    a = ap.parse_args()
+    app = pathlib.Path(a.app).expanduser()
+    top = pathlib.Path(a.out).expanduser()
+    entries = read_list()
+    docs = top / 'docs'
+    docs.mkdir(parents=True, exist_ok=True)
+    if (root / 'docs' / 'docs.css').exists() and top != root:
+        shutil.copy(root / 'docs' / 'docs.css', docs / 'docs.css')
+    entries = build(app, entries, docs, a.version or 'master', a.version, a.date)
+    if a.beta_app and a.beta_version:
+        build(pathlib.Path(a.beta_app).expanduser(), read_list(), docs / 'beta', a.beta_version, a.beta_version, a.beta_date, beta=True)
+    else:
+        shutil.rmtree(docs / 'beta', ignore_errors=True)
 
     today = datetime.date.today().isoformat()
     def site_date(p):
@@ -244,7 +294,7 @@ def main():
     urls += [(f'{SITE}/{p}', compare.CHECKED) for p, _, _ in COMPARE]
     urls += [(f'{SITE}/docs/{e["slug"]}.html', e['date']) for e in entries]
     sm = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
-    (root / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
+    (top / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
 
     llms = ['# Taskdesk', '',
             '> Taskdesk runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background '
@@ -275,14 +325,14 @@ def main():
              f'- [All docs in one file]({SITE}/llms-full.txt): the full text of every docs page above',
              f'- [All docs on GitHub]({REPO}/tree/master/docs): the full docs folder, including developer notes',
              f'- [Releases]({REPO}/releases): desktop app downloads and release notes', '']
-    (root / 'llms.txt').write_text('\n'.join(llms))
+    (top / 'llms.txt').write_text('\n'.join(llms))
 
     # llms-full.txt: every published docs page in one file, for agents that read a whole site in one request.
     full = llms[:6] + ['This file holds the full text of every page in the Taskdesk docs. The short index is '
                        f'{SITE}/llms.txt.', '']
     for e in sorted(entries, key=lambda e: ORDER.index(e['slug']) if e['slug'] in ORDER else len(ORDER)):
         full += ['', '---', '', f'Source: {SITE}/docs/{e["slug"]}.html (updated {e["date"]})', '', e['md'].strip(), '']
-    (root / 'llms-full.txt').write_text('\n'.join(full))
+    (top / 'llms-full.txt').write_text('\n'.join(full))
     print(f'{len(entries)} docs pages, {len(urls)} sitemap URLs')
 
 

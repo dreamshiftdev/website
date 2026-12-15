@@ -3,13 +3,13 @@
 Get the app from the [App Store](https://apps.apple.com/app/id6838464799) (Taskdesk: AI Agents), or try the newest builds in the [beta on TestFlight](https://testflight.apple.com/join/5MjGPRa6). Its first
 screen has Try the demo (sample tasks, nothing leaves the phone) next to the pairing. Paired with your own Taskdesk, it
 gets push notifications through the Taskdesk push relay. They are end-to-end encrypted: the relay and Apple only see
-"A task needs you", and the app decrypts the real text on the phone ([push-relay/README.md](https://github.com/taskdeskdev/taskdesk/blob/master/push-relay/README.md);
+"A task needs you", and the app decrypts the real text on the phone ([push-relay/README.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/push-relay/README.md);
 `TASKDESK_PUSH_RELAY=off` turns it off). The app itself reaches only the Taskdesk you pair it with, over Tailscale or the Taskdesk network ([mesh.md](mesh.html)).
 The rest of this page is for building the app yourself on a Mac with Xcode and your own Apple ID. A build of your own
 uses your own push key and never the relay.
 
 Maintainers: how the TestFlight and App Store builds are made and released, and the app's security review, are in
-[maintainers/iphone.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/iphone.md).
+[maintainers/iphone.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/iphone.md).
 
 What you get: the task lists, the chat with question and done cards, replies (typed or dictated), new tasks, and the
 approvals (website logins, payments, jobs on your computer) with Face ID. With a paid Apple developer team, push notifications too.

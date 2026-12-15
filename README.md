@@ -13,10 +13,16 @@ changes there.
 
 ## Docs, sitemap and llms.txt
 
-`docs/` is built from the app repository's Markdown by `scripts/docs.py` and committed, so the deploy stays without a
-build step. Only the pages listed in `docs-published.txt` go out, in small waves (search engines prefer steady new
-pages to one big drop). The same run writes `sitemap.xml` and `llms.txt`. After changing the list or the app's docs:
-`python3 scripts/docs.py --app <checkout of taskdeskdev/taskdesk master>`.
+The docs follow the app's releases. `docs/` is built by `scripts/docs.py` from the newest stable release tag
+(`vX.Y.Z`) of the app repository, and `docs/beta/` (noindex, canonical link to the stable page) from the newest beta tag
+(`vX.Y.Z-beta.N`) when a beta is newer than the stable release. The deploy does this itself on every run
+(`scripts/docs-release.sh`, run by `deploy.yml`), so a new beta or release changes the docs within 10 minutes; nothing
+to run or merge here. The committed `docs/` is only the fallback for a run where GitHub does not answer. Only the core
+pages in `docs-published.txt` go out; the rest of the app's `docs/` stays on GitHub. The same run writes `sitemap.xml`,
+`llms.txt` and `llms-full.txt`. To try a change locally: `python3 scripts/docs.py --app <checkout at a release tag>
+--version vX.Y.Z --date YYYY-MM-DD` (needs `pip install markdown`; add `--beta-app/--beta-version/--beta-date` for the
+beta copy, `--out <folder>` to build elsewhere). To refresh the fallback copy, run it with the newest stable tag and
+commit the result.
 
 ## Changelog
 

@@ -8,6 +8,8 @@ name: Deploy
 #                "Without SSH"); the watch page setup/ and the deploy page's token generator load it
 #   /changelog/  the page and RSS feed of its GitHub releases (scripts/changelog.py, built again on every run)
 #   /stats.html, /stats.json  live numbers of its public repository (scripts/stats.py, built again on every run)
+#   /docs/       the docs of the newest stable release tag (vX.Y.Z), and /docs/beta/ the docs of the newest beta tag when a
+#                beta is newer than the stable release (scripts/docs.py); a new beta or release changes them within 10 minutes
 #   /help-index.json  the app's public docs (README, SETUP, docs/) in pieces for the support chat (help/, scripts/help-index.py)
 # A push here deploys at once. The app repository cannot start this workflow (no token across repositories), so a
 # run every 10 minutes builds the site and deploys only when something changed (build.txt on the site holds the hash).
@@ -41,6 +43,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: site
+          fetch-depth: 0 # sitemap.xml dates each page by its last commit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ${{ env.APP_REPO }}
@@ -87,6 +90,10 @@ jobs:
           # stats.html and stats.json: the live numbers of the app repository (public counts only). Their windows end at
           # the full hour, so they change the build hash at most once an hour. When GitHub does not answer, the committed copy goes out.
           python3 site/scripts/stats.py --out _site || echo "::warning title=stats::Not rebuilt, the committed copy goes out."
+          # The docs of the newest stable release tag, and of the newest beta when it is newer (docs/beta/, noindex),
+          # resolved on every run, so a release or beta tagged in the app repository shows up within 10 minutes.
+          # When GitHub or the build fails, the committed copy of docs/ goes out.
+          bash site/scripts/docs-release.sh site _site || echo "::warning title=docs::Not rebuilt from the release tags, the committed copy goes out."
           # Every page's CSS and JS links carry the file's hash, so a cached page never meets a stale stylesheet.
           python3 site/scripts/stamp.py _site
           # The support chat's knowledge (help/): the app's public docs in small pieces.

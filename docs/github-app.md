@@ -13,7 +13,7 @@ This is the same trade-off other self-hosted tools document for their built-in G
 What changes with your own app:
 
 - Nobody but you (the app's owner) sees its installations.
-- Bug reports as GitHub issues on Taskdesk's repository need Taskdesk Agents: it is installed there, your app is not, so your token cannot open issues there. Send reports privately to the Taskdesk team instead ([bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/bug-reports.md)), or open the issue on github.com yourself.
+- Bug reports as GitHub issues on Taskdesk's repository need Taskdesk Agents: it is installed there, your app is not, so your token cannot open issues there. Send reports privately to the Taskdesk team instead ([bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md)), or open the issue on github.com yourself.
 
 ## Register the app
 

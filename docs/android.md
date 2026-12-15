@@ -4,7 +4,7 @@ Fully supported: every feature of the iPhone app. Google Play (`dev.taskdesk.mob
 "6b1. Android app". This page is for people who build, pair or host it.
 
 Maintainers: the plan it was built by, the decisions, the security review and how it is released (signing, Google Play)
-are in [maintainers/android.md](https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/android.md).
+are in [maintainers/android.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/android.md).
 
 A native Android app (Kotlin + Jetpack Compose) with the features and design of the iPhone app (`ios/`). It talks to
 the same phone listener (`server/mobile.ts`: Tailscale only, bearer token, the same allowlist) and gets push through

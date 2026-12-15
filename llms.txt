@@ -58,24 +58,14 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Password manager](https://taskdesk.dev/docs/passwords.md): Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.
 - [Issues and to-dos](https://taskdesk.dev/docs/todos.md): Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.
 - [Care: self-repair and updates](https://taskdesk.dev/docs/care.md): How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.
-- [Chrome and the agents](https://taskdesk.dev/docs/chrome.md): How agents check their work in your real Chrome with the Chrome DevTools MCP and auto-connect.
 - [Connectors](https://taskdesk.dev/docs/connectors.md): Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.
-- [Claude accounts](https://taskdesk.dev/docs/accounts.md): Save several Claude logins and switch the terminal, the desktop app and Claude in Chrome in one step; what is shared across accounts.
-- [Connectors on your server](https://taskdesk.dev/docs/connector-gateway.md): The same Claude setup on a Taskdesk server: one Linux user per person and a connector gateway that owns every key and login.
-- [Coordinator mode](https://taskdesk.dev/docs/coordinator.md): One session plans and delegates work to parallel subagents, with a local status page and a handoff file for the next session.
-- [Leftovers](https://taskdesk.dev/docs/leftovers.md): Find and stop the dev servers, containers and worktrees that finished agents left running.
 - [Contributing](https://taskdesk.dev/docs/contributing.md): Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
 - [Support](https://taskdesk.dev/docs/support.md): Where to ask for setup help, report bugs, suggest ideas and report security problems.
 - [iPhone and iPad app](https://taskdesk.dev/docs/iphone.md): Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.
 - [Android app](https://taskdesk.dev/docs/android.md): How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.
-- [Voice transcription](https://taskdesk.dev/docs/voice-transcription.md): Which speech models turn voice messages and dictation into text on your server, the backup engine, and the check for cut-off transcripts.
 - [Website logins for agents](https://taskdesk.dev/docs/logins.md): How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.
 - [Your own GitHub App](https://taskdesk.dev/docs/github-app.md): How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.
 - [Secrets](https://taskdesk.dev/docs/secrets.md): Where API keys, tokens and bot tokens live: the same vaults as your passwords, on your own server, with levels for what agents may use.
-- [Incoming webhooks](https://taskdesk.dev/docs/webhooks.md): A secret URL per person that a failing CI run, an alert or a form can call to start a task. Off by default.
-- [Dev servers](https://taskdesk.dev/docs/devservers.md): Name your project's dev servers in launch.json and start or restart them from the preview pane in one click.
-- [Recipes](https://taskdesk.dev/docs/recipes.md): Worked examples to copy into a new task, starting with a daily GitHub check that costs nothing on quiet days.
-- [Develop Taskdesk on Windows](https://taskdesk.dev/docs/windows-wsl.md): Set up Ubuntu in WSL, run the Taskdesk server and open it in your Windows browser, with the checks passing.
 
 ## For AI Agents
 
