@@ -57,9 +57,13 @@
       a.hidden = chan === 'beta';
     });
     var rel = REPO + '/tag/' + (i ? i.tag : 'desktop');
-    document.querySelectorAll('[data-rel]').forEach(function (a) { a.href = rel; });
+    // The files sit on the desktop app's own build (desktop-v0.4.130: app 0.4.0, build 130), which can be older than
+    // the Taskdesk release it belongs to (v0.4.1): the link names the build, the version note opens the release itself.
+    var build = i && /\.(\d+)$/.exec(i.tag);
+    document.querySelectorAll('[data-rel]').forEach(function (a) { a.href = rel; a.textContent = 'All files and checksums' + (build ? ' (desktop app, build ' + build[1] + ')' : ''); });
     var note = document.querySelector('[data-chan-note]');
-    note.href = i && i.releaseTag ? REPO + '/tag/' + i.releaseTag : rel;
+    var relTag = i && (i.releaseTag || (/^v\d+\.\d+\.\d+/.test(i.ver) ? i.ver : ''));
+    note.href = relTag ? REPO + '/tag/' + relTag : rel;
     note.textContent = !i ? '' : (i.ver ? i.ver + ' · ' : '') + (chan === 'beta' && !i.releaseTag ? 'built ' : 'released ') + ago(i.at) + ' ↗';
     showCmd();
     document.querySelector('[data-server-cmd]').textContent = cmds().server[0];
