@@ -84,7 +84,7 @@
   function pick(ch) {
     chan = ch;
     document.querySelectorAll('[data-chan]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-chan') === ch)); });
-    if (history.replaceState) history.replaceState(null, '', ch === 'beta' ? '?channel=beta' : location.pathname);
+    if (history.replaceState) history.replaceState(null, '', (ch === 'beta' ? '?channel=beta' : location.pathname) + location.hash); // keep #mac, #android … so the page still scrolls there
     load(ch); apply();
   }
   document.querySelectorAll('[data-chan]').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-chan')); }); });
