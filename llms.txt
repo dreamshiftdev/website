@@ -26,6 +26,7 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Get started](https://taskdesk.dev/get-started.html): Download the app, then run agents on your own server, set up from the app. About 15 minutes.
 - [Security](https://taskdesk.dev/security.html): What Taskdesk protects, how, and the one thing it does not.
 - [Privacy](https://taskdesk.dev/privacy.html): What the app and this website collect: no telemetry in the app.
+- [Brand](https://taskdesk.dev/brand.html): The Taskdesk logo to download, and how to use the Taskdesk name and logo.
 - [Legal notice](https://taskdesk.dev/legal.html): Imprint and legal notice (Impressum) for Taskdesk.
 - [Changelog](https://taskdesk.dev/changelog/): What changed in each Taskdesk release, newest first. RSS: https://taskdesk.dev/changelog/feed.xml
 - [Taskdesk builds Taskdesk](https://taskdesk.dev/stats.html): Live numbers from the public repository: pull requests merged, releases, contributors, good first issues.
