@@ -239,7 +239,7 @@ def main():
         return out or today
     urls = [(f'{SITE}/{p}', today if p == 'changelog/' else site_date(p)) for p, _, _ in PAGES]
     urls += [(f'{SITE}/docs/', max([e['date'] for e in entries] + [site_date('docs/')]))]
-    urls += [(f'{SITE}/{p}', compare.CHECKED) for p, _, _ in COMPARE]
+    urls += [(f'{SITE}/{p}', compare.checked_on(p)) for p, _, _ in COMPARE]
     urls += [(f'{SITE}/docs/{e["slug"]}.html', e['date']) for e in entries]
     sm = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
     (root / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
