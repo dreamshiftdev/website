@@ -24,11 +24,6 @@
           "href": "https://taskdesk.dev/faq.html",
           "type": "text/html",
           "title": "Taskdesk FAQ"
-        },
-        {
-          "href": "https://taskdesk.dev/compare/",
-          "type": "text/html",
-          "title": "Compare Taskdesk"
         }
       ]
     },

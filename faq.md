@@ -29,7 +29,7 @@ How is Taskdesk different from running Claude Code or Codex in a terminal? An ag
 
 What are Bots? A Bot is a standing agent for work that never ends, such as "main stays green" or "no lead goes cold". It has a schedule, a memory, a budget and a level of trust (watch, propose, merge, deploy). It wakes up on its own and tells you only what is new. More about Bots
 
-How does Taskdesk compare with Devin, Codex cloud or Cursor background agents? Taskdesk runs on your own machine, with any engine and your own logins and tools. Hosted agents run in the vendor's cloud. Side-by-side tables with sources: Compare .
+How does Taskdesk compare with Devin, Codex cloud or Cursor background agents? Taskdesk runs on your own machine, with any engine and your own logins and tools. Hosted agents run in the vendor's cloud. Side-by-side tables with sources: .
 
 ## Setup
 

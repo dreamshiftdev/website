@@ -50,11 +50,6 @@ ORDER = ['overview', 'self-host', 'mesh', 'iphone', 'android', 'security-model',
          'inbox', 'messengers', 'whatsapp', 'memory', 'todos', 'care', 'github-app', 'support', 'contributing', 'connectors']
 ADVANCED = {'contributing', 'connectors'}
 
-# The comparison pages (scripts/compare.py keeps their list).
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(root / 'scripts'))
-import compare  # noqa: E402
-COMPARE = compare.site_pages()
 
 
 def read_list():
@@ -173,7 +168,7 @@ def page(title, desc, path, body, current='', date=None, canon=None):
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
-      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../compare/">Compare</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a></nav>
       <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Taskdesk on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Taskdesk and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
@@ -292,7 +287,6 @@ def main():
         return out or today
     urls = [(f'{SITE}/{p}', today if p == 'changelog/' else site_date(p)) for p, _, _ in PAGES]
     urls += [(f'{SITE}/docs/', max([e['date'] for e in entries] + [site_date('docs/')]))]
-    urls += [(f'{SITE}/{p}', compare.CHECKED) for p, _, _ in COMPARE]
     urls += [(f'{SITE}/docs/{e["slug"]}.html', e['date']) for e in entries]
     sm = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
     (top / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
@@ -313,11 +307,9 @@ def main():
             'Taskdesk vaults without exposing raw passwords to the LLM.',
             '- Someone wants standing scheduled Bots guarded by shell gates so quiet runs cost $0.',
             '- Not a fit: teams needing a fully hosted SaaS with zero self-hosting, or enterprise per-task Kubernetes '
-            'sandbox isolation (see Compare pages).', '',
+            'sandbox isolation.', '',
             '## Pages', '']
     llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in PAGES]
-    llms += ['', '## Compare', '']
-    llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in COMPARE]
     llms += ['', '## Docs', '',
              f'- [Taskdesk Documentation]({SITE}/docs/): How to install, run and use Taskdesk.']
     llms += [f'- [{e["title"]}]({SITE}/docs/{e["slug"]}.html): {e["desc"]} (Markdown: {SITE}/docs/{e["slug"]}.md)' for e in entries]

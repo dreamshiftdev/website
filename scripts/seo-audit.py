@@ -93,7 +93,7 @@ def main():
                 md_fp = ROOT / md_href[len(SITE) + 1:]
                 if not md_fp.is_file() or not md_fp.read_text(encoding="utf-8").strip():
                     problems.append(f"{rel}: missing or empty markdown mirror {md_fp.relative_to(ROOT)}")
-        if (rel.startswith(("docs/", "compare/", "bots/templates/")) and rel != "docs/index.html") or rel == "brand.html":
+        if (rel.startswith(("docs/", "bots/templates/")) and rel != "docs/index.html") or rel == "brand.html":
             if not d["md_alt"]:
                 problems.append(f"{rel}: missing <link rel=\"alternate\" type=\"text/markdown\">")
         if not p.ld:

@@ -18,7 +18,6 @@ CARDS = [
     ("home", "Self-hosted · MIT", "The Open Source AI Workspace", "Run Claude Code, Codex and Google Antigravity 24/7 on your own server."),
     ("download", "macOS · Windows · Linux · iPhone · Android", "Download Taskdesk", "Install the desktop and phone apps, or set up your own private Linux server in 15 minutes with one command."),
     ("bots", "Standing Agents · Level 0 to 3", "Taskdesk Bots", "Hire standing background agents on a schedule with a shell gate, a budget, and approval cards only when needed."),
-    ("compare", "6 Sourced Comparisons", "Compare Taskdesk", "Taskdesk vs Devin, Codex cloud, Claude Code on the web, Cursor background agents, Manus and Conductor."),
     ("docs", "Documentation · Markdown & llms-full.txt", "Taskdesk Docs", "Self-hosting, security model, shared memory, inbox, messengers, password vaults, webhooks and connector gateway."),
     ("faq", "Frequently Asked Questions", "Taskdesk FAQ", "What Taskdesk is, what it costs, supported models, self-hosting requirements, security model and privacy."),
     ("mobile", "iPhone (App Store) · Android · Desktop", "Run AI agents from your phone", "Approve decisions, answer questions and review diffs from anywhere while agents keep working on your server."),

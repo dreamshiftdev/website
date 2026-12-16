@@ -24,7 +24,7 @@
 .doc-list a:hover { border-color: var(--line-strong); background: var(--surface); }
 .doc-list b { display: block; font-size: 17px; }
 .doc-list span { display: block; color: var(--muted); font-size: var(--fs-small); margin-top: 2px; }
-/* Comparison pages (compare/*.html, made by scripts/compare.py) */
+/* Comparison page styles (no compare pages are published now) */
 .cmp-asof { color: var(--muted); font-size: var(--fs-small); margin-top: 16px; }
 .dpage .cmp-pick { margin: 12px 0; }
 .dpage .cmp-intro { margin-top: 16px; }
