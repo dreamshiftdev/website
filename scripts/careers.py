@@ -47,7 +47,7 @@ ROLES = [
                'You build with Claude Code, Codex or similar tools every day',
                'You care about security, because agents act with real accounts',
                'Good written English'],
-         nice=['Electron, Swift or Kotlin', 'Systems work: systemd, networking, Tailscale or WireGuard',
+         nice=['Electron, Swift or Kotlin', 'Systems work: systemd, networking, WireGuard or VPNs',
                'Maintainer experience in open source']),
     dict(slug='open-source-developer-advocate', title='Open Source Developer Advocate (part-time)', type='PART_TIME',
          hours='15 to 20 hours a week', pay='$38 to $54 an hour',
