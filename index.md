@@ -7,7 +7,7 @@ source: https://taskdesk.dev/
 
 Taskdesk
 
-# The Open Source AI Workspace for Founders for Small Teams for Developers for Researchers for Agencies for Freelancers for Operators for Indie Hackers
+# The Open Source AI Workspace for Founders for Small Teams for Developers for Engineers for Researchers for Agencies for Freelancers for Operators for Indie Hackers
 
 Your final interface for Claude, Codex, Antigravity and other agents that run 24/7.
 
