@@ -189,6 +189,6 @@ Why a server? Agents work through the night and while your laptop is closed. You
 
 Is the server on the internet? The app and its API are not. The server runs its own private network (WireGuard, coordinated by Headscale on the server), and only devices that joined with a code reach it. No Taskdesk service sits in between. More on security
 
-Already on Tailscale? The server can join your tailnet instead. How
+Already on Tailscale? You do not need it: the server brings its own network. A server set up on a tailnet before moves to the Taskdesk network with one command. How
 
 Can I do it all by hand? Yes: SETUP.md has every step, and the deploy guide explains what the installer does.

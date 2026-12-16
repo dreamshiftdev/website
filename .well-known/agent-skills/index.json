@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Install and configure Taskdesk, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac.",
       "url": "https://taskdesk.dev/.well-known/agent-skills/taskdesk-self-host/SKILL.md",
-      "digest": "sha256:01d1caa10344e83c42c7a0ce62946a5b03c137b93fe26ab052daa52069024032"
+      "digest": "sha256:94f0b5335c36671971c15b64f17ebddf073b2ec34962d6e530f59c139da9c55d"
     },
     {
       "name": "taskdesk-bot-setup",

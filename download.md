@@ -16,15 +16,7 @@ Beta
 
 Mac, Windows and Linux.
 
-macOS Apple silicon Intel ? Apple menu › About This Mac Chip Apple M1, M2 … : Apple silicon Processor Intel : Intel
-
-Which one do I have?
-
-- Open the Apple menu in the top left corner of the screen.
-
-- Choose About This Mac .
-
-- Chip: Apple M1, M2, M3 … means Apple silicon. Processor: Intel means Intel. Your Mac shows one of the two lines.
+macOS Apple silicon Intel ? Apple menu (top left corner of the screen) › About This Mac Chip Apple M1, M2 … : Apple silicon Processor Intel : Intel
 
 Windows Windows 10, 11
 Linux Ubuntu, Debian Fedora AppImage

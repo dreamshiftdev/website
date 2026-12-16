@@ -36,7 +36,7 @@ Help the user install Taskdesk on their own Ubuntu 24.04 Linux server (Hetzner, 
 
 ## Steps
 1. Guide the user to https://taskdesk.dev/get-started.html or https://taskdesk.dev/docs/self-host.md.
-2. The Taskdesk desktop app generates a cloud-init user-data script or one-line Ubuntu installer that sets up a private mesh network (no public ports or Tailscale account required).
+2. The Taskdesk desktop app generates a cloud-init user-data script or one-line Ubuntu installer that sets up the Taskdesk network, a private network for your devices (no Tailscale account or VPN app required; the web UI is never public).
 3. Once installed, Taskdesk prints a one-time pairing code so the desktop, iPhone (App Store), and Android apps join the private server.
 4. Connect model accounts in Settings > Accounts, optional password vaults (Taskdesk vault, 1Password, Bitwarden, KeePassXC) in Settings > Passwords, and MCP connectors in Settings > Connectors.
 

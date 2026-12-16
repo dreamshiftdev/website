@@ -1,5 +1,5 @@
 // The home page: the logo drawing itself and flying into the top bar, Get started gliding into the top bar, the film animations (only while on screen), the Bot crew, the film dialog,
-// the dark top bar over dark sections and the user data with your Tailscale key.
+// and the dark top bar over dark sections.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -114,8 +114,6 @@
   film.querySelector('[data-close]').addEventListener('click', () => film.close());
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
   film.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
-
-  // Your own server: the Tailscale key goes into the user data here in the page, nowhere else.
 })();
 
 // Scroll hint arrow: scrolls one screen down, hides once the page has moved.
