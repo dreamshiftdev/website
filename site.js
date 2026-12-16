@@ -42,9 +42,10 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       addEventListener('resize', function () { if (innerWidth > 900) set(false); });
     }
   }
-  // The star count comes from stars.json, which the site's deploy writes (no request from your browser to GitHub).
+  // The star count comes from stars.json next to site.js, which the site's deploy writes (no request from your browser to GitHub).
+  var STARS = (document.currentScript && document.currentScript.src || 'site.js').replace(/site\.js(\?.*)?$/, 'stars.json');
   var stars = document.querySelectorAll('[data-stars]');
-  if (stars.length) fetch('stars.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+  if (stars.length) fetch(STARS, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !(j.stars > 0)) return;
     var n = j.stars >= 1000 ? (j.stars / 1000).toFixed(j.stars >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(j.stars);
     stars.forEach(function (s) { s.textContent = n; s.hidden = false; });

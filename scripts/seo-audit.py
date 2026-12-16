@@ -104,6 +104,14 @@ def main():
         if not fp.is_file() or not fp.read_text(encoding="utf-8").strip():
             problems.append(f"missing or empty {req_file}")
 
+    fav = ROOT / "favicon.ico"
+    if not fav.is_file() or fav.stat().st_size == 0:
+        problems.append("missing or empty favicon.ico")
+
+    site_js = (ROOT / "site.js").read_text(encoding="utf-8")
+    if "fetch('stars.json'" in site_js or 'fetch("stars.json"' in site_js:
+        problems.append("site.js uses bare relative fetch('stars.json') which 404s on subdirectories")
+
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if "Content-Signal:" not in robots or "Sitemap:" not in robots:
         problems.append("robots.txt missing Content-Signal or Sitemap")
