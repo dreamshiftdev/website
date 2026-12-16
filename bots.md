@@ -9,18 +9,18 @@ Bots
 
 # Hire a Bot for work that never ends.
 
-A task ends when it is done. A Bot owns an outcome: books closed by the 5th, main stays green, no lead goes cold. It wakes up on its own, works to the end and tells you only what is new.
+A chat ends when it is done. A Bot owns an outcome: books closed by the 5th, main stays green, no lead goes cold. It wakes up on its own, works to the end and tells you only what is new.
 
 Hire your first Bot One night of a Bot
 
-Task or Bot
+Chat or Bot
 
-## Task or Bot?
+## Chat or Bot?
 
-Use a task for one thing: you write it, it gets done, you archive it. Hire a Bot for something that has to stay true every day. It is the same agent with the same tools, plus a schedule, a memory and a level of trust.
+Use a chat for one thing: you write it, it gets done, you archive it. Hire a Bot for something that has to stay true every day. It is the same agent with the same tools, plus a schedule, a memory and a level of trust.
 
-T
-### Task
+C
+### Chat
 
 “Upgrade the database to Postgres 17”
 
@@ -40,7 +40,7 @@ Release engineer · “Main stays green”
 
 - 09:00 Wakes up and looks at CI, Sentry and open pull requests.
 
-- 09:01 A flaky test. It starts a worker task that fixes it.
+- 09:01 A flaky test. It starts a worker chat that fixes it.
 
 - 09:24 Checks are green: it merges, as its level allows.
 
@@ -58,7 +58,7 @@ What a Release engineer at level 2 does while nobody is watching, and the one th
 
 - 02:14 A new error on checkout Sentry reports 41 failed payments. It finds the commit that caused them.
 
-- 02:16 Starts a worker A normal task in its own worktree: fix, test, open pull request #412 .
+- 02:16 Starts a worker A normal chat in its own worktree: fix, test, open pull request #412 .
 
 - 02:31 Merges on green Level 2 lets it merge when every check passes. It does.
 
@@ -265,7 +265,7 @@ A schedule with a small check in front. Nothing new means no model call.
 
 ### Workers for the real work
 
-It starts normal tasks in their own worktree. They report back, and you can open any of them.
+It starts normal chats in their own worktree. They report back, and you can open any of them.
 
 ### One chat, like a colleague
 

@@ -9,7 +9,7 @@ Built in the open
 
 # Taskdesk builds Taskdesk. Here are the numbers.
 
-We build Taskdesk with Taskdesk. Agents write the first draft of our changes in Taskdesk tasks, people review them, and Bots run the release train and the public repository. Everything below comes from the public GitHub repository and updates every hour.
+We build Taskdesk with Taskdesk. Agents write the first draft of our changes in Taskdesk chats, people review them, and Bots run the release train and the public repository. Everything below comes from the public GitHub repository and updates every hour.
 
 See the repository Meet the Bots
 
@@ -107,7 +107,7 @@ The same Taskdesk you can install runs our own work. Here is who does what.
 
 ### Agents write the first draft
 
-A change starts as a Taskdesk task, often typed on a phone. Claude Code or Codex works in its own copy of the repository, runs the tests and opens a pull request.
+A change starts as a Taskdesk chat, often typed on a phone. Claude Code or Codex works in its own copy of the repository, runs the tests and opens a pull request.
 
 ### People review and decide
 
@@ -115,7 +115,7 @@ Maintainers review the pull requests and decide what goes in. Nothing reaches ma
 
 ### Release engineer
 
-A Bot that keeps main green: it looks at failing checks and new errors, starts a task that fixes them and merges on green, as its level allows.
+A Bot that keeps main green: it looks at failing checks and new errors, starts a chat that fixes them and merges on green, as its level allows.
 
 ### OSS manager
 
@@ -137,7 +137,7 @@ About these numbers
 
 Every number comes from the public GitHub API of taskdeskdev/taskdesk . You can check each one yourself on GitHub. Windows end at the start of the current hour, in UTC.
 
-We do not show how many pull requests an agent wrote. Our agents open pull requests with the account of the person who started the task, so GitHub cannot tell the two apart, and we would rather leave a number out than guess it.
+We do not show how many pull requests an agent wrote. Our agents open pull requests with the account of the person who started the chat, so GitHub cannot tell the two apart, and we would rather leave a number out than guess it.
 
 The data is fetched when this site is built, not by your browser. Your visit sends nothing to GitHub.
 

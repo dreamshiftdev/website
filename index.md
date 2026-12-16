@@ -41,18 +41,18 @@ Its own vault 1Password Bitwarden or Vaultwarden KeePassXC
 
 ### Every MCP connector
 
-What you use in Claude Code or Codex keeps working. Add a connector once and every task can use it.
+What you use in Claude Code or Codex keeps working. Add a connector once and every chat can use it.
 
 ### A browser and a computer
 
-A browser with your saved sign-ins, computer use on your own machine, SMS codes from your phone and a terminal in every task.
+A browser with your saved sign-ins, computer use on your own machine, SMS codes from your phone and a terminal in every chat.
 
 Gmail Google Calendar Notion GitHub Linear Vercel Cloudflare Stripe QuickBooks Shopify HubSpot Zendesk Instagram Figma Sentry WhatsApp Google Drive Jira Intercom
 And Slack, Microsoft 365, your own database or anything else with an API or an MCP server. Logos are trademarks of their owners.
 
 ## Any engine: Claude Code, Codex and more
 
-Not tied to one AI company. Every engine runs the same tasks with the same tools and cards. When one runs out of quota, tasks move to the next and come back later.
+Not tied to one AI company. Every engine runs your chats with the same tools and cards. When one runs out of quota, chats move to the next and come back later.
 
 Engines
 
@@ -65,7 +65,7 @@ Engines 6 connected
 
 - Google Antigravity Gemini
 
-- OpenAI Codex Limited, tasks moved on resets in 2 h
+- OpenAI Codex Limited, chats moved on resets in 2 h
 
 - OpenRouter Any model
 
@@ -96,7 +96,7 @@ Never
 - See your passwords, codes or card numbers
 - Merge or deploy above its level: a hook blocks it, whatever the prompt says
 - Reach private accounts without your phone
-- Send your tasks or chats to us. Only masked bug reports reach the project, and one switch turns them off
+- Send your chats or messages to us. Only masked bug reports reach the project, and one switch turns them off
 
 How it is protected
 

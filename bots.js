@@ -44,9 +44,9 @@
   // Trust levels of the Release engineer
   var L = [
     { name: 'Watch', alone: ['Read CI, Sentry and open pull requests', 'Write a short morning note'], ask: ['Every change, however small'] },
-    { name: 'Propose', alone: ['Read CI, Sentry and open pull requests', 'Fix flaky tests in a worker task', 'Open pull requests with the fix'], ask: ['Merging', 'Every deploy'] },
-    { name: 'Merge', alone: ['Read CI, Sentry and open pull requests', 'Fix flaky tests in a worker task', 'Open pull requests with the fix', 'Merge when every check is green'], ask: ['Every deploy', 'A database migration'] },
-    { name: 'Deploy', alone: ['Read CI, Sentry and open pull requests', 'Fix flaky tests in a worker task', 'Open pull requests with the fix', 'Merge when every check is green', 'Deploy, and roll back a bad deploy'], ask: ['A database migration', 'Anything above its budget'] }
+    { name: 'Propose', alone: ['Read CI, Sentry and open pull requests', 'Fix flaky tests in a worker chat', 'Open pull requests with the fix'], ask: ['Merging', 'Every deploy'] },
+    { name: 'Merge', alone: ['Read CI, Sentry and open pull requests', 'Fix flaky tests in a worker chat', 'Open pull requests with the fix', 'Merge when every check is green'], ask: ['Every deploy', 'A database migration'] },
+    { name: 'Deploy', alone: ['Read CI, Sentry and open pull requests', 'Fix flaky tests in a worker chat', 'Open pull requests with the fix', 'Merge when every check is green', 'Deploy, and roll back a bad deploy'], ask: ['A database migration', 'Anything above its budget'] }
   ];
   var lvBtns = document.querySelectorAll('[data-lv]'), prev = [];
   var setLv = function (n) {

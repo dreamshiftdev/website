@@ -160,7 +160,7 @@ def role_body(r):
 
 
 def about_taskdesk():
-    return ('<p>Taskdesk runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. They work until a task is '
+    return ('<p>Taskdesk runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. They work until the job is '
             'done and bring you only what needs you, on the web, the desktop and the phone. It is open source (MIT) and '
             f'self-hosted: <a href="{REPO}">github.com/taskdeskdev/taskdesk</a>.</p>')
 

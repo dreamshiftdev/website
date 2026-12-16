@@ -19,7 +19,7 @@ Facts about Cursor cloud agents are as of December 2026, from its official site 
 
 | Where the agent runs | Your own computer (the desktop app on a Mac or Linux) or your own Linux server. On a server, agents keep working while your computer sleeps. T | Isolated VMs managed by Grok Build (Cursor). 1 |
 
-| Models | Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next. T | A curated selection of models, with a choice of context window for some. 1 |
+| Models | Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per chat. When one runs out of quota, the chat moves to the next. T | A curated selection of models, with a choice of context window for some. 1 |
 
 | Price | Free. You bring your own model account (a subscription, an API key or a local model). A server is optional: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB. T | Billed at the selected model's rate against your plan. Needs Premium or higher, Teams or Enterprise; seats are Premium $30, Super $100 or Ultra $200 per user a month. Free and Plus do not include them. 1 2 |
 
@@ -29,7 +29,7 @@ Facts about Cursor cloud agents are as of December 2026, from its official site 
 
 | Where you follow along | Web app, desktop apps (macOS, Windows, Linux), iPhone and iPad (App Store), Android (coming to Google Play), and chat on WhatsApp, Telegram, Slack, Discord or email. T | Desktop app, web app, iOS, Android (web app), Slack, GitHub and Bitbucket comments, Linear and an API. 1 |
 
-| Beyond code | A browser with your saved sign-ins, logins and payment cards from Taskdesk's own password vaults or your password manager (approved by you per use), SMS codes, mail and calendar, an inbox that drafts replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots. T | Focused on code, with GitHub, GitLab, Bitbucket Cloud and Azure DevOps. 1 |
+| Beyond code | A browser with your saved sign-ins, logins and payment cards from Taskdesk's own password vaults or your password manager (approved by you per use), SMS codes, mail and calendar, the Inbox, which drafts replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots. T | Focused on code, with GitHub, GitLab, Bitbucket Cloud and Azure DevOps. 1 |
 
 ## Where Cursor cloud agents are better
 
@@ -40,7 +40,7 @@ Facts about Cursor cloud agents are as of December 2026, from its official site 
 ## What Taskdesk asks of you
 
 - You run Taskdesk yourself, on your computer or your own server. It updates itself, but the machine and its backups are yours.
-- Agents run with bypass permissions as your user (on a shared server, each person's own Linux user), not in a fresh sandbox per task. They act with your real accounts, so read the security page first.
+- Agents run with bypass permissions as your user (on a shared server, each person's own Linux user), not in a fresh sandbox per chat. They act with your real accounts, so read the security page first.
 
 ## When to pick which
 

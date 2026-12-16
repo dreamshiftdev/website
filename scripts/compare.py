@@ -30,7 +30,7 @@ TASKDESK = {
     'runs': 'Your own computer (the desktop app on a Mac or Linux) or your own Linux server. On a server, agents keep '
             'working while your computer sleeps.',
     'models': 'Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible '
-              'endpoint, per task. When one runs out of quota, the task moves to the next.',
+              'endpoint, per chat. When one runs out of quota, the chat moves to the next.',
     'price': 'Free. You bring your own model account (a subscription, an API key or a local model). A server is '
              'optional: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB.',
     'selfhost': 'Yes: it runs on your own computer or a server you own.',
@@ -38,7 +38,7 @@ TASKDESK = {
     'reach': 'Web app, desktop apps (macOS, Windows, Linux), iPhone and iPad (App Store), Android (coming to Google '
              'Play), and chat on WhatsApp, Telegram, Slack, Discord or email.',
     'beyond': 'A browser with your saved sign-ins, logins and payment cards from Taskdesk\'s own password vaults or '
-              'your password manager (approved by you per use), SMS codes, mail and calendar, an inbox that drafts '
+              'your password manager (approved by you per use), SMS codes, mail and calendar, the Inbox, which drafts '
               'replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots.',
 }
 
@@ -47,7 +47,7 @@ TASKDESK_COSTS = [
     'You run Taskdesk yourself, on your computer or your own server. It updates itself, but the machine and its '
     'backups are yours.',
     'Agents run with bypass permissions as your user (on a shared server, each person\'s own Linux user), not in a '
-    'fresh sandbox per task. They act with your real accounts, so read the <a href="../security.html">security '
+    'fresh sandbox per chat. They act with your real accounts, so read the <a href="../security.html">security '
     'page</a> first.',
 ]
 
@@ -254,7 +254,7 @@ PRODUCTS = [
         intro='Conductor and Taskdesk are the closest pair on this list: both run first-party agents such as Claude '
               'Code and Codex with your own subscriptions and keys. Conductor is a Mac app built around parallel '
               'workspaces, diffs and merges, with an optional cloud. Taskdesk is a self-hosted service built around '
-              'an inbox of decisions.',
+              'one list of decisions, Needs you.',
         cells={
             'what': ('A Mac app that runs Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity in '
                      'parallel. Each task gets its own workspace, branch, terminal, diff and review path.', ['intro']),

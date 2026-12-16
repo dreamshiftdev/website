@@ -139,7 +139,7 @@ The welcome tour asks a few questions, then you sign in to your model on the pro
 
 - A local model
 
-### Then a setup task does the rest
+### Then a setup chat does the rest
 
 An agent goes through a short checklist with you. Skip anything and come back later.
 
@@ -161,15 +161,15 @@ Only your own devices reach it. Firewall and security updates from the start.
 
 ### Updates itself
 
-New versions install when no task is working.
+New versions install when no chat is working.
 
-### Tasks survive restarts
+### Chats survive restarts
 
-Running sessions keep going through updates.
+Running agents keep going through updates.
 
 ### Room for a team
 
-Add people later, each with their own tasks and logins.
+Add people later, each with their own chats and logins.
 
 ### A real browser
 
@@ -177,7 +177,7 @@ Chrome with your sign-ins, live from your phone.
 
 ### Your computer too
 
-Tasks can run on your laptop when the server is busy.
+Chats can run on your laptop when the server is busy.
 
 Questions
 

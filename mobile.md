@@ -9,7 +9,7 @@ Mobile apps
 
 # Answer your agents from your phone.
 
-The same inbox on your phone, your computer and in the browser. Pick an option, answer by voice, start a task, and approve a login or a payment with your fingerprint or face.
+The same chats on your phone, your computer and in the browser. Pick an option, answer by voice, start a chat, and approve a login or a payment with your fingerprint or face.
 
 Download on TestFlight Beta
 
@@ -25,7 +25,7 @@ Needs you
 
 When an agent needs you, it asks once, with its recommendation on top. Tap an option and it goes on. Add a note, or just say it.
 
-- Push only when a task needs you or is done
+- Push only when a chat needs you or is done
 - Voice replies, transcribed on your server
 - A switch for every kind of notification
 
@@ -45,10 +45,10 @@ Done
 
 ### A summary when it’s done.
 
-A finished task arrives as a summary with the links that matter, your to-dos and the next steps it suggests. Pick one, or archive it.
+A finished chat arrives as a summary with the links that matter, your to-dos and the next steps it suggests. Pick one, or archive it.
 
 - To-dos that stay after you archive
-- Bots, usage and every task in one list
+- Bots, usage and every chat in one list
 - Prefer chat? Talk to your agent on WhatsApp, Telegram, Slack, Discord or email
 
 Desktop
@@ -74,7 +74,7 @@ The app talks only to the Taskdesk you pair it with, over your own private netwo
 
 ### Encrypted notifications
 
-Notifications go through our relay end-to-end encrypted. The relay, Apple and Google see only “A task needs you”. How
+Notifications go through our relay end-to-end encrypted. The relay, Apple and Google see only “A chat needs you”. How
 
 ### Keys stay on the phone
 
@@ -82,6 +82,6 @@ Approvals are signed by your phone's secure chip. A hacked server cannot fake th
 
 ### Try it first
 
-The app has a demo with sample tasks, so you can look around before you pair it.
+The app has a demo with sample chats, so you can look around before you pair it.
 
 Pairing and the phone apps in detail

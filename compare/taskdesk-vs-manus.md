@@ -19,7 +19,7 @@ Facts about Manus are as of December 2026, from its official site and docs (sour
 
 | Where the agent runs | Your own computer (the desktop app on a Mac or Linux) or your own Linux server. On a server, agents keep working while your computer sleeps. T | A cloud sandbox: a virtual computer with internet access and a persistent file system. Manus Studio (macOS, Windows) can also work on your own computer. 2 3 |
 
-| Models | Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per task. When one runs out of quota, the task moves to the next. T | Manus's own modes (Manus 2.0 Lite, 2.0, 2.0 Max). Manus Flex (beta) runs it with your own API key from OpenAI, Anthropic, Google AI Studio, xAI, Meta, OpenRouter, Fireworks or Modal. 1 4 |
+| Models | Claude Code, OpenAI Codex, Google Antigravity, OpenRouter, Ollama, LM Studio or any Anthropic-compatible endpoint, per chat. When one runs out of quota, the chat moves to the next. T | Manus's own modes (Manus 2.0 Lite, 2.0, 2.0 Max). Manus Flex (beta) runs it with your own API key from OpenAI, Anthropic, Google AI Studio, xAI, Meta, OpenRouter, Fireworks or Modal. 1 4 |
 
 | Price | Free. You bring your own model account (a subscription, an API key or a local model). A server is optional: from about $24 a month, about $48 for the recommended 4 vCPU and 8 GB. T | Free $0 with 300 credits a day, Pro $20 a month with 4,000 credits, Max $200 a month with 40,000 credits; 17% off when billed yearly. 1 |
 
@@ -29,7 +29,7 @@ Facts about Manus are as of December 2026, from its official site and docs (sour
 
 | Where you follow along | Web app, desktop apps (macOS, Windows, Linux), iPhone and iPad (App Store), Android (coming to Google Play), and chat on WhatsApp, Telegram, Slack, Discord or email. T | Web, desktop app, mobile app, Slack, email and an API. 1 6 |
 
-| Beyond code | A browser with your saved sign-ins, logins and payment cards from Taskdesk's own password vaults or your password manager (approved by you per use), SMS codes, mail and calendar, an inbox that drafts replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots. T | Research, slides, websites with hosting, images and video, connectors such as Gmail, Notion, Slack and GitHub, and scheduled or triggered automations. 2 5 |
+| Beyond code | A browser with your saved sign-ins, logins and payment cards from Taskdesk's own password vaults or your password manager (approved by you per use), SMS codes, mail and calendar, the Inbox, which drafts replies to your Gmail and Slack messages, MCP connectors, schedules and long-running Bots. T | Research, slides, websites with hosting, images and video, connectors such as Gmail, Notion, Slack and GitHub, and scheduled or triggered automations. 2 5 |
 
 ## Where Manus is better
 
@@ -40,7 +40,7 @@ Facts about Manus are as of December 2026, from its official site and docs (sour
 ## What Taskdesk asks of you
 
 - You run Taskdesk yourself, on your computer or your own server. It updates itself, but the machine and its backups are yours.
-- Agents run with bypass permissions as your user (on a shared server, each person's own Linux user), not in a fresh sandbox per task. They act with your real accounts, so read the security page first.
+- Agents run with bypass permissions as your user (on a shared server, each person's own Linux user), not in a fresh sandbox per chat. They act with your real accounts, so read the security page first.
 
 ## When to pick which
 

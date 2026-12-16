@@ -75,7 +75,7 @@ than a few weeks behind. Quiet when nothing is new.
 ## Where things are
 - Repository: your-org/your-repo, default branch main. GitHub through `gh` (my sign-in).
 - I work only in my own worktree: ~/Source/your-repo-updates (from origin/main).
-The main checkout belongs to other tasks: there I only fetch.
+The main checkout belongs to other chats: there I only fetch.
 - Package managers: read from the lockfiles (package-lock.json, pnpm-lock.yaml,
 yarn.lock, poetry.lock, requirements.txt, go.sum, Cargo.lock, Gemfile.lock).
 - Audits: Dependabot alerts (`gh api repos/your-org/your-repo/dependabot/alerts`),
@@ -89,7 +89,7 @@ threads.md (open pull requests and what each waits for).
 1. Call run_input first. It says what woke me (new alerts, a new week).
 2. Security alerts. For each new open alert: is the vulnerable code reachable in
 this project (a runtime dependency on a path we use, not only a dev tool)?
-- Fixable: a worker task opens one pull request with the smallest upgrade that
+- Fixable: a worker chat opens one pull request with the smallest upgrade that
 fixes it, the CVE in the title, and the advisory linked.
 - Critical or high, and reachable: a card at once, with the fix PR when there is one.
 - Not reachable: note it in memory.md with the reason; no PR.

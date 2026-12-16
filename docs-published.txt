@@ -10,10 +10,10 @@ inbox | docs/inbox.md | The Inbox | One list for every message people send you, 
 messengers | docs/channels.md | Messengers | Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
 whatsapp | docs/whatsapp.md | WhatsApp | Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.
 
-overview | docs/README.md | Overview and concepts | Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.
+overview | docs/README.md | Overview and concepts | Install options, the core ideas (chats, cards, Needs you, places, connectors, server browser) and where to read on.
 mesh | docs/mesh.md | The Taskdesk network | A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.
 passwords | docs/passwords.md | Password manager | Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.
-todos | docs/todos.md | Issues and to-dos | Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.
+todos | docs/todos.md | To-dos | Your to-dos: a board, groups, reminders on your phone, and an agent that takes over with one click.
 care | docs/care.md | Care: self-repair and updates | How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.
 connectors | kit/docs/connectors.md | Connectors | Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.
 contributing | CONTRIBUTING.md | Contributing | Report bugs and ideas (with your agent if you like), develop locally and open pull requests.

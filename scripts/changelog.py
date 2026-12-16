@@ -267,7 +267,7 @@ GROUPS = [
     ('Desktop app and computers', r'desktop|\bmac\b|windows|linux|cua|computer use|chrome|private window|private badge'),
     ('Inbox and messengers', r'inbox|email|slack|discord|telegram|whatsapp|messenger|reply to one|reply quote|^reply$'),
     ('Passwords and logins', r'password|vault|passkey|login|sms_code|approval'),
-    ('Bots, tasks and to-dos', r'\bbots?\b|hire a bot|\btasks?\b|to-dos?\b|\bissues\b|step list|priority|archive|\bsessions?\b|runner|queued|send now|merge cards|undo'),
+    ('Bots, chats and to-dos', r'\bbots?\b|hire a bot|\btasks?\b|\bchats?\b|side chat|to-dos?\b|\bissues\b|step list|priority|archive|\bsessions?\b|runner|queued|send now|merge cards|undo'),
     ('Server, network and updates', r'server|network|update|care|release channel|placement|heavy|restart|service|kit|nightly|memory|usage|connector|account|provider|antigravity|codex|claude|pairing|store'),
 ]
 

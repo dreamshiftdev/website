@@ -13,7 +13,7 @@ What it is, what it costs, which agents it runs, and how it keeps your accounts 
 
 ## Basics
 
-What is Taskdesk? Taskdesk is an open-source app that runs AI agents (Claude Code, OpenAI Codex, Google Antigravity, OpenRouter or local models) in the background on your own computer or your own server. Each task works until it is done. When only you can decide, it sends you one card with options to your computer, your phone or WhatsApp.
+What is Taskdesk? Taskdesk is an open-source app that runs AI agents (Claude Code, OpenAI Codex, Google Antigravity, OpenRouter or local models) in the background on your own computer or your own server. Each chat works until it is done. When only you can decide, it sends you one card with options to your computer, your phone or WhatsApp.
 
 Is Taskdesk free? Yes. Taskdesk is free and open source under the MIT license. You pay your model provider as usual (for example your Claude or ChatGPT subscription) and, if you use one, your cloud provider for the server (about $24 to $48 a month).
 
@@ -23,9 +23,9 @@ Who is Taskdesk for? Founders, small teams, developers, agencies, freelancers an
 
 ## Agents and models
 
-Which AI agents and models does Taskdesk support? Claude Code, OpenAI Codex, Google Antigravity, models through OpenRouter, and local models. You can pick a different engine per task. Taskdesk uses the logins and subscriptions you already have.
+Which AI agents and models does Taskdesk support? Claude Code, OpenAI Codex, Google Antigravity, models through OpenRouter, and local models. You can pick a different engine per chat. Taskdesk uses the logins and subscriptions you already have.
 
-How is Taskdesk different from running Claude Code or Codex in a terminal? An agent in a terminal stops often ("should I continue?"), needs you to watch it and ends when you close the laptop. Taskdesk runs each task as a real agent session in the background. After every stop it decides: go on, answer the agent itself, or ask you. You get only the real decisions, as cards.
+How is Taskdesk different from running Claude Code or Codex in a terminal? An agent in a terminal stops often ("should I continue?"), needs you to watch it and ends when you close the laptop. Taskdesk runs each chat as a real agent in the background. After every stop it decides: go on, answer the agent itself, or ask you. You get only the real decisions, as cards.
 
 What are Bots? A Bot is a standing agent for work that never ends, such as "main stays green" or "no lead goes cold". It has a schedule, a memory, a budget and a level of trust (watch, propose, merge, deploy). It wakes up on its own and tells you only what is new. More about Bots
 
@@ -45,7 +45,7 @@ How do agents sign in to websites without seeing my passwords? The agent asks fo
 
 Is the Taskdesk server on the public internet? No. The app and its API are never public. The server runs its own private network (WireGuard, coordinated by Headscale), and only devices that joined with a one-time code reach it.
 
-Does Taskdesk send my data to you? No. The apps talk only to the Taskdesk you pair them with. We receive none of your tasks, messages or files, and the apps contain no analytics or tracking. Privacy
+Does Taskdesk send my data to you? No. The apps talk only to the Taskdesk you pair them with. We receive none of your chats, messages or files, and the apps contain no analytics or tracking. Privacy
 
 Is it safe to let agents act with my accounts? Agents run with full access to what you give them, and a web page or an email can try to trick them. Taskdesk keeps secrets away from the agent and asks you before payments, but start with accounts you can afford to lose. Security model
 

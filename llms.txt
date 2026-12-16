@@ -1,6 +1,6 @@
 # Taskdesk
 
-> Taskdesk runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background AI agents on your own server, with your tools, zero-knowledge logins and connectors. They work until a task is done and bring you only real decisions as cards. Web, desktop, iPhone and Android apps. Open source, MIT license.
+> Taskdesk runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background AI agents on your own server, with your tools, zero-knowledge logins and connectors. They work until the job is done and bring you only real decisions as cards. Web, desktop, iPhone and Android apps. Open source, MIT license.
 
 Source code: https://github.com/taskdeskdev/taskdesk
 
@@ -53,10 +53,10 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [The Inbox](https://taskdesk.dev/docs/inbox.md): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
 - [Messengers](https://taskdesk.dev/docs/messengers.md): Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
 - [WhatsApp](https://taskdesk.dev/docs/whatsapp.md): Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.
-- [Overview and concepts](https://taskdesk.dev/docs/overview.md): Install options, the core ideas (tasks, cards, Needs you, places, connectors, server browser) and where to read on.
+- [Overview and concepts](https://taskdesk.dev/docs/overview.md): Install options, the core ideas (chats, cards, Needs you, places, connectors, server browser) and where to read on.
 - [The Taskdesk network](https://taskdesk.dev/docs/mesh.md): A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.
 - [Password manager](https://taskdesk.dev/docs/passwords.md): Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.
-- [Issues and to-dos](https://taskdesk.dev/docs/todos.md): Your to-dos grown into issues: a board, groups, reminders on your phone, and an agent that takes over with one click.
+- [To-dos](https://taskdesk.dev/docs/todos.md): Your to-dos: a board, groups, reminders on your phone, and an agent that takes over with one click.
 - [Care: self-repair and updates](https://taskdesk.dev/docs/care.md): How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.
 - [Connectors](https://taskdesk.dev/docs/connectors.md): Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.
 - [Contributing](https://taskdesk.dev/docs/contributing.md): Report bugs and ideas (with your agent if you like), develop locally and open pull requests.

@@ -145,7 +145,7 @@ nothing is new.
 <span class="h">## Where things are</span>
 - Repository: your-org/your-repo, default branch main. GitHub through `gh` (my sign-in).
 - I work only in my own worktree: ~/Source/your-repo-bugfix (from origin/main).
-  The main checkout belongs to other tasks: there I only fetch.
+  The main checkout belongs to other chats: there I only fetch.
 - Errors: Sentry, organization your-org, project your-project. The API token is in the
   key store as SENTRY_TOKEN: use it as "$(taskdesk secret get SENTRY_TOKEN)" inside the
   command, never print it.
@@ -161,7 +161,7 @@ nothing is new.
    1 user: note it in memory.md as noise and move on.
 4. Find the cause. Use the release to get the commit range since the last good
    release, then `git log` and `git blame` on the failing lines. Name the commit.
-5. Reproduce. A worker task writes a test that fails for exactly this reason. No
+5. Reproduce. A worker chat writes a test that fails for exactly this reason. No
    failing test after two tries: stop, and put what I tried in a card.
 6. Fix. The smallest change that makes the test pass and the suite stay green. One
    pull request per root cause, with the error link, the causing commit and the test

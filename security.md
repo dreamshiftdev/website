@@ -49,7 +49,7 @@ login_fill · site: stripe.com
 
 Face or fingerprint, on your phone or computer.
 
-Approve stripe.com · this task
+Approve stripe.com · this chat
 
 →
 
@@ -62,7 +62,7 @@ Only on the item's own site, checked right before it types.
 Signed in · secret not in the chat
 
 Free vaults Fill without asking
-On-request vaults Your approval each time, per task and site
+On-request vaults Your approval each time, per chat and site
 Cards One approval, one payment
 Passkeys Stay on your phone
 
@@ -84,7 +84,7 @@ One device, 30 minutes. Only you or the server's admin can make one.
 
 Each person gets their own Linux user. Nobody's agents read another's files.
 
-### Incognito tasks
+### Incognito chats
 
 A sealed box: empty home, no connectors, nothing about you.
 
@@ -106,7 +106,7 @@ The server runs nothing on your computer without your face or fingerprint. Appro
 
 ### Protected accounts
 
-Private Google and Microsoft sign-ins live only on your phone. A task gets them after your approval, and every call is logged there.
+Private Google and Microsoft sign-ins live only on your phone. A chat gets them after your approval, and every call is logged there.
 
 Built in
 
@@ -124,9 +124,9 @@ Only root can read the server's cloud setup data. The setup token works once.
 
 Sign-ins to Stripe, Cloudflare and other admin sites are wiped when the agent's turn ends.
 
-### Approvals end with the task
+### Approvals end with the chat
 
-Archive or delete a task and its open approvals close.
+Archive or delete a chat and its open approvals close.
 
 ### Careful with updates
 
@@ -148,7 +148,7 @@ Your data
 
 - GitHub, for updates
 
-- Push notifications, sealed: the relay sees only “A task needs you”
+- Push notifications, sealed: the relay sees only “A chat needs you”
 
 - Masked bug reports when Taskdesk itself fails
 
@@ -156,7 +156,7 @@ Your data
 
 - Telemetry or analytics
 
-- Your tasks, chats or files
+- Your chats, messages or files
 
 - Anything through a Taskdesk cloud
 
