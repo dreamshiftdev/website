@@ -133,7 +133,8 @@ def html_to_simple_md(raw_html, url):
     text = strip_tags(chunk, preserve_newlines=True)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     title = strip_tags((re.findall(r"<title>(.*?)</title>", raw_html, re.S | re.I) or ["Taskdesk"])[0])
-    desc = html.unescape((re.findall(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']', raw_html, re.I) or [""])[0])
+    m_desc = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=(["\'])(.*?)\1', raw_html, re.I | re.S)
+    desc = html.unescape(m_desc.group(2)) if m_desc else ""
     header = f"---\ntitle: {title}\nsource: {url}\n---\n\n"
     if desc:
         header += f"> {desc}\n\n"
@@ -151,7 +152,9 @@ def strip_tags(s, preserve_newlines=False):
 def write_md_mirrors():
     targets = [
         "index.html", "faq.html", "bots.html", "download.html", "mobile.html",
-        "security.html", "get-started.html", "stats.html", "careers.html",
+        "security.html", "get-started.html", "brand.html", "stats.html", "careers.html",
+        "careers-student-software-engineer.html", "careers-software-engineer.html",
+        "careers-open-source-developer-advocate.html",
     ]
     for folder in ("compare", "bots/templates"):
         d = ROOT / folder

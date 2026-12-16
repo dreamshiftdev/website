@@ -85,6 +85,7 @@ def page(path, title, desc, body, jsonld=None):
 <title>{t} | Taskdesk</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="text/markdown" href="{SITE}/{path[:-5]}.md">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="{t}">

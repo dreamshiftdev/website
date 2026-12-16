@@ -32,8 +32,10 @@ class Page(HTMLParser):
             self.d["canonical"].append(a.get("href"))
         if t in ("title", "h1"):
             self.cur, self.buf = t, ""
-        if t == "img" and a.get("alt") is None and a.get("aria-hidden") != "true":
+        if t == "img" and (a.get("alt") is None or a.get("alt").strip() == "") and a.get("aria-hidden") != "true":
             self.d["img_no_alt"].append(a.get("src"))
+        if t == "link" and a.get("rel") == "alternate" and a.get("type") == "text/markdown":
+            self.d["md_alt"].append(a.get("href") or "")
         if t == "script" and a.get("type") == "application/ld+json":
             self.ldbuf = ""
 
@@ -84,6 +86,16 @@ def main():
                 problems.append(f"{rel}: missing {m}")
         if d["img_no_alt"]:
             problems.append(f"{rel}: images missing alt: {d['img_no_alt'][:3]}")
+        for md_href in d["md_alt"]:
+            if not md_href.startswith(SITE + "/"):
+                problems.append(f"{rel}: unexpected markdown alternate {md_href!r}")
+            else:
+                md_fp = ROOT / md_href[len(SITE) + 1:]
+                if not md_fp.is_file() or not md_fp.read_text(encoding="utf-8").strip():
+                    problems.append(f"{rel}: missing or empty markdown mirror {md_fp.relative_to(ROOT)}")
+        if (rel.startswith(("docs/", "compare/", "bots/templates/")) and rel != "docs/index.html") or rel == "brand.html":
+            if not d["md_alt"]:
+                problems.append(f"{rel}: missing <link rel=\"alternate\" type=\"text/markdown\">")
         if not p.ld:
             problems.append(f"{rel}: missing JSON-LD")
         for blk in p.ld:
@@ -111,6 +123,11 @@ def main():
     site_js = (ROOT / "site.js").read_text(encoding="utf-8")
     if "fetch('stars.json'" in site_js or 'fetch("stars.json"' in site_js:
         problems.append("site.js uses bare relative fetch('stars.json') which 404s on subdirectories")
+
+    llms_txt = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for u in sorted(listed):
+        if u not in llms_txt:
+            problems.append(f"llms.txt missing sitemap URL {u}")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if "Content-Signal:" not in robots or "Sitemap:" not in robots:

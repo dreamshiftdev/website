@@ -47,25 +47,26 @@ Source code: https://github.com/taskdeskdev/taskdesk
 
 ## Docs
 
-- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.md): Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.
-- [Security model](https://taskdesk.dev/docs/security-model.md): What Taskdesk protects, what it does not, and what leaves your machine.
-- [Memory](https://taskdesk.dev/docs/memory.md): One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.
-- [The Inbox](https://taskdesk.dev/docs/inbox.md): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies.
-- [Messengers](https://taskdesk.dev/docs/messengers.md): Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email.
-- [WhatsApp](https://taskdesk.dev/docs/whatsapp.md): Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there.
-- [Overview and concepts](https://taskdesk.dev/docs/overview.md): Install options, the core ideas (chats, cards, Needs you, places, connectors, server browser) and where to read on.
-- [The Taskdesk network](https://taskdesk.dev/docs/mesh.md): A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device.
-- [Password manager](https://taskdesk.dev/docs/passwords.md): Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.
-- [To-dos](https://taskdesk.dev/docs/todos.md): Your to-dos: a board, groups, reminders on your phone, and an agent that takes over with one click.
-- [Care: self-repair and updates](https://taskdesk.dev/docs/care.md): How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.
-- [Connectors](https://taskdesk.dev/docs/connectors.md): Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service.
-- [Contributing](https://taskdesk.dev/docs/contributing.md): Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
-- [Support](https://taskdesk.dev/docs/support.md): Where to ask for setup help, report bugs, suggest ideas and report security problems.
-- [iPhone and iPad app](https://taskdesk.dev/docs/iphone.md): Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.
-- [Android app](https://taskdesk.dev/docs/android.md): How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself.
-- [Website logins for agents](https://taskdesk.dev/docs/logins.md): How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.
-- [Your own GitHub App](https://taskdesk.dev/docs/github-app.md): How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.
-- [Secrets](https://taskdesk.dev/docs/secrets.md): Where API keys, tokens and bot tokens live: the same vaults as your passwords, on your own server, with levels for what agents may use.
+- [Taskdesk Documentation](https://taskdesk.dev/docs/): How to install, run and use Taskdesk.
+- [Run Taskdesk on your own server](https://taskdesk.dev/docs/self-host.html): Your own Taskdesk server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet. (Markdown: https://taskdesk.dev/docs/self-host.md)
+- [Security model](https://taskdesk.dev/docs/security-model.html): What Taskdesk protects, what it does not, and what leaves your machine. (Markdown: https://taskdesk.dev/docs/security-model.md)
+- [Memory](https://taskdesk.dev/docs/memory.html): One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models. (Markdown: https://taskdesk.dev/docs/memory.md)
+- [The Inbox](https://taskdesk.dev/docs/inbox.html): One list for every message people send you, mail, Slack, Telegram, WhatsApp and more, with drafted replies. (Markdown: https://taskdesk.dev/docs/inbox.md)
+- [Messengers](https://taskdesk.dev/docs/messengers.html): Use your Taskdesk agent as an assistant in Telegram, Slack, Discord or email. (Markdown: https://taskdesk.dev/docs/messengers.md)
+- [WhatsApp](https://taskdesk.dev/docs/whatsapp.html): Talk to your Taskdesk agent from WhatsApp: write or send a voice note, and it answers there. (Markdown: https://taskdesk.dev/docs/whatsapp.md)
+- [Overview and concepts](https://taskdesk.dev/docs/overview.html): Install options, the core ideas (chats, cards, Needs you, places, connectors, server browser) and where to read on. (Markdown: https://taskdesk.dev/docs/overview.md)
+- [The Taskdesk network](https://taskdesk.dev/docs/mesh.html): A private network for your devices built into Taskdesk: no Tailscale account, no VPN app, a one-time join code per device. (Markdown: https://taskdesk.dev/docs/mesh.md)
+- [Password manager](https://taskdesk.dev/docs/passwords.html): Taskdesk's own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager. (Markdown: https://taskdesk.dev/docs/passwords.md)
+- [To-dos](https://taskdesk.dev/docs/todos.html): Your to-dos: a board, groups, reminders on your phone, and an agent that takes over with one click. (Markdown: https://taskdesk.dev/docs/todos.md)
+- [Care: self-repair and updates](https://taskdesk.dev/docs/care.html): How Taskdesk keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project. (Markdown: https://taskdesk.dev/docs/care.md)
+- [Connectors](https://taskdesk.dev/docs/connectors.html): Find and add MCP connectors with your own keys or logins: tested recipes, vendor servers, several accounts per service. (Markdown: https://taskdesk.dev/docs/connectors.md)
+- [Contributing](https://taskdesk.dev/docs/contributing.html): Report bugs and ideas (with your agent if you like), develop locally and open pull requests. (Markdown: https://taskdesk.dev/docs/contributing.md)
+- [Support](https://taskdesk.dev/docs/support.html): Where to ask for setup help, report bugs, suggest ideas and report security problems. (Markdown: https://taskdesk.dev/docs/support.md)
+- [iPhone and iPad app](https://taskdesk.dev/docs/iphone.html): Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems. (Markdown: https://taskdesk.dev/docs/iphone.md)
+- [Android app](https://taskdesk.dev/docs/android.html): How the native Android app pairs over the Taskdesk network, gets push through FCM or the push relay, and how to build it yourself. (Markdown: https://taskdesk.dev/docs/android.md)
+- [Website logins for agents](https://taskdesk.dev/docs/logins.html): How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model. (Markdown: https://taskdesk.dev/docs/logins.md)
+- [Your own GitHub App](https://taskdesk.dev/docs/github-app.html): How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production. (Markdown: https://taskdesk.dev/docs/github-app.md)
+- [Secrets](https://taskdesk.dev/docs/secrets.html): Where API keys, tokens and bot tokens live: the same vaults as your passwords, on your own server, with levels for what agents may use. (Markdown: https://taskdesk.dev/docs/secrets.md)
 
 ## For AI Agents
 

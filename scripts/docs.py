@@ -123,6 +123,7 @@ def page(title, desc, path, body, current='', date=None, canon=None):
     d = html.escape(desc, quote=True)
     data = ld(title, desc, canon or path, date) if date and not canon else ''
     robots = '<meta name="robots" content="noindex">\n' if canon else ''
+    md_alt = f'\n<link rel="alternate" type="text/markdown" href="{SITE}/{path[:-5]}.md">' if not canon and path.endswith('.html') else ''
     shell = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -130,7 +131,7 @@ def page(title, desc, path, body, current='', date=None, canon=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t} | Taskdesk docs</title>
 <meta name="description" content="{d}">
-{robots}<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">{md_alt}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="{t}">
@@ -152,7 +153,7 @@ def page(title, desc, path, body, current='', date=None, canon=None):
 <body>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt=""><span>Taskdesk</span></a>
+    <a class="logo" href="../" aria-label="Taskdesk home"><img src="../icon.png" alt="Taskdesk logo"><span>Taskdesk</span></a>
     <nav aria-label="Main">
       <a href="../bots.html">Bots</a>
       <a href="../mobile.html">Mobile Apps</a>
@@ -317,8 +318,9 @@ def main():
     llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in PAGES]
     llms += ['', '## Compare', '']
     llms += [f'- [{t}]({SITE}/{p}): {d}' for p, t, d in COMPARE]
-    llms += ['', '## Docs', '']
-    llms += [f'- [{e["title"]}]({SITE}/docs/{e["slug"]}.md): {e["desc"]}' for e in entries]
+    llms += ['', '## Docs', '',
+             f'- [Taskdesk Documentation]({SITE}/docs/): How to install, run and use Taskdesk.']
+    llms += [f'- [{e["title"]}]({SITE}/docs/{e["slug"]}.html): {e["desc"]} (Markdown: {SITE}/docs/{e["slug"]}.md)' for e in entries]
     llms += ['', '## For AI Agents', '',
              f'- [Agent Skills Discovery]({SITE}/.well-known/agent-skills/index.json): RFC 0.2.0 skill index for self-hosting and setting up Taskdesk Bots',
              f'- [API Catalog]({SITE}/.well-known/api-catalog): RFC 9727 linkset of Taskdesk agent endpoints and feeds',

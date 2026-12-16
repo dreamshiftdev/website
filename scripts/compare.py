@@ -308,6 +308,7 @@ FOOTER = up(tpl[tpl.index('<footer'):])
 
 def page(path, title, desc, body, jsonld=None):
     url = f'{SITE}/{path}'
+    md_url = f'{SITE}/{path}index.md' if path.endswith('/') else f'{SITE}/{path[:-5]}.md'
     t, d = html.escape(title), html.escape(desc, quote=True)
     ld = ''.join(f'<script type="application/ld+json">\n{json.dumps(x, indent=1)}\n</script>\n' for x in (jsonld or []))
     return f'''<!doctype html>
@@ -318,6 +319,7 @@ def page(path, title, desc, body, jsonld=None):
 <title>{t} | Taskdesk</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="text/markdown" href="{md_url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Taskdesk">
 <meta property="og:title" content="{t}">
@@ -465,9 +467,39 @@ def main():
 {items}
     </ul>
     <p class="doc-meta">Checked {CHECKED}. Each page lists its sources. Something wrong or out of date? <a href="{REPO}/issues">Open an issue</a>.</p>'''
-    (out / 'index.html').write_text(page('compare/', 'Compare Taskdesk',
-        'Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus and Conductor: where each '
-        'runs, models, pricing, self-hosting. With sources.', hub))
+    hub_desc = ('Taskdesk compared with Devin, Codex cloud, Claude Code on the web, Cursor, Manus and Conductor: where each '
+                'runs, models, pricing, self-hosting. With sources.')
+    hub_ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CollectionPage',
+                'name': 'Compare Taskdesk',
+                'url': f'{SITE}/compare/',
+                'description': hub_desc,
+                'mainEntity': {
+                    '@type': 'ItemList',
+                    'itemListElement': [
+                        {
+                            '@type': 'ListItem',
+                            'position': i + 1,
+                            'name': f'Taskdesk vs {p["name"]}',
+                            'url': f'{SITE}/compare/taskdesk-vs-{p["slug"]}.html',
+                        }
+                        for i, p in enumerate(PRODUCTS)
+                    ],
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
+                    {'@type': 'ListItem', 'position': 2, 'name': 'Compare', 'item': f'{SITE}/compare/'},
+                ],
+            },
+        ],
+    }
+    (out / 'index.html').write_text(page('compare/', 'Compare Taskdesk', hub_desc, hub, [hub_ld]))
     print(f'{len(PRODUCTS)} comparison pages')
 
 
