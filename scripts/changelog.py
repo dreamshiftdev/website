@@ -30,6 +30,22 @@ except Exception:  # no tz database: UTC
     US = datetime.timezone.utc
 report = []
 
+# Announcements that are not releases: listed between the releases by date, and in the feed under their own id.
+NEWS = [
+    dict(id='dreamshift', title='Taskdesk is now Dreamshift',
+         date=datetime.datetime(2026, 12, 18, 9, 0, tzinfo=datetime.timezone.utc),
+         notes='<p>Taskdesk has a new name: Dreamshift. It is the same product, made by the same team and the same company.</p>\n'
+               '<ul>\n'
+               '<li>taskdesk.dev redirects to dreamshift.dev.</li>\n'
+               '<li>The apps update themselves and keep all your data and settings.</li>\n'
+               '<li>The <code>taskdesk</code> command keeps working until June 30, 2027, next to the new <code>dreamshift</code> command.</li>\n'
+               '<li><code>TASKDESK_*</code> environment variables keep working; <code>DREAMSHIFT_*</code> ones are added.</li>\n'
+               '<li><code>taskdesk://</code> links keep working.</li>\n'
+               '<li>Mail to @taskdesk.dev addresses still arrives.</li>\n'
+               '<li>The GitHub organization moves from taskdeskdev to dreamshiftdev next week. Old GitHub links redirect.</li>\n'
+               '</ul>'),
+]
+
 
 # ---- fetch ---------------------------------------------------------------------------------------------------------
 
@@ -439,6 +455,12 @@ def relink(fragment):
 
 
 def entry_html(e):
+    if e.get('news'):
+        return f'''    <section class="cl-entry" id="{html.escape(e["id"])}">
+    <h2><a href="#{html.escape(e["id"])}">{html.escape(e["title"])}</a> <span class="cl-beta">News</span></h2>
+    <p class="cl-date"><time datetime="{e["date"]:%Y-%m-%d}">{us_date(e["date"])}</time></p>
+{e["notes"]}
+    </section>'''
     badge = ' <span class="cl-beta">Beta</span>' if e['beta'] else ' <span class="cl-beta cl-stable">Stable</span>'
     notes = e['notes'] or '<p>No release notes.</p>'
     builds = ''
@@ -516,6 +538,15 @@ def feed(entries):
         return format_datetime(d.astimezone(datetime.timezone.utc), usegmt=True)
     items = []
     for e in entries:
+        if e.get('news'):
+            items.append(f'''  <item>
+    <title>{html.escape(e["title"])}</title>
+    <link>{SITE}/changelog/#{html.escape(e["id"])}</link>
+    <guid isPermaLink="false">news@{html.escape(e["id"])}</guid>
+    <pubDate>{rfc(e["date"])}</pubDate>
+    <description>{html.escape(e["notes"])}</description>
+  </item>''')
+            continue
         t = f'Dreamshift {e["version"]}' + (' (beta)' if e['beta'] else ' (stable)')
         items.append(f'''  <item>
     <title>{html.escape(t)}</title>
@@ -545,6 +576,7 @@ def main():
     if '--out' in sys.argv:
         out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1])
     entries = build(fetch())
+    entries = sorted(entries + [dict(n, news=True) for n in NEWS], key=lambda e: e['date'], reverse=True)
     d = out / 'changelog'
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(page(entries))

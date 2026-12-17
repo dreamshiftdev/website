@@ -6,7 +6,23 @@
   <atom:link href="https://dreamshift.dev/changelog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>What changed in each Dreamshift release, newest first.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 11 Dec 2026 10:39:08 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Taskdesk is now Dreamshift</title>
+    <link>https://dreamshift.dev/changelog/#dreamshift</link>
+    <guid isPermaLink="false">news@dreamshift</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+    <description>&lt;p&gt;Taskdesk has a new name: Dreamshift. It is the same product, made by the same team and the same company.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;taskdesk.dev redirects to dreamshift.dev.&lt;/li&gt;
+&lt;li&gt;The apps update themselves and keep all your data and settings.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;taskdesk&lt;/code&gt; command keeps working until June 30, 2027, next to the new &lt;code&gt;dreamshift&lt;/code&gt; command.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;TASKDESK_*&lt;/code&gt; environment variables keep working; &lt;code&gt;DREAMSHIFT_*&lt;/code&gt; ones are added.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;taskdesk://&lt;/code&gt; links keep working.&lt;/li&gt;
+&lt;li&gt;Mail to @taskdesk.dev addresses still arrives.&lt;/li&gt;
+&lt;li&gt;The GitHub organization moves from taskdeskdev to dreamshiftdev next week. Old GitHub links redirect.&lt;/li&gt;
+&lt;/ul&gt;</description>
+  </item>
   <item>
     <title>Dreamshift 0.4.0 (stable)</title>
     <link>https://dreamshift.dev/changelog/#v0.4.0</link>
