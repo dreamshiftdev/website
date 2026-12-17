@@ -1,15 +1,15 @@
 ---
-title: Bot Templates — Ready-Made Standing Agents | Taskdesk
-source: https://taskdesk.dev/bots/templates/
+title: Bot Templates — Ready-Made Standing Agents | Dreamshift
+source: https://dreamshift.dev/bots/templates/
 ---
 
-> Ready-made Taskdesk Bots: each one is a bot.md you can read, copy and change, with its schedule, its level and what it reports.
+> Ready-made Dreamshift Bots: each one is a bot.md you can read, copy and change, with its schedule, its level and what it reports.
 
 Bot templates
 
 # Bot templates: copy the bot.md, change a few lines.
 
-Each template is a standing job: its bot.md, when it wakes up, how much it does alone and what it tells you. Hire it in Taskdesk as it is, or change it until it fits.
+Each template is a standing job: its bot.md, when it wakes up, how much it does alone and what it tells you. Hire it in Dreamshift as it is, or change it until it fits.
 
 Templates
 
@@ -59,7 +59,7 @@ Inbox at zero by nine
 Does alone Sort and label, draft replies in your voice, archive the noise Asks you Anything sent in your name
 Level 1 3 times a day Coming soon
 
-A template is a starting point. In Taskdesk you can also hire a Bot from a single sentence: it drafts its own bot.md and asks you to confirm.
+A template is a starting point. In Dreamshift you can also hire a Bot from a single sentence: it drafts its own bot.md and asks you to confirm.
 
 What is in a template
 

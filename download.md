@@ -1,11 +1,11 @@
 ---
-title: Download Taskdesk — macOS, Windows, Linux, iPhone & Android
-source: https://taskdesk.dev/download.html
+title: Download Dreamshift — macOS, Windows, Linux, iPhone & Android
+source: https://dreamshift.dev/download.html
 ---
 
-> Download Taskdesk for macOS, Windows, Linux, iPhone and Android, or install the open-source server on Ubuntu. Stable or beta.
+> Download Dreamshift for macOS, Windows, Linux, iPhone and Android, or install the open-source server on Ubuntu. Stable or beta.
 
-# Get Taskdesk.
+# Get Dreamshift.
 
 An app on your computer and your phone. Agents run on a server.
 
@@ -37,7 +37,7 @@ Download on TestFlight Beta
 
 Coming soon
 
-The phone app pairs with your Taskdesk. More about the apps
+The phone app pairs with your Dreamshift. More about the apps
 
 ## Server
 
@@ -46,7 +46,7 @@ Runs your agents around the clock.
 Copy
 On a fresh Ubuntu server, as root or with sudo.
 
-Ideally you have a server. Agents keep working when your laptop is closed, and your computer and phone are two ways into the same Taskdesk. No server yet? The setup guide gets you one in a few minutes.
+Ideally you have a server. Agents keep working when your laptop is closed, and your computer and phone are two ways into the same Dreamshift. No server yet? The setup guide gets you one in a few minutes.
 
 Setup guide
 

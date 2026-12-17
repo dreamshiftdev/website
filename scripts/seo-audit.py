@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEO and AEO audit of taskdesk.dev static output (stdlib only). Exits 1 on any problem.
+"""SEO and AEO audit of dreamshift.dev static output (stdlib only). Exits 1 on any problem.
 
 Run: python3 scripts/seo-audit.py
 """
@@ -11,7 +11,7 @@ from collections import defaultdict
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://taskdesk.dev"
+SITE = "https://dreamshift.dev"
 SKIP_FILES = {"404.html", "deploy.html", "careers-working-student.html"}
 
 

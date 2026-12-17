@@ -17,43 +17,43 @@ import json
 import pathlib
 import re
 
-SITE = "https://taskdesk.dev"
+SITE = "https://dreamshift.dev"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WK = ROOT / ".well-known"
 
 SELF_HOST_SKILL = """---
 name: taskdesk-self-host
-description: Install and configure Taskdesk, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac and pair desktop/mobile apps.
+description: Install and configure Dreamshift, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac and pair desktop/mobile apps.
 ---
 
-# Self-Host Taskdesk
+# Self-Host Dreamshift
 
-Help the user install Taskdesk on their own Ubuntu 24.04 Linux server (Hetzner, DigitalOcean, Vultr, AWS, GCP, Linode, or bare metal) or macOS machine.
+Help the user install Dreamshift on their own Ubuntu 24.04 Linux server (Hetzner, DigitalOcean, Vultr, AWS, GCP, Linode, or bare metal) or macOS machine.
 
 ## Prerequisites
 - Ubuntu 24.04 server (recommended: 4 vCPU, 8 GB RAM; minimum: 2 vCPU, 4 GB RAM) OR macOS machine.
 - At least one AI model subscription or API key: Claude Code (Claude Pro/Max or Anthropic API), OpenAI Codex (ChatGPT Plus/Pro or OpenAI API), Google Antigravity, OpenRouter, or local Ollama/LM Studio.
 
 ## Steps
-1. Guide the user to https://taskdesk.dev/get-started.html or https://taskdesk.dev/docs/self-host.md.
-2. The Taskdesk desktop app generates a cloud-init user-data script or one-line Ubuntu installer that sets up the Taskdesk network, a private network for your devices (no Tailscale account or VPN app required; the web UI is never public).
-3. Once installed, Taskdesk prints a one-time pairing code so the desktop, iPhone (App Store), and Android apps join the private server.
-4. Connect model accounts in Settings > Accounts, optional password vaults (Taskdesk vault, 1Password, Bitwarden, KeePassXC) in Settings > Passwords, and MCP connectors in Settings > Connectors.
+1. Guide the user to https://dreamshift.dev/get-started.html or https://dreamshift.dev/docs/self-host.md.
+2. The Dreamshift desktop app generates a cloud-init user-data script or one-line Ubuntu installer that sets up the Dreamshift network, a private network for your devices (no Tailscale account or VPN app required; the web UI is never public).
+3. Once installed, Dreamshift prints a one-time pairing code so the desktop, iPhone (App Store), and Android apps join the private server.
+4. Connect model accounts in Settings > Accounts, optional password vaults (Dreamshift vault, 1Password, Bitwarden, KeePassXC) in Settings > Passwords, and MCP connectors in Settings > Connectors.
 
 ## Reference docs
-- Full self-host docs: https://taskdesk.dev/docs/self-host.md
-- Security model: https://taskdesk.dev/docs/security-model.md
-- Downloads: https://taskdesk.dev/download.html
+- Full self-host docs: https://dreamshift.dev/docs/self-host.md
+- Security model: https://dreamshift.dev/docs/security-model.md
+- Downloads: https://dreamshift.dev/download.html
 """
 
 BOT_SETUP_SKILL = """---
 name: taskdesk-bot-setup
-description: Set up a standing Taskdesk Bot with bot.md, a cron schedule, a zero-cost shell gate (gate.sh), and a scoped autonomy level (0 watch to 3 deploy).
+description: Set up a standing Dreamshift Bot with bot.md, a cron schedule, a zero-cost shell gate (gate.sh), and a scoped autonomy level (0 watch to 3 deploy).
 ---
 
-# Hire a Standing Taskdesk Bot
+# Hire a Standing Dreamshift Bot
 
-Help the user create a standing background Bot in Taskdesk from a template or a one-sentence description.
+Help the user create a standing background Bot in Dreamshift from a template or a one-sentence description.
 
 ## Core components
 1. `bot.md`: Plain-text job description defining Job, Where things are, Each wake-up, Level, Never, and How I report.
@@ -65,19 +65,19 @@ Help the user create a standing background Bot in Taskdesk from a template or a 
    - Level 3 (Deploy): full release/deploy within explicit guardrails.
 
 ## Ready-to-copy templates
-- Bot templates gallery: https://taskdesk.dev/bots/templates/
-- Security & Updates: https://taskdesk.dev/bots/templates/security-updates.html
-- Production Bug Fixer: https://taskdesk.dev/bots/templates/production-bug-fixer.html
+- Bot templates gallery: https://dreamshift.dev/bots/templates/
+- Security & Updates: https://dreamshift.dev/bots/templates/security-updates.html
+- Production Bug Fixer: https://dreamshift.dev/bots/templates/production-bug-fixer.html
 """
 
 
 def write_well_known():
     skills = [
         ("taskdesk-self-host",
-         "Install and configure Taskdesk, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac.",
+         "Install and configure Dreamshift, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac.",
          SELF_HOST_SKILL),
         ("taskdesk-bot-setup",
-         "Set up a standing Taskdesk Bot with bot.md, a cron schedule, a zero-cost shell gate, and a scoped autonomy level.",
+         "Set up a standing Dreamshift Bot with bot.md, a cron schedule, a zero-cost shell gate, and a scoped autonomy level.",
          BOT_SETUP_SKILL),
     ]
     entries = []
@@ -100,17 +100,17 @@ def write_well_known():
             {
                 "anchor": f"{SITE}/",
                 "describedby": [
-                    {"href": f"{SITE}/llms.txt", "type": "text/plain", "title": "Taskdesk index for AI agents"},
-                    {"href": f"{SITE}/llms-full.txt", "type": "text/plain", "title": "Taskdesk full documentation for AI agents"},
+                    {"href": f"{SITE}/llms.txt", "type": "text/plain", "title": "Dreamshift index for AI agents"},
+                    {"href": f"{SITE}/llms-full.txt", "type": "text/plain", "title": "Dreamshift full documentation for AI agents"},
                 ],
                 "service-doc": [
-                    {"href": f"{SITE}/docs/", "type": "text/html", "title": "Taskdesk Documentation"},
-                    {"href": f"{SITE}/faq.html", "type": "text/html", "title": "Taskdesk FAQ"},
+                    {"href": f"{SITE}/docs/", "type": "text/html", "title": "Dreamshift Documentation"},
+                    {"href": f"{SITE}/faq.html", "type": "text/html", "title": "Dreamshift FAQ"},
                 ],
             },
             {
                 "anchor": f"{SITE}/changelog/",
-                "alternate": [{"href": f"{SITE}/changelog/feed.xml", "type": "application/rss+xml", "title": "Taskdesk Releases RSS"}],
+                "alternate": [{"href": f"{SITE}/changelog/feed.xml", "type": "application/rss+xml", "title": "Dreamshift Releases RSS"}],
             },
         ]
     }
@@ -131,7 +131,7 @@ def html_to_simple_md(raw_html, url):
     chunk = re.sub(r"<p[^>]*>(.*?)</p>", lambda x: strip_tags(x.group(1)) + "\n\n", chunk, flags=re.S | re.I)
     text = strip_tags(chunk, preserve_newlines=True)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    title = strip_tags((re.findall(r"<title>(.*?)</title>", raw_html, re.S | re.I) or ["Taskdesk"])[0])
+    title = strip_tags((re.findall(r"<title>(.*?)</title>", raw_html, re.S | re.I) or ["Dreamshift"])[0])
     m_desc = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=(["\'])(.*?)\1', raw_html, re.I | re.S)
     desc = html.unescape(m_desc.group(2)) if m_desc else ""
     header = f"---\ntitle: {title}\nsource: {url}\n---\n\n"

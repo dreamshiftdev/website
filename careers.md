@@ -1,15 +1,15 @@
 ---
-title: Careers — Open Remote Roles | Taskdesk
-source: https://taskdesk.dev/careers.html
+title: Careers — Open Remote Roles | Dreamshift
+source: https://dreamshift.dev/careers.html
 ---
 
-> Work on Taskdesk, the open-source desk where AI gets work done. Three open roles, fully remote from the US or anywhere, as an employee with a pay range on every role.
+> Work on Dreamshift, the open-source desk where AI gets work done. Three open roles, fully remote from the US or anywhere, as an employee with a pay range on every role.
 
 Careers
 
 # Help build where AI gets work done. From anywhere, as an employee.
 
-Taskdesk runs Claude Code, Codex and other agents on your own server, with your logins and tools, and brings you only what needs you. It is open source, and we run our own company on it. We are a small team, and we are hiring three people.
+Dreamshift runs Claude Code, Codex and other agents on your own server, with your logins and tools, and brings you only what needs you. It is open source, and we run our own company on it. We are a small team, and we are hiring three people.
 
 See open roles Read the code
 
@@ -41,7 +41,7 @@ View role
 
 ### Open Source Developer Advocate Community · part-time
 
-Make Taskdesk easy to start with and pleasant to contribute to.
+Make Dreamshift easy to start with and pleasant to contribute to.
 
 Hours 15 to 20 a week Pay $38 to $54 an hour
 View role
@@ -68,7 +68,7 @@ How we work
 
 ### We use it every day
 
-Taskdesk runs our own work: Bots ship our releases, review pull requests and sort our inbox. You feel every rough edge first, and you fix it.
+Dreamshift runs our own work: Bots ship our releases, review pull requests and sort our inbox. You feel every rough edge first, and you fix it.
 
 ### Agents write the first draft
 
@@ -116,13 +116,13 @@ How we hire
 
 ## Four steps. An answer for everyone.
 
-- 01 ### Apply Email your CV to hiring@taskdesk.dev . Name the role in the subject. Tell us about something you’ve already built. A short description or a link to existing work is enough. 5 minutes
+- 01 ### Apply Email your CV to hiring@dreamshift.dev . Name the role in the subject. Tell us about something you’ve already built. A short description or a link to existing work is enough. 5 minutes
 
 - 02 ### We read it A person reads every application. You hear back from us either way. Within 4 weeks
 
 - 03 ### A call We talk about your work and ours. Bring your questions.
 
-- 04 ### Real work A conversation about real problems: one from Taskdesk, or one you solved before. Then we decide.
+- 04 ### Real work A conversation about real problems: one from Dreamshift, or one you solved before. Then we decide.
 
 Questions
 
@@ -145,4 +145,4 @@ Do you hire freelancers? No. Everyone on the team is an employee.
 Send your CV and tell us about work you’ve already done. We answer everyone.
 
 Apply by email See open roles
-hiring@taskdesk.dev
+hiring@dreamshift.dev

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Security: what Taskdesk protects, and what it does not | Taskdesk</title>
-<meta name="description" content="Your agents act as you. How Taskdesk keeps that safe: no telemetry, a private server, secrets typed by Taskdesk and never seen by the agent.">
+<title>Security: what Dreamshift protects, and what it does not | Dreamshift</title>
+<meta name="description" content="Your agents act as you. How Dreamshift keeps that safe: no telemetry, a private server, secrets typed by Dreamshift and never seen by the agent.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Taskdesk">
-<meta property="og:title" content="Security: what Taskdesk protects, and what it does not">
-<meta property="og:description" content="Your agents act as you. How Taskdesk keeps that safe: no telemetry, a private server, secrets typed by Taskdesk and never seen by the agent.">
-<meta property="og:url" content="https://taskdesk.dev/security.html">
-<meta property="og:image" content="https://taskdesk.dev/og/security.png">
+<meta property="og:site_name" content="Dreamshift">
+<meta property="og:title" content="Security: what Dreamshift protects, and what it does not">
+<meta property="og:description" content="Your agents act as you. How Dreamshift keeps that safe: no telemetry, a private server, secrets typed by Dreamshift and never seen by the agent.">
+<meta property="og:url" content="https://dreamshift.dev/security.html">
+<meta property="og:image" content="https://dreamshift.dev/og/security.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@taskdeskapp">
-<link rel="canonical" href="https://taskdesk.dev/security.html">
-<link rel="alternate" type="text/markdown" href="https://taskdesk.dev/security.md">
+<link rel="canonical" href="https://dreamshift.dev/security.html">
+<link rel="alternate" type="text/markdown" href="https://dreamshift.dev/security.md">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -29,8 +29,8 @@
  "@graph": [
   {
    "@type": "WebPage",
-   "name": "Taskdesk Security Model",
-   "url": "https://taskdesk.dev/security.html",
+   "name": "Dreamshift Security Model",
+   "url": "https://dreamshift.dev/security.html",
    "description": "Self-hosted security model: one Linux user per person, connector gateway for logins and 2FA, private mesh network, and zero telemetry."
   },
   {
@@ -40,13 +40,13 @@
      "@type": "ListItem",
      "position": 1,
      "name": "Home",
-     "item": "https://taskdesk.dev/"
+     "item": "https://dreamshift.dev/"
     },
     {
      "@type": "ListItem",
      "position": 2,
      "name": "Security",
-     "item": "https://taskdesk.dev/security.html"
+     "item": "https://dreamshift.dev/security.html"
     }
    ]
   }
@@ -57,7 +57,7 @@
 <body>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="Taskdesk home"><img src="icon.png" alt="Taskdesk logo"><span>Taskdesk</span></a>
+    <a class="logo" href="./" aria-label="Dreamshift home"><img src="icon.png" alt="Dreamshift logo"><span>Dreamshift</span></a>
     <nav aria-label="Main">
       <a href="bots.html">Bots</a>
       <a href="mobile.html">Mobile Apps</a>
@@ -65,7 +65,7 @@
       <a href="get-started.html">Setup guide</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Taskdesk on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="get-started.html">Get started</a>
   </div>
 </header>
@@ -73,11 +73,11 @@
   <section class="phero dk">
     <div class="wrap">
       <span class="kick"><i></i>Security</span>
-      <h1>Your agents act as you. <span>Here is how Taskdesk keeps that safe.</span></h1>
+      <h1>Your agents act as you. <span>Here is how Dreamshift keeps that safe.</span></h1>
       <ul class="sx-facts">
         <li>Runs on your own machine</li>
         <li>No telemetry, no analytics</li>
-        <li>No Taskdesk cloud in between</li>
+        <li>No Dreamshift cloud in between</li>
         <li>Open source, MIT</li>
       </ul>
     </div>
@@ -91,7 +91,7 @@
         <div class="ic" aria-hidden="true">!</div>
         <div>
           <h3>Agents run with full access</h3>
-          <p>They read and change files and run commands without asking. A web page or an email can try to trick them. Taskdesk keeps your secrets away from them, but it cannot stop an agent from misusing what it can reach.</p>
+          <p>They read and change files and run commands without asking. A web page or an email can try to trick them. Dreamshift keeps your secrets away from them, but it cannot stop an agent from misusing what it can reach.</p>
           <p class="sx-tip">Start with accounts you can afford to lose.</p>
         </div>
       </div>
@@ -101,7 +101,7 @@
   <section class="sec dk">
     <div class="wrap">
       <div class="kicker">Secrets</div>
-      <h2 class="h2x">Taskdesk types the secret, the agent never sees it</h2>
+      <h2 class="h2x">Dreamshift types the secret, the agent never sees it</h2>
       <div class="flowd">
         <div class="fn">
           <div class="lbl">1 · The agent</div>
@@ -118,7 +118,7 @@
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div class="fn">
-          <div class="lbl">3 · Taskdesk</div>
+          <div class="lbl">3 · Dreamshift</div>
           <h3>Types it into the page</h3>
           <p>Only on the item's own site, checked right before it types.</p>
           <div class="say">Signed in <em>· secret not in the chat</em></div>
@@ -130,7 +130,7 @@
         <div><b>Cards</b><span>One approval, one payment</span></div>
         <div><b>Passkeys</b><span>Stay on your phone</span></div>
       </div>
-      <p class="sx-note">Works with Taskdesk's own vaults, 1Password, Bitwarden and KeePass.</p>
+      <p class="sx-note">Works with Dreamshift's own vaults, 1Password, Bitwarden and KeePass.</p>
     </div>
   </section>
 
@@ -148,7 +148,7 @@
         <summary>Ports and the app on your computer</summary>
         <ul>
           <li>Public on the server: SSH (22/tcp) and the private network's own ports (443/tcp, 3478/udp, 41642/udp). Never the app.</li>
-          <li>The network runs on your server (WireGuard, coordinated by Headscale). No Taskdesk service or account sits in between.</li>
+          <li>The network runs on your server (WireGuard, coordinated by Headscale). No Dreamshift service or account sits in between.</li>
           <li>On your computer, the app listens on 127.0.0.1 only and checks every request, so web pages cannot call it.</li>
         </ul>
       </details>
@@ -199,7 +199,7 @@
             <li>The services your connectors use</li>
             <li>GitHub, for updates</li>
             <li>Push notifications, sealed: the relay sees only &ldquo;A chat needs you&rdquo;</li>
-            <li>Masked bug reports when Taskdesk itself fails</li>
+            <li>Masked bug reports when Dreamshift itself fails</li>
           </ul>
         </div>
         <div class="no">
@@ -207,7 +207,7 @@
           <ul>
             <li>Telemetry or analytics</li>
             <li>Your chats, messages or files</li>
-            <li>Anything through a Taskdesk cloud</li>
+            <li>Anything through a Dreamshift cloud</li>
           </ul>
         </div>
       </div>
@@ -218,7 +218,7 @@
           <li>Never what you or the agent wrote, and no screenshots.</li>
           <li>Keys, emails, phone numbers, IPs, names and host names are masked.</li>
           <li>At most 3 a night, as a public GitHub issue (or privately without a GitHub login).</li>
-          <li>Turn it off: Settings › Care › Report problems in Taskdesk.</li>
+          <li>Turn it off: Settings › Care › Report problems in Dreamshift.</li>
         </ul>
       </details>
       <p class="more"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/security-model.md">The full security model</a></p>
@@ -230,11 +230,11 @@
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="download.html">Downloads</a><a href="docs/">Docs</a><a href="faq.html">FAQ</a><a href="changelog/">Changelog</a><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a><a href="legal.html">Legal notice</a><a href="careers.html">Careers</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Taskdesk on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Taskdesk on X" title="X"><svg aria-hidden="true"><use href="logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Taskdesk on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Taskdesk on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Taskdesk on YouTube" title="YouTube"><svg aria-hidden="true"><use href="logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Taskdesk on Instagram" title="Instagram"><svg aria-hidden="true"><use href="logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Taskdesk on Threads" title="Threads"><svg aria-hidden="true"><use href="logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Taskdesk on TikTok" title="TikTok"><svg aria-hidden="true"><use href="logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Taskdesk on Discord" title="Discord"><svg aria-hidden="true"><use href="logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/taskdeskapp" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="logos.svg#x"/></svg></a><a href="https://bsky.app/profile/taskdesk.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@taskdeskapp" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
-    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Taskdesk and its logo are our trademarks: <a href="brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
+    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>
-  <div class="wm" aria-hidden="true"><span>Taskdesk</span></div>
+  <div class="wm" aria-hidden="true"><span>Dreamshift</span></div>
 </footer>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->

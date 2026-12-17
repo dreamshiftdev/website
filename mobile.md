@@ -1,9 +1,9 @@
 ---
-title: Taskdesk apps for iPhone, Android, Windows, Linux and Mac
-source: https://taskdesk.dev/mobile.html
+title: Dreamshift apps for iPhone, Android, Windows, Linux and Mac
+source: https://dreamshift.dev/mobile.html
 ---
 
-> Answer your agents with one tap, approve with your fingerprint or face, take over the live browser. Taskdesk for iPhone, Android, Windows, Linux and Mac.
+> Answer your agents with one tap, approve with your fingerprint or face, take over the live browser. Dreamshift for iPhone, Android, Windows, Linux and Mac.
 
 Mobile apps
 
@@ -17,7 +17,7 @@ Coming soon
 
 Beta on TestFlight for the newest iPhone builds.
 
-Free and open source. The app talks only to the Taskdesk you pair it with.
+Free and open source. The app talks only to the Dreamshift you pair it with.
 
 Needs you
 
@@ -39,7 +39,7 @@ Approvals
 
 ### Your fingerprint, not your password.
 
-Website logins, payment cards, SMS codes and jobs on your computer each wait for your fingerprint or face. Taskdesk types the secret into the page. The agent never sees it.
+Website logins, payment cards, SMS codes and jobs on your computer each wait for your fingerprint or face. Dreamshift types the secret into the page. The agent never sees it.
 
 Done
 
@@ -55,7 +55,7 @@ Desktop
 
 ## A desktop app with a key for every action
 
-The desktop app shows your Taskdesk in its own window and updates itself.
+The desktop app shows your Dreamshift in its own window and updates itself.
 
 macOS Apple silicon Intel ? Apple menu (top left corner of the screen) › About This Mac Chip Apple M1, M2 … : Apple silicon Processor Intel : Intel
 
@@ -70,7 +70,7 @@ Private by design
 
 ### Only your server
 
-The app talks only to the Taskdesk you pair it with, over your own private network.
+The app talks only to the Dreamshift you pair it with, over your own private network.
 
 ### Encrypted notifications
 

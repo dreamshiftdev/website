@@ -1,7 +1,7 @@
-# The Taskdesk desktop app in one line, on Windows (PowerShell; the download page shows it):
+# The Dreamshift (formerly Taskdesk) desktop app in one line, on Windows (PowerShell; the download page shows it):
 #
-#   irm https://taskdesk.dev/app.ps1 | iex
-#   $env:TASKDESK_CHANNEL='beta'; irm https://taskdesk.dev/app.ps1 | iex
+#   irm https://dreamshift.dev/app.ps1 | iex
+#   $env:TASKDESK_CHANNEL='beta'; irm https://dreamshift.dev/app.ps1 | iex
 #
 # Downloads TaskdeskSetup.exe (stable: the release `desktop`; beta: the build the pointer release `desktop-beta`
 # names) and runs it; the installer puts Taskdesk in your user folder and opens it. Safe to run again: it updates.

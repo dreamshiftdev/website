@@ -1,13 +1,13 @@
 #!/bin/sh
-# The Taskdesk desktop app in one line, on macOS or Linux (the download page shows it):
+# The Dreamshift (formerly Taskdesk) desktop app in one line, on macOS or Linux (the download page shows it):
 #
-#   curl -fsSL https://taskdesk.dev/app.sh | sh
-#   curl -fsSL https://taskdesk.dev/app.sh | TASKDESK_CHANNEL=beta sh
+#   curl -fsSL https://dreamshift.dev/app.sh | sh
+#   curl -fsSL https://dreamshift.dev/app.sh | TASKDESK_CHANNEL=beta sh
 #
 # macOS: Taskdesk.dmg into /Applications, then opens it. Linux: the .deb with apt or the .rpm with dnf (both ask for
 # your password through sudo), else the AppImage into ~/Applications (it updates itself). Stable files come from the
 # release `desktop`; beta from the build the pointer release `desktop-beta` names. Safe to run again: it updates.
-# The server install is another script: https://taskdesk.dev/install.sh
+# The server install is another script: https://dreamshift.dev/install.sh
 set -eu
 
 repo=https://github.com/taskdeskdev/taskdesk/releases
@@ -68,5 +68,5 @@ case $(uname -s) in
       nohup "$HOME/Applications/Taskdesk.AppImage" >/dev/null 2>&1 &
     fi
     ;;
-  *) die "this script is for macOS and Linux; on Windows: irm https://taskdesk.dev/app.ps1 | iex" ;;
+  *) die "this script is for macOS and Linux; on Windows: irm https://dreamshift.dev/app.ps1 | iex" ;;
 esac

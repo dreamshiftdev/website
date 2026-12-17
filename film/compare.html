@@ -71,7 +71,7 @@
 </style>
 <script>
 // Film v5 · the comparison after the drop. Local time 0 = the drop.
-const D = 8.8; // the site's cut: both sides from the start, Taskdesk done early, the verdict sooner (the film keeps 17.5 s)
+const D = 8.8; // the site's cut: both sides from the start, Dreamshift done early, the verdict sooner (the film keeps 17.5 s)
 window.TASK = 'Cancel unused subscriptions';
 const R0 = 0;            // both panes from the start
 const L_END = 7.4;      // the left side stops asking here (still stuck)
@@ -83,7 +83,7 @@ function half(side) {
   const inner = el(sh, null); css(inner, { position: 'absolute', inset: '0', padding: '64px 64px 0' });
   const lab = el(inner, 'lab', side === 'l'
     ? `<span class="dot amb" style="width:12px;height:12px"></span>Your AI, today<span class="sp"></span><span class="clk"></span>`
-    : `<img src="../icon.png" alt=""><span class="wmk" style="color:#fafaf8">Taskdesk</span><span class="sp"></span><span class="clk"></span>`);
+    : `<img src="../icon.png" alt=""><span class="wmk" style="color:#fafaf8">Dreamshift</span><span class="sp"></span><span class="clk"></span>`);
   el(inner, 'task', TASK);
   const st = el(inner, 'st');
   const bar = el(inner, 'bar', '<i></i>');
@@ -113,7 +113,7 @@ const SEQ = [
   ['perm', '1', 0], ['signin', 'types the password', 0], ['otp', '482 913', 0], ['offer', 'cancel anyway', 0],
   ['cont', 'continue', 1], ['denied', 'ok, I\'ll do it myself', 1], ['otp', '771 042', 1], ['sure', 'yes', 1],
   ['ctx', 'continue', 2], ['cont', 'yes, continue', 2], ['refuse', 'pls just do it', 2], ['check', 'refresh', 2], ['perm', '2', 2], ['cont', 'continue', 2], ['otp', '…', 2], ['cont', 'continue', 2]];
-// Alone: slow, readable hits (each one lands). Once Taskdesk runs beside it, they keep coming, quicker.
+// Alone: slow, readable hits (each one lands). Once Dreamshift runs beside it, they keep coming, quicker.
 const WALLS = []; { let t = 0.3, d = 1.6, i = 0; while (i < 4) { const s = SEQ[i % SEQ.length]; WALLS.push({ t, d: d * 0.9, kind: s[0], rep: s[1], row: Math.min(2, s[2]), i }); t += d; i++; } } // 4 hits at a slow, even pace
 const ROW_DONE_L = [WALLS[1].t + WALLS[1].d, WALLS[3].t + WALLS[3].d, 99];
 const ATT_TOTAL = 112 * 60;
@@ -182,7 +182,7 @@ const right = t => {
 };
 const fadeAll = el(stage, 'abs'); css(fadeAll, { inset: '0', background: '#141210', pointerEvents: 'none' });
 function render(t) {
-  // left alone and centered first, then it moves over and Taskdesk slides in beside it
+  // left alone and centered first, then it moves over and Dreamshift slides in beside it
   const m = eio(P(t, R0 - 0.9, R0 - 0.1));
   css(L.h, { transform: `translateX(${lerp(480, 0, m)}px)` });
   css(Rt.h, { opacity: m, transform: `translateX(${lerp(260, 0, eo(m))}px)` });

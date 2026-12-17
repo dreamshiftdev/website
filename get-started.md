@@ -1,6 +1,6 @@
 ---
-title: Get started with Taskdesk: the app, your server, your model | Taskdesk
-source: https://taskdesk.dev/get-started.html
+title: Get started with Dreamshift: the app, your server, your model | Dreamshift
+source: https://dreamshift.dev/get-started.html
 ---
 
 > Download the app, set up your own server from it, connect your model. About 15 minutes.
@@ -15,7 +15,7 @@ Get started
 
 - 3 Connect your model
 
-Free and open source, MIT · No Taskdesk account · Your data stays with you
+Free and open source, MIT · No Dreamshift account · Your data stays with you
 
 1 Download the app
 
@@ -50,7 +50,7 @@ UpCloud
 Lightsail
 Other
 
-- ### Wait about 10 minutes The app shows each step live and joins your computer when the server is ready. You are its admin. For your phone: once your computer is in, open Settings › Taskdesk network › Add a phone there and scan that code with the phone app.
+- ### Wait about 10 minutes The app shows each step live and joins your computer when the server is ready. You are its admin. For your phone: once your computer is in, open Settings › Dreamshift network › Add a phone there and scan that code with the phone app.
 
 DigitalOcean × - Image Ubuntu 24.04 , size s-4vcpu-8gb
 - Advanced options › Add initialization scripts : paste the setup
@@ -113,15 +113,15 @@ Another provider × - Pick Ubuntu 24.04 with 4 vCPU and 8 GB RAM
 - A firewall in front of the machine: Open 22/tcp, 443/tcp, 3478/udp and 41642/udp.
 
 You already have a server
-On a fresh Ubuntu 24.04 machine, run this over SSH. It ends with a join code for the desktop app on your computer. Your phone gets its own code there afterwards: Settings › Taskdesk network › Add a phone.
+On a fresh Ubuntu 24.04 machine, run this over SSH. It ends with a join code for the desktop app on your computer. Your phone gets its own code there afterwards: Settings › Dreamshift network › Add a phone.
 
-curl -fsSL https://taskdesk.dev/install.sh | sudo bash Copy
+curl -fsSL https://dreamshift.dev/install.sh | sudo bash Copy
 Read the script first · Every step by hand · Saves you time? Star it on GitHub
 
 Adding more devices later
-In the app: Settings › Places › Taskdesk network. Each join code works for one device for 30 minutes. On the server, sudo taskdesk-join makes a new one.
+In the app: Settings › Places › Dreamshift network. Each join code works for one device for 30 minutes. On the server, sudo taskdesk-join makes a new one.
 
-Taskdesk Cloud Coming soon Rent a server from us and skip this step.
+Dreamshift Cloud Coming soon Rent a server from us and skip this step.
 
 Step 3
 
@@ -183,12 +183,12 @@ Questions
 
 ## Before you start
 
-What does it cost? Taskdesk is free. You pay your cloud provider for the server (about $24 to $48 a month) and your model provider as usual, for example your Claude subscription.
+What does it cost? Dreamshift is free. You pay your cloud provider for the server (about $24 to $48 a month) and your model provider as usual, for example your Claude subscription.
 
 Why a server? Agents work through the night and while your laptop is closed. You answer them from your computer or your phone.
 
-Is the server on the internet? The app and its API are not. The server runs its own private network (WireGuard, coordinated by Headscale on the server), and only devices that joined with a code reach it. No Taskdesk service sits in between. More on security
+Is the server on the internet? The app and its API are not. The server runs its own private network (WireGuard, coordinated by Headscale on the server), and only devices that joined with a code reach it. No Dreamshift service sits in between. More on security
 
-Already on Tailscale? You do not need it: the server brings its own network. A server set up on a tailnet before moves to the Taskdesk network with one command. How
+Already on Tailscale? You do not need it: the server brings its own network. A server set up on a tailnet before moves to the Dreamshift network with one command. How
 
 Can I do it all by hand? Yes: SETUP.md has every step, and the deploy guide explains what the installer does.

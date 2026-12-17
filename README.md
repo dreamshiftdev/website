@@ -1,6 +1,6 @@
-# taskdesk.dev
+# dreamshift.dev
 
-The website of [Taskdesk](https://github.com/taskdeskdev/taskdesk): plain HTML, CSS and JavaScript, no build step.
+The website of [Dreamshift](https://github.com/taskdeskdev/taskdesk): plain HTML, CSS and JavaScript, no build step.
 
 Open `index.html` through any static server (`python3 -m http.server`) to try a change.
 

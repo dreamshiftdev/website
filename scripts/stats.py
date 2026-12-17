@@ -1,4 +1,4 @@
-# Builds the live numbers of stats.html ("Taskdesk builds Taskdesk") from the public GitHub API of the app repository
+# Builds the live numbers of stats.html ("Dreamshift builds Dreamshift") from the public GitHub API of the app repository
 # (taskdeskdev/taskdesk): stats.json, plus the same numbers, the chart and the release table written into stats.html,
 # so the page reads right without JavaScript and the committed copy is the fallback when GitHub does not answer.
 #

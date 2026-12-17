@@ -48,7 +48,7 @@ test('an answer streams sources, text and done; the model sees the excerpts with
   assert.deepEqual(out.at(-1), { done: true });
   assert.match(seen.messages.at(-1).content, /install\.sh as root/);
   assert.match(seen.messages.at(-1).content, /Question:\nInstall on a server\?$/);
-  assert.match(seen.system, /support@taskdesk\.dev/);
+  assert.match(seen.system, /support@dreamshift\.dev/);
 });
 
 test('only the website may ask', async () => {

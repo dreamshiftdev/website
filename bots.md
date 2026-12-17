@@ -1,6 +1,6 @@
 ---
-title: Bots: AI agents with a job, a schedule and a budget | Taskdesk
-source: https://taskdesk.dev/bots.html
+title: Bots: AI agents with a job, a schedule and a budget | Dreamshift
+source: https://dreamshift.dev/bots.html
 ---
 
 > A Bot is an AI agent with a job, a schedule, a budget and a level. It wakes up on its own, works to the end and tells you only what is new.
@@ -203,7 +203,7 @@ Every Bot starts low. Pick a level and see what the Release engineer does alone 
 Release engineer Level 2 · Merge
 Does alone Asks you
 
-For code, Taskdesk enforces the level: a hook blocks pull request merges below level 2 and deploy or publish commands below level 3, whatever the prompt says. For other jobs the level is a rule in the Bot's instructions: 0 only reports, 1 drafts for your OK, 2 also finishes its own work, 3 may also publish. Messages to other people wait for your OK at every level, unless its bot.md holds a standing approval. Payments always wait for your fingerprint or face.
+For code, Dreamshift enforces the level: a hook blocks pull request merges below level 2 and deploy or publish commands below level 3, whatever the prompt says. For other jobs the level is a rule in the Bot's instructions: 0 only reports, 1 drafts for your OK, 2 also finishes its own work, 3 may also publish. Messages to other people wait for your OK at every level, unless its bot.md holds a standing approval. Payments always wait for your fingerprint or face.
 
 Budget and team
 
@@ -275,6 +275,6 @@ The full concept on GitHub
 
 ## Hire your first Bot tonight.
 
-Tell Taskdesk the job in one sentence. It writes the bot.md, you set the level and the budget, and tomorrow it wakes up on its own.
+Tell Dreamshift the job in one sentence. It writes the bot.md, you set the level and the budget, and tomorrow it wakes up on its own.
 
 Get started Read the code

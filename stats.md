@@ -1,15 +1,15 @@
 ---
-title: Taskdesk builds Taskdesk: live numbers | Taskdesk
-source: https://taskdesk.dev/stats.html
+title: Dreamshift builds Dreamshift: live numbers | Dreamshift
+source: https://dreamshift.dev/stats.html
 ---
 
-> Taskdesk is built with Taskdesk. Live numbers from the public GitHub repository: pull requests merged, releases shipped by the release workflow, contributors and open good first issues.
+> Dreamshift is built with Dreamshift. Live numbers from the public GitHub repository: pull requests merged, releases shipped by the release workflow, contributors and open good first issues.
 
 Built in the open
 
-# Taskdesk builds Taskdesk. Here are the numbers.
+# Dreamshift builds Dreamshift. Here are the numbers.
 
-We build Taskdesk with Taskdesk. Agents write the first draft of our changes in Taskdesk chats, people review them, and Bots run the release train and the public repository. Everything below comes from the public GitHub repository and updates every hour.
+We build Dreamshift with Dreamshift. Agents write the first draft of our changes in Dreamshift chats, people review them, and Bots run the release train and the public repository. Everything below comes from the public GitHub repository and updates every hour.
 
 See the repository Meet the Bots
 
@@ -27,7 +27,7 @@ Public data only, counted when this site is built. As of Dec 10, 20:00 UTC .
 
 ### Pull requests a day
 
-Merged on average over the last 7 days. Every change to Taskdesk goes through a pull request.
+Merged on average over the last 7 days. Every change to Dreamshift goes through a pull request.
 
 914
 
@@ -103,11 +103,11 @@ How it works
 
 ## Agents write it. Bots ship it. People decide.
 
-The same Taskdesk you can install runs our own work. Here is who does what.
+The same Dreamshift you can install runs our own work. Here is who does what.
 
 ### Agents write the first draft
 
-A change starts as a Taskdesk chat, often typed on a phone. Claude Code or Codex works in its own copy of the repository, runs the tests and opens a pull request.
+A change starts as a Dreamshift chat, often typed on a phone. Claude Code or Codex works in its own copy of the repository, runs the tests and opens a pull request.
 
 ### People review and decide
 
@@ -141,8 +141,8 @@ We do not show how many pull requests an agent wrote. Our agents open pull reque
 
 The data is fetched when this site is built, not by your browser. Your visit sends nothing to GitHub.
 
-## Build with the Bots that build Taskdesk.
+## Build with the Bots that build Dreamshift.
 
-Install Taskdesk on your own server or computer in about 15 minutes. Or start with a good first issue.
+Install Dreamshift on your own server or computer in about 15 minutes. Or start with a good first issue.
 
 Get started See the repository

@@ -4,16 +4,16 @@
     {
       "name": "taskdesk-self-host",
       "type": "skill-md",
-      "description": "Install and configure Taskdesk, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac.",
-      "url": "https://taskdesk.dev/.well-known/agent-skills/taskdesk-self-host/SKILL.md",
-      "digest": "sha256:94f0b5335c36671971c15b64f17ebddf073b2ec34962d6e530f59c139da9c55d"
+      "description": "Install and configure Dreamshift, the open-source self-hosted background AI agent desk, on an Ubuntu 24.04 Linux server or Mac.",
+      "url": "https://dreamshift.dev/.well-known/agent-skills/taskdesk-self-host/SKILL.md",
+      "digest": "sha256:2ba4adf8c5bcf05e112520b797ae3d5c93975818761f1a69f3962a59977a29c9"
     },
     {
       "name": "taskdesk-bot-setup",
       "type": "skill-md",
-      "description": "Set up a standing Taskdesk Bot with bot.md, a cron schedule, a zero-cost shell gate, and a scoped autonomy level.",
-      "url": "https://taskdesk.dev/.well-known/agent-skills/taskdesk-bot-setup/SKILL.md",
-      "digest": "sha256:0d883e7f7490d03dd2e954072f9c4253a71a74ab1cd5c7c1a62b9fd2bb621765"
+      "description": "Set up a standing Dreamshift Bot with bot.md, a cron schedule, a zero-cost shell gate, and a scoped autonomy level.",
+      "url": "https://dreamshift.dev/.well-known/agent-skills/taskdesk-bot-setup/SKILL.md",
+      "digest": "sha256:7907147f65c7d3768416c7376870fa9af1825e5a7fda2ea4e8be1546bd4b75bf"
     }
   ]
 }

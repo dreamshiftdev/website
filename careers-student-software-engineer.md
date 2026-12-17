@@ -1,6 +1,6 @@
 ---
-title: Student Software Engineer (part-time) | Taskdesk
-source: https://taskdesk.dev/careers-student-software-engineer.html
+title: Student Software Engineer (part-time) | Dreamshift
+source: https://dreamshift.dev/careers-student-software-engineer.html
 ---
 
 > Work on a real open-source product next to your studies: server, web app, desktop and phone apps. Fully remote, US or worldwide. $22 to $27 an hour.
@@ -21,7 +21,7 @@ Work on a real open-source product next to your studies: server, web app, deskto
 
 ## About the role
 
-You build features and fix bugs across Taskdesk while you study. You pick up issues from the tracker, ship them as pull requests, and see them in the hands of users within days.
+You build features and fix bugs across Dreamshift while you study. You pick up issues from the tracker, ship them as pull requests, and see them in the hands of users within days.
 
 ## What you do
 
@@ -45,6 +45,6 @@ You build features and fix bugs across Taskdesk while you study. You pick up iss
 
 ## How to apply
 
-Email your CV to hiring@taskdesk.dev .
+Email your CV to hiring@dreamshift.dev .
 
 Tell us about something you’ve already built. A short description or a link to existing work is enough.

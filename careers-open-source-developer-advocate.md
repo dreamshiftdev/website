@@ -1,6 +1,6 @@
 ---
-title: Open Source Developer Advocate (part-time) | Taskdesk
-source: https://taskdesk.dev/careers-open-source-developer-advocate.html
+title: Open Source Developer Advocate (part-time) | Dreamshift
+source: https://dreamshift.dev/careers-open-source-developer-advocate.html
 ---
 
 > Be the first person developers and self-hosters meet: docs, examples, GitHub and community. Fully remote, US or worldwide. $38 to $54 an hour.
@@ -21,7 +21,7 @@ Be the first person developers and self-hosters meet: docs, examples, GitHub and
 
 ## About the role
 
-You make Taskdesk easy to start with and pleasant to contribute to. You write, you build small examples, and you are around where developers ask questions.
+You make Dreamshift easy to start with and pleasant to contribute to. You write, you build small examples, and you are around where developers ask questions.
 
 ## What you do
 
@@ -45,6 +45,6 @@ You make Taskdesk easy to start with and pleasant to contribute to. You write, y
 
 ## How to apply
 
-Email your CV to hiring@taskdesk.dev .
+Email your CV to hiring@dreamshift.dev .
 
 Tell us about something you’ve already built. A short description or a link to existing work is enough.

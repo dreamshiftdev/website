@@ -1,15 +1,15 @@
-# Taskdesk
+# Dreamshift
 
-> Taskdesk runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background AI agents on your own server, with your tools, zero-knowledge logins and connectors. They work until the job is done and bring you only real decisions as cards. Web, desktop, iPhone and Android apps. Open source, MIT license.
+> Dreamshift runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background AI agents on your own server, with your tools, zero-knowledge logins and connectors. They work until the job is done and bring you only real decisions as cards. Web, desktop, iPhone and Android apps. Open source, MIT license.
 
 Source code: https://github.com/taskdeskdev/taskdesk
 
-This file holds the full text of every page in the Taskdesk docs. The short index is https://taskdesk.dev/llms.txt.
+This file holds the full text of every page in the Dreamshift docs. The short index is https://dreamshift.dev/llms.txt.
 
 
 ---
 
-Source: https://taskdesk.dev/docs/overview.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/overview.html (updated 2026-12-15)
 
 # Taskdesk documentation
 
@@ -77,7 +77,7 @@ Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https
 
 ---
 
-Source: https://taskdesk.dev/docs/self-host.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/self-host.html (updated 2026-12-15)
 
 # Taskdesk on your own server
 
@@ -420,7 +420,7 @@ Every step by hand, with all options: [SETUP.md](https://github.com/taskdeskdev/
 
 ---
 
-Source: https://taskdesk.dev/docs/mesh.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/mesh.html (updated 2026-12-15)
 
 # The Taskdesk network
 
@@ -625,7 +625,7 @@ Tests: `server/mesh.test.ts` (invite links, devices, logins), `mesh/meshclient/e
 
 ---
 
-Source: https://taskdesk.dev/docs/iphone.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/iphone.html (updated 2026-12-15)
 
 # The iPhone and iPad app: build it with your own Apple team
 
@@ -754,7 +754,7 @@ The web UI and the Mac app can notify you too (⌘K → "Browser notifications: 
 
 ---
 
-Source: https://taskdesk.dev/docs/android.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/android.html (updated 2026-12-15)
 
 # The Android app
 
@@ -861,7 +861,7 @@ the server" moves it to the server under the same name, at "Asks you".
 
 ---
 
-Source: https://taskdesk.dev/docs/security-model.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/security-model.html (updated 2026-12-15)
 
 # Security model
 
@@ -958,7 +958,7 @@ The agents themselves reach whatever their task needs: the connectors you set up
 
 ---
 
-Source: https://taskdesk.dev/docs/passwords.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/passwords.html (updated 2026-12-15)
 
 # Taskdesk's own password manager
 
@@ -1268,7 +1268,7 @@ The browser extension stays out for now.
 
 ---
 
-Source: https://taskdesk.dev/docs/logins.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/logins.html (updated 2026-12-15)
 
 # Website logins from 1Password
 
@@ -2200,7 +2200,7 @@ device's Keychain (`SMSInbox`), and posts a local notification when an agent wai
 
 ---
 
-Source: https://taskdesk.dev/docs/secrets.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/secrets.html (updated 2026-12-15)
 
 # Secrets
 
@@ -2308,7 +2308,7 @@ Otherwise the old copies stay, read only (see "Old copies"), and a key not in th
 
 ---
 
-Source: https://taskdesk.dev/docs/inbox.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/inbox.html (updated 2026-12-15)
 
 # The Inbox
 
@@ -2492,7 +2492,7 @@ While the Inbox shows, ⌘K (the app's one palette) lists the Inbox's commands f
 
 ---
 
-Source: https://taskdesk.dev/docs/messengers.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/messengers.html (updated 2026-12-15)
 
 # Messengers
 
@@ -2669,7 +2669,7 @@ Mails go through your mail provider's servers to the agent's mailbox and from th
 
 ---
 
-Source: https://taskdesk.dev/docs/whatsapp.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/whatsapp.html (updated 2026-12-15)
 
 # WhatsApp
 
@@ -2734,7 +2734,7 @@ Only the numbers on your allowlist. Every other sender, every group, status and 
 
 ---
 
-Source: https://taskdesk.dev/docs/memory.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/memory.html (updated 2026-12-15)
 
 # Memory
 
@@ -2849,7 +2849,7 @@ The nightly retro (server mode, `kit/retro/NIGHTLY.md` step 5) works on the memo
 
 ---
 
-Source: https://taskdesk.dev/docs/todos.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/todos.html (updated 2026-12-15)
 
 # To-dos
 
@@ -2902,7 +2902,7 @@ A to-do is an issue the person does themselves (`assignee` = them). `/api/todos`
 
 ---
 
-Source: https://taskdesk.dev/docs/care.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/care.html (updated 2026-12-15)
 
 # Care: Taskdesk keeps itself healthy
 
@@ -3063,7 +3063,7 @@ that runs a checkout by hand (no channel file) refuses. The phone listener allow
 
 ---
 
-Source: https://taskdesk.dev/docs/github-app.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/github-app.html (updated 2026-12-15)
 
 # Your own GitHub App
 
@@ -3126,7 +3126,7 @@ Code: `kit/lib/github.mjs` (sign-in, renewal, `setApp`, `logout`), `kit/lib/gith
 
 ---
 
-Source: https://taskdesk.dev/docs/support.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/support.html (updated 2026-12-15)
 
 # Support
 
@@ -3140,7 +3140,7 @@ We answer new issues, pull requests and discussions within one work day, and giv
 
 ---
 
-Source: https://taskdesk.dev/docs/contributing.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/contributing.html (updated 2026-12-15)
 
 # Contributing to Taskdesk
 
@@ -3229,7 +3229,7 @@ Thank you to everyone who reports a bug, answers a question or sends a pull requ
 
 ---
 
-Source: https://taskdesk.dev/docs/connectors.html (updated 2026-12-15)
+Source: https://dreamshift.dev/docs/connectors.html (updated 2026-12-15)
 
 [← README](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/README.md)
 

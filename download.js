@@ -1,4 +1,4 @@
-// The download page: every way to get Taskdesk in one place. Stable files live on the release `desktop` (fixed links);
+// The download page: every way to get Dreamshift in one place. Stable files live on the release `desktop` (fixed links);
 // beta files on the build the pointer release `desktop-beta` names (GitHub's public API). The channel colours the page.
 // mobile.html loads it too for its download rows and store badges: it has no channel picker, terminal or server box,
 // so every element below may be missing.
@@ -25,10 +25,10 @@
   function cmds() {
     var b = chan === 'beta';
     return {
-      mac: ['curl -fsSL https://taskdesk.dev/app.sh | ' + (b ? 'TASKDESK_CHANNEL=beta ' : '') + 'sh', 'Installs the app into Applications and opens it.'],
-      linux: ['curl -fsSL https://taskdesk.dev/app.sh | ' + (b ? 'TASKDESK_CHANNEL=beta ' : '') + 'sh', 'Uses apt or dnf when it can (asks for your password), else the AppImage.'],
-      windows: [(b ? "$env:TASKDESK_CHANNEL='beta'; " : '') + 'irm https://taskdesk.dev/app.ps1 | iex', 'In PowerShell. Installs the app and opens it.', 1],
-      server: ['curl -fsSL https://taskdesk.dev/install.sh | sudo ' + (b ? 'TASKDESK_UPDATE_CHANNEL=beta ' : '') + 'bash']
+      mac: ['curl -fsSL https://dreamshift.dev/app.sh | ' + (b ? 'TASKDESK_CHANNEL=beta ' : '') + 'sh', 'Installs the app into Applications and opens it.'],
+      linux: ['curl -fsSL https://dreamshift.dev/app.sh | ' + (b ? 'TASKDESK_CHANNEL=beta ' : '') + 'sh', 'Uses apt or dnf when it can (asks for your password), else the AppImage.'],
+      windows: [(b ? "$env:TASKDESK_CHANNEL='beta'; " : '') + 'irm https://dreamshift.dev/app.ps1 | iex', 'In PowerShell. Installs the app and opens it.', 1],
+      server: ['curl -fsSL https://dreamshift.dev/install.sh | sudo ' + (b ? 'TASKDESK_UPDATE_CHANNEL=beta ' : '') + 'bash']
     };
   }
   var tab = os === 'windows' ? 'windows' : os === 'linux' ? 'linux' : 'mac';
@@ -60,7 +60,7 @@
     });
     var rel = REPO + '/tag/' + (i ? i.tag : 'desktop');
     // The files sit on the desktop app's own build (desktop-v0.4.130: app 0.4.0, build 130), which can be older than
-    // the Taskdesk release it belongs to (v0.4.1): the link names the build, the version note opens the release itself.
+    // the Dreamshift release it belongs to (v0.4.1): the link names the build, the version note opens the release itself.
     var build = i && /\.(\d+)$/.exec(i.tag);
     document.querySelectorAll('[data-rel]').forEach(function (a) { a.href = rel; a.textContent = 'All files and checksums' + (build ? ' (desktop app, build ' + build[1] + ')' : ''); });
     var note = document.querySelector('[data-chan-note]');
@@ -75,7 +75,7 @@
     if (info[ch] !== undefined) return;
     info[ch] = null;
     fetch(API + 'desktop-' + ch).then(function (r) { return r.json(); }).then(function (j) {
-      var m = /(desktop-v[\d.]+)/.exec(j.body || ''), v = /\(Taskdesk (v[^)\s]+)\)/.exec(j.body || '');
+      var m = /(desktop-v[\d.]+)/.exec(j.body || ''), v = /\((?:Taskdesk|Dreamshift) (v[^)\s]+)\)/.exec(j.body || '');
       if (!m) throw new Error('no pointer');
       // Beta release notes and desktop installers have separate tags. Older pointers use "(Taskdesk v…)".
       var beta = ch === 'beta' && /\bv\d+\.\d+\.\d+-beta\.\d+\b/.exec(j.body || '');

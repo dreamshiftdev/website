@@ -1,9 +1,9 @@
 ---
-title: Security & Updates Bot template | Taskdesk
-source: https://taskdesk.dev/bots/templates/security-updates.html
+title: Security & Updates Bot template | Dreamshift
+source: https://dreamshift.dev/bots/templates/security-updates.html
 ---
 
-> A Taskdesk Bot that keeps dependencies current and opens a fix PR for every security alert: the full bot.md, its schedule, gate and reports.
+> A Dreamshift Bot that keeps dependencies current and opens a fix PR for every security alert: the full bot.md, its schedule, gate and reports.
 
 ← Bot templates
 
@@ -206,7 +206,7 @@ Install
 
 1
 
-### Sign in to GitHub in Taskdesk
+### Sign in to GitHub in Dreamshift
 
 The setup checklist has a GitHub step. The Bot works through the gh command with your sign-in, so it sees what you see.
 
@@ -235,7 +235,7 @@ It saves the file in its own folder and sets up the routine. You see it under Sc
 
 ### Raise the level once it has earned it
 
-After a few weeks of good pull requests, open Bot settings ( ⇧G ) and set level 2: it then merges its own patch and minor updates when every check is green. Taskdesk enforces the level, so a merge below level 2 is refused.
+After a few weeks of good pull requests, open Bot settings ( ⇧G ) and set level 2: it then merges its own patch and minor updates when every check is green. Dreamshift enforces the level, so a merge below level 2 is refused.
 
 How Bots work
 
@@ -243,4 +243,4 @@ How Bots work
 
 Each template is one job description you can read, copy and change. No marketplace, no lock-in.
 
-All templates Get Taskdesk
+All templates Get Dreamshift

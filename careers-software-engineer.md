@@ -1,15 +1,15 @@
 ---
-title: Software Engineer | Taskdesk
-source: https://taskdesk.dev/careers-software-engineer.html
+title: Software Engineer | Dreamshift
+source: https://dreamshift.dev/careers-software-engineer.html
 ---
 
-> Own large parts of Taskdesk end to end: the server, the apps and the way agents run. Fully remote, US or worldwide. $76,000 to $98,000 a year.
+> Own large parts of Dreamshift end to end: the server, the apps and the way agents run. Fully remote, US or worldwide. $76,000 to $98,000 a year.
 
 Careers / Software Engineer
 
 # Software Engineer
 
-Own large parts of Taskdesk end to end: the server, the apps and the way agents run.
+Own large parts of Dreamshift end to end: the server, the apps and the way agents run.
 
 | Where | Fully remote: the US or anywhere in the world. English only. |
 
@@ -21,7 +21,7 @@ Own large parts of Taskdesk end to end: the server, the apps and the way agents 
 
 ## About the role
 
-You own whole areas of Taskdesk: from the server that runs the agents to the apps people use to answer them. Small team, quick decisions, and your work is public on GitHub.
+You own whole areas of Dreamshift: from the server that runs the agents to the apps people use to answer them. Small team, quick decisions, and your work is public on GitHub.
 
 ## What you do
 
@@ -46,6 +46,6 @@ You own whole areas of Taskdesk: from the server that runs the agents to the app
 
 ## How to apply
 
-Email your CV to hiring@taskdesk.dev .
+Email your CV to hiring@dreamshift.dev .
 
 Tell us about something you’ve already built. A short description or a link to existing work is enough.

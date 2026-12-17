@@ -1,7 +1,7 @@
 # Support chat (help.taskdesk.dev)
 
-The help bubble on taskdesk.dev (`site.js`, "Help bubble") is a small support chat. This folder is its backend: a
-Cloudflare Worker that answers from Taskdesk's public docs with a small Claude model (Haiku), streamed.
+The help bubble on dreamshift.dev (`site.js`, "Help bubble") is a small support chat. This folder is its backend: a
+Cloudflare Worker that answers from Dreamshift's public docs with a small Claude model (Haiku), streamed.
 
 How it works:
 
@@ -19,7 +19,7 @@ How it works:
 3. The answer streams back as NDJSON lines: `{sources}`, then `{t}` text pieces, then `{done}` or `{error}`.
 
 API: `POST /v1/chat` `{messages: [{role: "user"|"assistant", content}]}` (last 12 turns, 2000 characters per
-question); `GET /v1` `{service, paused}`. Only `https://taskdesk.dev` may call it (Origin check, CORS).
+question); `GET /v1` `{service, paused}`. Only the website may call it (Origin check, CORS: `https://dreamshift.dev`, and `https://taskdesk.dev` until it redirects).
 
 Limits: 6 questions per minute and 60 per day per network address, 3000 per day in total (a hard cap on the day's
 cost). Counters only, in D1, keyed by a salted hash that changes every day, deleted after two days (daily cron).

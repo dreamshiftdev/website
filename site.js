@@ -63,11 +63,11 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   }
 })();
 
-// Help bubble bottom right: the support Bot. It answers from Taskdesk's public docs through help.taskdesk.dev (the
+// Help bubble bottom right: the support Bot. It answers from Dreamshift's public docs through help.taskdesk.dev (the
 // Worker in help/, Claude Haiku), and hands over to a person by email. The conversation stays in this tab only
 // (sessionStorage); nothing is stored on the server (privacy.html#support-chat).
 (function () {
-  var MAIL = 'support@taskdesk.dev'; // private-scan: allow the public support address
+  var MAIL = 'support@dreamshift.dev'; // private-scan: allow the public support address
   var API = window.TASKDESK_HELP_API || 'https://help.taskdesk.dev/v1/chat';
   var FACE = '<svg viewBox="14 14 152 152" aria-hidden="true"><circle cx="90" cy="94" r="58" fill="#a7f3d0"/><circle cx="90" cy="94" r="58" fill="none" class="sl" stroke-width="13" stroke-linecap="round" stroke-dasharray="252.48 111.95" transform="rotate(-112 90 94)"/><g class="eo"><circle cx="81" cy="90" r="7.5" class="fk"/><circle cx="115" cy="90" r="7.5" class="fk"/></g><g class="ec"><path d="M72.38 89q8.62 7.88 17.25 0" class="sk" fill="none" stroke-width="4.95" stroke-linecap="round"/><path d="M106.38 89q8.62 7.88 17.25 0" class="sk" fill="none" stroke-width="4.95" stroke-linecap="round"/></g><path d="M91.5 115q6.5 6.5 13 0" class="sk" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M38 88A52 52 0 0 1 142 88" class="sl" fill="none" stroke-width="7" stroke-linecap="round" transform="translate(0 -14)"/><rect x="136" y="68" width="16" height="30" rx="8" class="fp sl" stroke-width="5"/><circle cx="36.61" cy="71.34" r="12.5" class="halo" fill="none" stroke="#4ade80" stroke-width="3"/><circle cx="36.61" cy="71.34" r="12.5" class="live"/><g class="zz"><path d="M150 46h11l-11 11h11 M165 31h8l-8 8h8" class="sl" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="act"><g transform="translate(116 114) scale(1.2)"><g class="ko"><path d="M7 15H57V27A5 5 0 0 0 57 37V49H7V37A5 5 0 0 0 7 27Z" class="fp sl" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 19V45" class="sk" fill="none" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 27H31M15 37H26" class="sk" fill="none" stroke-width="3.59" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M7 15H57V27A5 5 0 0 0 57 37V49H7V37A5 5 0 0 0 7 27Z" class="fp sl" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 19V45" class="sk" fill="none" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 27H31M15 37H26" class="sk" fill="none" stroke-width="3.59" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>';
   var wrap = document.createElement('div');
@@ -75,9 +75,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   wrap.innerHTML =
     '<div class="hb-card" role="dialog" aria-label="Help" hidden>' +
       '<button type="button" class="hb-x" aria-label="Close (Esc)" title="Close (Esc)">×</button>' +
-      '<div class="hb-head"><span class="hb-face bot">' + FACE + '</span><div><b>Support Bot</b><span>Answers from the Taskdesk docs</span></div></div>' +
+      '<div class="hb-head"><span class="hb-face bot">' + FACE + '</span><div><b>Support Bot</b><span>Answers from the Dreamshift docs</span></div></div>' +
       '<div class="hb-log" aria-live="polite"></div>' +
-      '<form class="hb-ask"><textarea rows="1" maxlength="2000" placeholder="Ask about Taskdesk…" aria-label="Your question"></textarea>' +
+      '<form class="hb-ask"><textarea rows="1" maxlength="2000" placeholder="Ask about Dreamshift…" aria-label="Your question"></textarea>' +
         '<button type="submit" class="hb-send" aria-label="Send (Enter)" title="Send (Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>' +
       '<div class="hb-foot"><a class="hb-mail" href="#">Email a person</a><span>·</span><button type="button" class="hb-new">New chat</button></div>' +
     '</div>' +
@@ -90,7 +90,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var card = wrap.querySelector('.hb-card'), dot = wrap.querySelector('.hb-dot'), log = wrap.querySelector('.hb-log');
   var form = wrap.querySelector('.hb-ask'), box = form.querySelector('textarea'), send = form.querySelector('.hb-send');
   var mail = wrap.querySelector('.hb-mail');
-  var HELLO = 'Hey! I am the Taskdesk support Bot. Ask me anything about installing, setting up or using Taskdesk. I answer from the public docs; for anything else a person answers by email.';
+  var HELLO = 'Hey! I am the Dreamshift support Bot. Ask me anything about installing, setting up or using Dreamshift. I answer from the public docs; for anything else a person answers by email.';
   var msgs = [], busy = false;
   try { msgs = JSON.parse(sessionStorage.getItem('hb-chat') || '[]'); } catch (e) {}
 
@@ -151,8 +151,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   }
   function mailLink() {
     var t = msgs.filter(function (m) { return m.content; }).map(function (m) { return (m.role === 'user' ? 'Me: ' : 'Support Bot: ') + m.content; }).join('\n\n');
-    var body = t ? 'Hi,\n\n\n\n---\nMy chat with the support Bot on taskdesk.dev:\n\n' + t.slice(-1500) : '';
-    mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Taskdesk question') + (body ? '&body=' + encodeURIComponent(body) : '');
+    var body = t ? 'Hi,\n\n\n\n---\nMy chat with the support Bot on dreamshift.dev:\n\n' + t.slice(-1500) : '';
+    mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Dreamshift question') + (body ? '&body=' + encodeURIComponent(body) : '');
   }
   function fail(m, note) { m.content = ''; m.note = note; }
   var OFFLINE = 'I cannot answer right now. A person answers by email: <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or open an issue on <a href="https://github.com/taskdeskdev/taskdesk/issues" target="_blank" rel="noopener">GitHub</a>.';
@@ -293,7 +293,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       el.removeAttribute('aria-current');
     });
     var main = o && o.phone ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
-      : !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Taskdesk</span></a>'
+      : !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Dreamshift</span></a>'
       : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });

@@ -1,4 +1,4 @@
-// Watch a new Taskdesk server set itself up (docs/deploy.md "Without SSH" in taskdeskdev/taskdesk), and make the setup
+// Watch a new Dreamshift server set itself up (docs/deploy.md "Without SSH" in taskdeskdev/taskdesk), and make the setup
 // token for it. The token is made here (crypto.getRandomValues, never sent anywhere) or read from the address's fragment
 // (never sent to a server), kept in this tab only and taken out of the address. The page reads the server's sealed
 // report from the setup relay every 3 s and opens it here with WebCrypto (setupclaim.js, the same file as the desktop
@@ -186,7 +186,7 @@
         shownCode = v.join.code;
         $('su-code').textContent = v.join.code;
         $('su-open').href = v.join.code;
-        $('su-open').textContent = 'Join Taskdesk Network';
+        $('su-open').textContent = 'Join Dreamshift Network';
         $('su-host').textContent = v.join.host;
         $('su-qr').textContent = '';
         window.TaskdeskQR.toString(v.join.code, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' }).then(function (svg) {

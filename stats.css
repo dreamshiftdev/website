@@ -1,4 +1,4 @@
-/* stats.html: Taskdesk builds Taskdesk. Numbers, the per-day chart and the release table (scripts/stats.py fills them). */
+/* stats.html: Dreamshift builds Dreamshift. Numbers, the per-day chart and the release table (scripts/stats.py fills them). */
 .st-hero { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
 .st-hero > div { padding-top: 18px; border-top: 1px solid var(--dk-line); }
 .st-hero dt { font-size: var(--fs-small); color: var(--dk-muted); }

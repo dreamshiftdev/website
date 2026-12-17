@@ -1,5 +1,5 @@
 # The support chat's knowledge: the app repository's public docs cut into small pieces, written to help-index.json
-# on the site (https://taskdesk.dev/help-index.json). The help Worker (help/) fetches it and searches it per question.
+# on the site (https://dreamshift.dev/help-index.json). The help Worker (help/) fetches it and searches it per question.
 #
 # Three channels, like the app's updates (the app's docs/RELEASING.md, "Update channels"): the docs of the newest
 # stable release tag are the base, every piece labelled "stable". Pieces that read differently in the newest beta tag
@@ -13,7 +13,7 @@
 import argparse, json, pathlib, re, subprocess
 
 REPO = 'https://github.com/taskdeskdev/taskdesk/blob/'
-# Notes for the people who build Taskdesk, not for the people who use it.
+# Notes for the people who build Dreamshift, not for the people who use it.
 SKIP = {'RELEASING.md', 'onboarding-research.md', 'server-parity.md', 'session-reattach.md', 'ui.md'}
 # Sections of skipped files the chat should still know: what the update channels are.
 KEEP_SECTIONS = {'RELEASING.md': {'Update channels'}}

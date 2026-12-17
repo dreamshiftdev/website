@@ -1,39 +1,39 @@
 {
   "linkset": [
     {
-      "anchor": "https://taskdesk.dev/",
+      "anchor": "https://dreamshift.dev/",
       "describedby": [
         {
-          "href": "https://taskdesk.dev/llms.txt",
+          "href": "https://dreamshift.dev/llms.txt",
           "type": "text/plain",
-          "title": "Taskdesk index for AI agents"
+          "title": "Dreamshift index for AI agents"
         },
         {
-          "href": "https://taskdesk.dev/llms-full.txt",
+          "href": "https://dreamshift.dev/llms-full.txt",
           "type": "text/plain",
-          "title": "Taskdesk full documentation for AI agents"
+          "title": "Dreamshift full documentation for AI agents"
         }
       ],
       "service-doc": [
         {
-          "href": "https://taskdesk.dev/docs/",
+          "href": "https://dreamshift.dev/docs/",
           "type": "text/html",
-          "title": "Taskdesk Documentation"
+          "title": "Dreamshift Documentation"
         },
         {
-          "href": "https://taskdesk.dev/faq.html",
+          "href": "https://dreamshift.dev/faq.html",
           "type": "text/html",
-          "title": "Taskdesk FAQ"
+          "title": "Dreamshift FAQ"
         }
       ]
     },
     {
-      "anchor": "https://taskdesk.dev/changelog/",
+      "anchor": "https://dreamshift.dev/changelog/",
       "alternate": [
         {
-          "href": "https://taskdesk.dev/changelog/feed.xml",
+          "href": "https://dreamshift.dev/changelog/feed.xml",
           "type": "application/rss+xml",
-          "title": "Taskdesk Releases RSS"
+          "title": "Dreamshift Releases RSS"
         }
       ]
     }

@@ -1,19 +1,19 @@
 ---
-title: Security: what Taskdesk protects, and what it does not | Taskdesk
-source: https://taskdesk.dev/security.html
+title: Security: what Dreamshift protects, and what it does not | Dreamshift
+source: https://dreamshift.dev/security.html
 ---
 
-> Your agents act as you. How Taskdesk keeps that safe: no telemetry, a private server, secrets typed by Taskdesk and never seen by the agent.
+> Your agents act as you. How Dreamshift keeps that safe: no telemetry, a private server, secrets typed by Dreamshift and never seen by the agent.
 
 Security
 
-# Your agents act as you. Here is how Taskdesk keeps that safe.
+# Your agents act as you. Here is how Dreamshift keeps that safe.
 
 - Runs on your own machine
 
 - No telemetry, no analytics
 
-- No Taskdesk cloud in between
+- No Dreamshift cloud in between
 
 - Open source, MIT
 
@@ -25,13 +25,13 @@ The one rule first
 
 ### Agents run with full access
 
-They read and change files and run commands without asking. A web page or an email can try to trick them. Taskdesk keeps your secrets away from them, but it cannot stop an agent from misusing what it can reach.
+They read and change files and run commands without asking. A web page or an email can try to trick them. Dreamshift keeps your secrets away from them, but it cannot stop an agent from misusing what it can reach.
 
 Start with accounts you can afford to lose.
 
 Secrets
 
-## Taskdesk types the secret, the agent never sees it
+## Dreamshift types the secret, the agent never sees it
 
 1 · The agent
 
@@ -53,7 +53,7 @@ Approve stripe.com · this chat
 
 →
 
-3 · Taskdesk
+3 · Dreamshift
 
 ### Types it into the page
 
@@ -66,7 +66,7 @@ On-request vaults Your approval each time, per chat and site
 Cards One approval, one payment
 Passkeys Stay on your phone
 
-Works with Taskdesk's own vaults, 1Password, Bitwarden and KeePass.
+Works with Dreamshift's own vaults, 1Password, Bitwarden and KeePass.
 
 Who can reach it
 
@@ -92,7 +92,7 @@ Ports and the app on your computer
 
 - Public on the server: SSH (22/tcp) and the private network's own ports (443/tcp, 3478/udp, 41642/udp). Never the app.
 
-- The network runs on your server (WireGuard, coordinated by Headscale). No Taskdesk service or account sits in between.
+- The network runs on your server (WireGuard, coordinated by Headscale). No Dreamshift service or account sits in between.
 
 - On your computer, the app listens on 127.0.0.1 only and checks every request, so web pages cannot call it.
 
@@ -150,7 +150,7 @@ Your data
 
 - Push notifications, sealed: the relay sees only “A chat needs you”
 
-- Masked bug reports when Taskdesk itself fails
+- Masked bug reports when Dreamshift itself fails
 
 ### Never
 
@@ -158,7 +158,7 @@ Your data
 
 - Your chats, messages or files
 
-- Anything through a Taskdesk cloud
+- Anything through a Dreamshift cloud
 
 What a bug report holds
 
@@ -170,7 +170,7 @@ What a bug report holds
 
 - At most 3 a night, as a public GitHub issue (or privately without a GitHub login).
 
-- Turn it off: Settings › Care › Report problems in Taskdesk.
+- Turn it off: Settings › Care › Report problems in Dreamshift.
 
 The full security model
 

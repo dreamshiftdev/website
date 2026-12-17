@@ -1,11 +1,11 @@
 ---
-title: Taskdesk: The Open Source AI Workspace
-source: https://taskdesk.dev/
+title: Dreamshift (formerly Taskdesk): The Open Source AI Workspace
+source: https://dreamshift.dev/
 ---
 
-> Run Claude Code, Codex, Google Antigravity and other agents 24/7 on your own server. They work until done and ask when they need you.
+> Dreamshift, formerly Taskdesk: run Claude Code, Codex, Google Antigravity and other agents 24/7 on your own server. They work until done and ask when they need you.
 
-Taskdesk
+Dreamshift
 
 # The Open Source AI Workspace for Founders for Small Teams for Developers for Engineers for Researchers for Agencies for Freelancers for Operators for Indie Hackers
 
@@ -15,7 +15,7 @@ Get started All platforms Watch the film · 50 s
 
 ## Same task. Two ways.
 
-“Cancel the subscriptions we don't use.” Your AI today stops at every sign-in, code and “are you sure?”. Taskdesk walks through them and asks you once.
+“Cancel the subscriptions we don't use.” Your AI today stops at every sign-in, code and “are you sure?”. Dreamshift walks through them and asks you once.
 
 - Signs in Your password manager types the login and the code. The agent never sees them.
 
@@ -31,11 +31,11 @@ Hire your first Bot Example Bots, levels and budgets
 
 ## Inbox, browser, repos and accounts
 
-Most agents stop where your tools begin. Taskdesk agents work in your inbox, your browser, your repositories and your accounts.
+Most agents stop where your tools begin. Dreamshift agents work in your inbox, your browser, your repositories and your accounts.
 
 ### Your password manager
 
-Agents sign in, use a one-time code or pay. Taskdesk types the secret into the page itself, so it never reaches the agent.
+Agents sign in, use a one-time code or pay. Dreamshift types the secret into the page itself, so it never reaches the agent.
 
 Its own vault 1Password Bitwarden or Vaultwarden KeePassXC
 
@@ -75,7 +75,7 @@ Engines 6 connected
 
 ## What it does alone, and what it asks you first
 
-Agents that ask at every step are not delegation, they are a second job. Taskdesk draws the line once, where it matters.
+Agents that ask at every step are not delegation, they are a second job. Dreamshift draws the line once, where it matters.
 
 Does it alone
 
@@ -118,10 +118,10 @@ CLAUDE.md, skills, hooks and MCP servers just work.
 
 Desktop, browser, phone , WhatsApp, Slack or email.
 
-### Get Taskdesk
+### Get Dreamshift
 
 Available now Your own server Download the app and it walks you through setting up a server, at a one-click provider or with your agent. Then you join it from any screen.
 
-Coming soon Taskdesk Cloud Rent server capacity from us and pay by card, with nothing to set up.
+Coming soon Dreamshift Cloud Rent server capacity from us and pay by card, with nothing to set up.
 
 Read the setup guide →

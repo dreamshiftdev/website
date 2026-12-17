@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Taskdesk releases</title>
-  <link>https://taskdesk.dev/changelog/</link>
-  <atom:link href="https://taskdesk.dev/changelog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>What changed in each Taskdesk release, newest first.</description>
+  <title>Dreamshift releases</title>
+  <link>https://dreamshift.dev/changelog/</link>
+  <atom:link href="https://dreamshift.dev/changelog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>What changed in each Dreamshift release, newest first.</description>
   <language>en-us</language>
   <lastBuildDate>Fri, 11 Dec 2026 10:39:08 GMT</lastBuildDate>
   <item>
-    <title>Taskdesk 0.4.0 (stable)</title>
-    <link>https://taskdesk.dev/changelog/#v0.4.0</link>
+    <title>Dreamshift 0.4.0 (stable)</title>
+    <link>https://dreamshift.dev/changelog/#v0.4.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0</guid>
     <pubDate>Fri, 11 Dec 2026 10:39:08 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -24,8 +24,8 @@
 &lt;p&gt;Stable from v0.4.0-beta.5. iPhone build: 2163. Android: 0.4.0 (223). Desktop app: desktop-v0.4.130.&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.4.0-beta.5 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.5</link>
+    <title>Dreamshift 0.4.0-beta.5 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.4.0-beta.5</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.5</guid>
     <pubDate>Fri, 11 Dec 2026 10:15:57 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -40,8 +40,8 @@
 &lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.4.0-beta.4 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.4</link>
+    <title>Dreamshift 0.4.0-beta.4 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.4.0-beta.4</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.4</guid>
     <pubDate>Fri, 11 Dec 2026 02:36:44 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -59,8 +59,8 @@
 &lt;p&gt;&lt;strong&gt;Downloads&lt;/strong&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.4.0-beta.3 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.3</link>
+    <title>Dreamshift 0.4.0-beta.3 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.4.0-beta.3</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.3</guid>
     <pubDate>Fri, 11 Dec 2026 01:32:09 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -86,8 +86,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.4.0-beta.3&quot;&gt;All 17 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.4.0-beta.2 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.2</link>
+    <title>Dreamshift 0.4.0-beta.2 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.4.0-beta.2</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.2</guid>
     <pubDate>Fri, 11 Dec 2026 00:06:24 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -113,8 +113,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.4.0-beta.2&quot;&gt;All 43 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.4.0-beta.1 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.4.0-beta.1</link>
+    <title>Dreamshift 0.4.0-beta.1 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.4.0-beta.1</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.4.0-beta.1</guid>
     <pubDate>Thu, 10 Dec 2026 18:31:55 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -140,8 +140,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.4.0-beta.1&quot;&gt;All 214 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.2 (stable)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.2</link>
+    <title>Dreamshift 0.3.2 (stable)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.2</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.2</guid>
     <pubDate>Wed, 09 Dec 2026 15:38:15 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -159,8 +159,8 @@
 &lt;p&gt;Stable from v0.3.2-beta.2. iPhone build: 2116. Android: 1.0.182 (182). Desktop app: desktop-v0.3.74.&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.2-beta.2 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.2-beta.2</link>
+    <title>Dreamshift 0.3.2-beta.2 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.2-beta.2</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.2-beta.2</guid>
     <pubDate>Wed, 09 Dec 2026 15:35:33 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -185,8 +185,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.2-beta.2&quot;&gt;All 47 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.2-beta.1 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.2-beta.1</link>
+    <title>Dreamshift 0.3.2-beta.1 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.2-beta.1</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.2-beta.1</guid>
     <pubDate>Wed, 09 Dec 2026 01:25:32 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -211,8 +211,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.2-beta.1&quot;&gt;All 23 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.1 (stable)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.1</link>
+    <title>Dreamshift 0.3.1 (stable)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.1</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.1</guid>
     <pubDate>Tue, 08 Dec 2026 23:54:34 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -233,8 +233,8 @@
 &lt;p&gt;Stable from v0.3.1-beta.2. iPhone build: 2110. Android: 1.0.176 (176).&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.1-beta.2 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.1-beta.2</link>
+    <title>Dreamshift 0.3.1-beta.2 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.1-beta.2</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.1-beta.2</guid>
     <pubDate>Tue, 08 Dec 2026 23:02:03 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -259,8 +259,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.1-beta.2&quot;&gt;All 139 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.1-beta.1 (beta)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.1-beta.1</link>
+    <title>Dreamshift 0.3.1-beta.1 (beta)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.1-beta.1</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.1-beta.1</guid>
     <pubDate>Tue, 08 Dec 2026 10:36:23 GMT</pubDate>
     <description>&lt;h4&gt;Highlights&lt;/h4&gt;
@@ -285,8 +285,8 @@
 &lt;p&gt;&lt;a href=&quot;https://taskdesk.dev/changelog/#v0.3.1-beta.1&quot;&gt;All 198 changes&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.3.0 (stable)</title>
-    <link>https://taskdesk.dev/changelog/#v0.3.0</link>
+    <title>Dreamshift 0.3.0 (stable)</title>
+    <link>https://dreamshift.dev/changelog/#v0.3.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.3.0</guid>
     <pubDate>Mon, 07 Dec 2026 10:16:31 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -304,8 +304,8 @@
 &lt;/ul&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.2.0 (stable)</title>
-    <link>https://taskdesk.dev/changelog/#v0.2.0</link>
+    <title>Dreamshift 0.2.0 (stable)</title>
+    <link>https://dreamshift.dev/changelog/#v0.2.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.2.0</guid>
     <pubDate>Sun, 06 Dec 2026 09:08:29 GMT</pubDate>
     <description>&lt;ul&gt;
@@ -325,8 +325,8 @@
 &lt;/ul&gt;</description>
   </item>
   <item>
-    <title>Taskdesk 0.1.0 (stable)</title>
-    <link>https://taskdesk.dev/changelog/#v0.1.0</link>
+    <title>Dreamshift 0.1.0 (stable)</title>
+    <link>https://dreamshift.dev/changelog/#v0.1.0</link>
     <guid isPermaLink="false">taskdeskdev/taskdesk@v0.1.0</guid>
     <pubDate>Thu, 03 Dec 2026 22:50:11 GMT</pubDate>
     <description>&lt;p&gt;First public release. Start with the README: paste the one setup prompt into Claude Code, and the agent sets up Taskdesk with you step by step.&lt;/p&gt;</description>

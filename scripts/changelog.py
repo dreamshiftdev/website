@@ -17,7 +17,7 @@
 import datetime, hashlib, html, json, os, pathlib, re, sys, urllib.request
 from email.utils import format_datetime
 
-SITE = 'https://taskdesk.dev'
+SITE = 'https://dreamshift.dev'
 APP = os.environ.get('APP_REPO', 'taskdeskdev/taskdesk')
 REPO = f'https://github.com/{APP}'
 FEED = f'{SITE}/changelog/feed.xml'
@@ -459,10 +459,10 @@ def page(entries):
     header = relink(tpl[tpl.index('<header'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', ''))
     footer = relink(tpl[tpl.index('<footer'):])
     title = 'Changelog & Release Notes'
-    desc = 'What changed in each Taskdesk release, newest first: server, web, desktop and phone apps.'
+    desc = 'What changed in each Dreamshift release, newest first: server, web, desktop and phone apps.'
     url = f'{SITE}/changelog/'
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage', 'name': 'Taskdesk Changelog & Release Notes', 'url': url, 'description': desc},
+        {'@type': 'CollectionPage', 'name': 'Dreamshift Changelog & Release Notes', 'url': url, 'description': desc},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Changelog', 'item': url}]}
@@ -473,12 +473,12 @@ def page(entries):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title} | Taskdesk</title>
+<title>{title} | Dreamshift</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" type="application/rss+xml" title="Taskdesk releases" href="{FEED}">
+<link rel="alternate" type="application/rss+xml" title="Dreamshift releases" href="{FEED}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Taskdesk">
+<meta property="og:site_name" content="Dreamshift">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
@@ -502,7 +502,7 @@ def page(entries):
 <main class="dpage">
   <div class="wrap doc-wrap">
     <h1>Changelog</h1>
-    <p class="lede">What changed in each Taskdesk release, newest first. Taken from the <a href="{REPO}/releases">releases on GitHub</a>. Follow along with the <a href="feed.xml">RSS feed</a>.</p>
+    <p class="lede">What changed in each Dreamshift release, newest first. Taken from the <a href="{REPO}/releases">releases on GitHub</a>. Follow along with the <a href="feed.xml">RSS feed</a>.</p>
     <article class="doc-body cl">
 {body}
     </article>
@@ -516,7 +516,7 @@ def feed(entries):
         return format_datetime(d.astimezone(datetime.timezone.utc), usegmt=True)
     items = []
     for e in entries:
-        t = f'Taskdesk {e["version"]}' + (' (beta)' if e['beta'] else ' (stable)')
+        t = f'Dreamshift {e["version"]}' + (' (beta)' if e['beta'] else ' (stable)')
         items.append(f'''  <item>
     <title>{html.escape(t)}</title>
     <link>{SITE}/changelog/#{html.escape(e["tag"])}</link>
@@ -528,10 +528,10 @@ def feed(entries):
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Taskdesk releases</title>
+  <title>Dreamshift releases</title>
   <link>{SITE}/changelog/</link>
   <atom:link href="{FEED}" rel="self" type="application/rss+xml"/>
-  <description>What changed in each Taskdesk release, newest first.</description>
+  <description>What changed in each Dreamshift release, newest first.</description>
   <language>en-us</language>
   <lastBuildDate>{last}</lastBuildDate>
 {chr(10).join(items)}

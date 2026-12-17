@@ -1,4 +1,4 @@
-# The support chat behind the help bubble on taskdesk.dev (site.js). Spec: help/README.md.
+# The support chat behind the help bubble on dreamshift.dev (site.js). Spec: help/README.md.
 name = "taskdesk-help"
 main = "src/index.js"
 compatibility_date = "2026-11-01"

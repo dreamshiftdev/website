@@ -3,7 +3,7 @@
 <title>Same task, two ways (vertical)</title>
 <link rel="stylesheet" href="./stage-v.css">
 <style>
-/* portrait: the two sides stack, Your AI today on top, Taskdesk below. 1080 x 1920 stage, body text >= 36 px */
+/* portrait: the two sides stack, Your AI today on top, Dreamshift below. 1080 x 1920 stage, body text >= 36 px */
 .half { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
 .divider { display: none; }
 .lab { display: flex; align-items: center; gap: 16px; font: 500 30px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); height: 56px; }
@@ -55,7 +55,7 @@
 // Film v5 · the comparison after the drop. Local time 0 = the drop.
 const D = 17.5;
 window.TASK = 'Cancel unused subscriptions';
-const R0 = 6.8;          // the right screen (Taskdesk) takes over here
+const R0 = 6.8;          // the right screen (Dreamshift) takes over here
 const L_END = 6.5;      // the left side stops asking here (still stuck)
 const VERDICT = 13.0;
 const divider = el(stage, 'divider');
@@ -65,7 +65,7 @@ function half(side) {
   const inner = el(sh, null); css(inner, { position: 'absolute', inset: '0', padding: '40px 56px 0' });
   const lab = el(inner, 'lab', side === 'l'
     ? `<span class="dot amb" style="width:12px;height:12px"></span>Your AI, today<span class="sp"></span><span class="clk"></span>`
-    : `<img src="../icon.png" alt=""><span class="wmk" style="color:#fafaf8">Taskdesk</span><span class="sp"></span><span class="clk"></span>`);
+    : `<img src="../icon.png" alt=""><span class="wmk" style="color:#fafaf8">Dreamshift</span><span class="sp"></span><span class="clk"></span>`);
   el(inner, 'task', TASK);
   const st = el(inner, 'st');
   const bar = el(inner, 'bar', '<i></i>');
@@ -95,7 +95,7 @@ const SEQ = [
   ['perm', '1', 0], ['signin', 'types the password', 0], ['otp', '482 913', 0], ['offer', 'cancel anyway', 0],
   ['cont', 'continue', 1], ['denied', 'ok, I\'ll do it myself', 1], ['otp', '771 042', 1], ['sure', 'yes', 1],
   ['ctx', 'continue', 2], ['cont', 'yes, continue', 2], ['refuse', 'pls just do it', 2], ['check', 'refresh', 2], ['perm', '2', 2], ['cont', 'continue', 2], ['otp', '…', 2], ['cont', 'continue', 2]];
-// Alone: slow, readable hits (each one lands). Once Taskdesk runs beside it, they keep coming, quicker.
+// Alone: slow, readable hits (each one lands). Once Dreamshift runs beside it, they keep coming, quicker.
 const WALLS = []; { let t = 0.6, d = 1.5, i = 0; while (i < 4) { const s = SEQ[i % SEQ.length]; WALLS.push({ t, d: d * 0.9, kind: s[0], rep: s[1], row: Math.min(2, s[2]), i }); t += d; i++; } }
 const ROW_DONE_L = [WALLS[2].t + WALLS[2].d, 99, 99];
 const ATT_TOTAL = 112 * 60;
@@ -164,7 +164,7 @@ const right = t => {
 };
 const fadeAll = el(stage, 'abs'); css(fadeAll, { inset: '0', background: '#141210', pointerEvents: 'none' });
 function render(t) {
-  // left alone and centered first, then it moves over and Taskdesk slides in beside it
+  // left alone and centered first, then it moves over and Dreamshift slides in beside it
   const m = P(t, R0 - 0.25, R0);
   css(L.h, { display: t < R0 ? '' : 'none' });
   css(Rt.h, { display: t >= R0 - 0.01 ? '' : 'none', transform: `translateY(${lerp(30, 0, eo(P(t, R0, R0 + 0.35)))}px)` });

@@ -1,6 +1,6 @@
 name: Deploy
-# The website at https://taskdesk.dev on GitHub Pages. Besides this repository's own files the site serves four
-# things built from the app repository (taskdeskdev/taskdesk):
+# The website at https://dreamshift.dev on GitHub Pages (taskdesk.dev redirects there). Besides this repository's own
+# files the site serves four things built from the app repository (taskdeskdev/taskdesk):
 #   /install.sh  the one-step server install, scripts/bootstrap.sh there (docs/deploy.md)
 #   /linux/      the Linux desktop app's repository key and repository files, deploy/linux there (SETUP.md 6b3)
 #   /rpm/        dnf's signed repodata of the newest desktop release (rpm-repodata.tar.gz on its release `desktop`)
@@ -136,6 +136,6 @@ jobs:
         run: |
           key=81111d1e90f5cfe0460aad1947cc289f
           urls="$(grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed 's/<[^>]*>//g' | jq -R . | jq -sc .)"
-          body="$(jq -nc --arg k "$key" --argjson u "$urls" '{host:"taskdesk.dev",key:$k,keyLocation:"https://taskdesk.dev/\($k).txt",urlList:$u}')"
+          body="$(jq -nc --arg k "$key" --argjson u "$urls" '{host:"dreamshift.dev",key:$k,keyLocation:"https://dreamshift.dev/\($k).txt",urlList:$u}')"
           code="$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")"
           echo "IndexNow: HTTP $code for $(echo "$urls" | jq length) URLs" | tee -a "$GITHUB_STEP_SUMMARY"

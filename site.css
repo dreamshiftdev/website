@@ -1,4 +1,4 @@
-/* Taskdesk site: same system as the app. One 1120px column, flat sections, shadows only on real objects (screens, cards).
+/* Dreamshift site: same system as the app. One 1120px column, flat sections, shadows only on real objects (screens, cards).
    Every page shares the same top bar, notice and footer. No inline styles: a one-off spacing is a class here. */
 /* Geist and Geist Mono (SIL OFL 1.1, see fonts/OFL.txt), served from here so no visitor data goes to a font CDN. */
 @font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
