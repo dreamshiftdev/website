@@ -17,7 +17,8 @@ export const LIMITS = {
 };
 const MODEL = 'claude-haiku-5-5';
 const INDEX_URL = 'https://taskdesk.dev/help-index.json';
-const ORIGINS = ['https://taskdesk.dev', 'https://www.taskdesk.dev'];
+// The site moves to dreamshift.dev (Taskdesk is now Dreamshift); the old origins stay while taskdesk.dev redirects.
+const ORIGINS = ['https://dreamshift.dev', 'https://www.dreamshift.dev', 'https://taskdesk.dev', 'https://www.taskdesk.dev'];
 const MAIL = 'support@taskdesk.dev'; // private-scan: allow the public support address
 
 const SYSTEM = `You are the support assistant on taskdesk.dev, the website of Taskdesk: an open-source app (MIT) for background Claude Code agents (and other engines) that people run on their own computer or server and use from a desktop app, the browser and phone apps.

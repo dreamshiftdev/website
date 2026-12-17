@@ -58,6 +58,18 @@ test('only the website may ask', async () => {
   assert.equal(none.status, 403);
 });
 
+test('the new and the old site origins may ask', async () => {
+  for (const origin of ['https://dreamshift.dev', 'https://www.dreamshift.dev', 'https://taskdesk.dev', 'https://www.taskdesk.dev']) {
+    const res = await handle(req(ask('hi'), { origin }), env(), { model: async function* () { yield 'ok'; }, loadIndex: async () => index });
+    assert.equal(res.status, 200, origin);
+    assert.equal(res.headers.get('access-control-allow-origin'), origin);
+  }
+  for (const origin of ['http://dreamshift.dev', 'https://evil.dreamshift.dev', 'https://dreamshift.dev.example']) {
+    const res = await handle(req(ask('hi'), { origin }), env(), { model: async function* () {}, loadIndex: async () => index });
+    assert.equal(res.status, 403, origin);
+  }
+});
+
 test('bad conversations are refused', async () => {
   const e = env();
   const deps = { model: async function* () {}, loadIndex: async () => index };
