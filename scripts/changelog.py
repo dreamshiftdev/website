@@ -21,6 +21,9 @@ SITE = 'https://dreamshift.dev'
 APP = os.environ.get('APP_REPO', 'taskdeskdev/taskdesk')
 REPO = f'https://github.com/{APP}'
 FEED = f'{SITE}/changelog/feed.xml'
+# The feed items' GUIDs keep the repository's first name for good, whatever APP_REPO says: the GitHub organization
+# moves from taskdeskdev to dreamshiftdev, and a new prefix would make feed readers show every release again.
+GUID_PREFIX = 'taskdeskdev/taskdesk'
 root = pathlib.Path(__file__).resolve().parent.parent
 HIGHLIGHTS = 15  # notes with more list items than this show this many up front and fold the rest, grouped
 try:
@@ -551,7 +554,7 @@ def feed(entries):
         items.append(f'''  <item>
     <title>{html.escape(t)}</title>
     <link>{SITE}/changelog/#{html.escape(e["tag"])}</link>
-    <guid isPermaLink="false">{html.escape(APP)}@{html.escape(e["tag"])}</guid>
+    <guid isPermaLink="false">{GUID_PREFIX}@{html.escape(e["tag"])}</guid>
     <pubDate>{rfc(e["date"])}</pubDate>
     <description>{html.escape(e["feed_notes"] or "No release notes.")}</description>
   </item>''')
