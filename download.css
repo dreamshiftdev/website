@@ -1,6 +1,11 @@
 /* The download page. The channel colours the whole page: stable Ember (the brand colour), beta Flare Rose with solar flares on the horizon (flares.js). */
 body { --ch: #c2410c; --ch-hi: #f56e1e; --ch-soft: rgb(245 110 30 / .10); --ch-line: rgb(245 110 30 / .34); --ch-fill: #c2410c; --ch-on: #ffffff; --ch-lit: #e2622a; }
 body.beta { --ch: #be185d; --ch-hi: #ff4f8b; --ch-soft: rgb(255 79 139 / .12); --ch-line: rgb(255 79 139 / .38); --ch-fill: #ff4f8b; --ch-on: #1a0610; --ch-lit: #ff7aa8; }
+/* Beta recolours every main button and link on the page, the top bar's Download and the closing included. */
+body.beta { --primary: #ff4f8b; --primary-hv: #ff6b9e; --on-primary: #1a0610; --link: #be185d; }
+body.beta .dk, body.beta .top { --go: #ff4f8b; --go-ink: #ff7aa8; }
+body.beta .dl-chev { border-left-color: rgb(26 6 16 / .22); }
+.btn-primary, .dl-btn, .dl-chev { transition: background .35s, color .35s; }
 body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, border-color .35s, color .35s, box-shadow .35s; }
 
 .dl-hero { padding: 64px 0 52px; }
@@ -45,11 +50,14 @@ body.beta .dl-hero { background:
 
 .dls { padding: 48px 0 72px; transition: background .35s; }
 body.beta .dls { background: linear-gradient(#ffe4ee, #fff6f9 240px, #fff6f9); }
-body.beta .dl-hero { --planet: #ffe4ee; } /* the planet runs on into the pink of the beta downloads below */
+body.beta .dl-hero { --planet: #ffe4ee; }
+body.beta .endcta.dk { --cap: #fff6f9; } /* the closing's sphere is the pink of the downloads above it */ /* the planet runs on into the pink of the beta downloads below */
 body.beta { --line: #f6d3df; }
 @media (prefers-color-scheme: dark) {
   body.beta .dls { background: none; }
   body.beta .dl-hero { --planet: var(--bg); }
+  body.beta { --link: #ff7aa8; }
+  body.beta .endcta.dk { --cap: var(--bg); }
   body.beta { --line: #3d2530; --ch: #ff4f8b; }
 }
 .dl-os { margin-bottom: 36px; }
@@ -195,3 +203,27 @@ body.beta { --line: #f6d3df; }
 /* The computer downloads on the apps page: the download page's card inside a dark section */
 .app-dl { margin: 40px 0 0; }
 .dk .app-dl .dl-card { color: var(--ink); }
+
+/* The closing at the bottom has the same horizon seen from below: on beta its rim is Flare Rose (also without WebGL),
+   and with WebGL flares.js hangs the same flares from it, burning down and growing back with the channel. */
+body.beta .endcta.dk { background:
+    linear-gradient(var(--cap) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 79 139 / .45) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(190 24 93 / .26) 80%, rgb(190 24 93 / 0) 100%),
+    var(--dk); }
+.endcta.dk.fx { position: relative; background: var(--dk); }
+.endcta.dk.fx .wrap { position: relative; z-index: 1; }
+.endcta .flares-sky { position: absolute; inset: 0; pointer-events: none; }
+.endcta .flares-sky.stable { background:
+    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 164 54 / .45) 92%, rgb(255 164 54 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(245 110 30 / .22) 80%, rgb(245 110 30 / 0) 100%); }
+.endcta .flares-sky.beta { opacity: 0; background:
+    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 79 139 / .45) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(190 24 93 / .26) 80%, rgb(190 24 93 / 0) 100%); }
+.endcta .flares.down { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; transform: scaleY(-1); }
+.endcta .flares-planet { position: absolute; inset: 0; pointer-events: none; --rim: #ffe89e;
+  background: linear-gradient(var(--cap) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }

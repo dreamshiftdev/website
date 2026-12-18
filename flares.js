@@ -6,8 +6,10 @@
 // It measures its own frames and draws smaller if a computer struggles. Reduced motion: one still frame.
 // Without WebGL the CSS horizon in Flare Rose stays (download.css).
 (function () {
-  var hero = document.querySelector('.dl-hero');
-  if (!hero || !window.WebGLRenderingContext) return;
+  // Two horizons: the hero's (planet below, flares rise) and the closing's at the bottom of the page (the sphere
+  // above, flares hang down from its rim). Each has its own small canvas and runs only while it is on screen.
+  var hosts = [[document.querySelector('.dl-hero'), false], [document.querySelector('.endcta.dk'), true]];
+  if (!hosts[0][0] || !window.WebGLRenderingContext) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -97,104 +99,109 @@
     '}'
   ].join('\n');
 
-  var cv, gl, prog, U = {}, on = false, life = 0, hue = 0, sky = [], cover, vis = false, raf = 0, t0 = 0, tBase = 0, scale = 0, last = 0, frames = 0, slow = 0;
-  var geo = { w: 0, h: 0, band: 0, cx: 0, cy: 0, rx: 0, ry: 0 };
+  hosts.forEach(function (h) { if (h[0]) horizon(h[0], h[1]); });
 
-  // Back to the plain CSS horizon (download.css), e.g. when the graphics driver drops the context.
-  function teardown() { [cv, cover].concat(sky).forEach(function (d) { if (d) d.remove(); }); sky = []; hero.classList.remove('fx'); }
-  function build() {
-    cv = document.createElement('canvas');
-    cv.className = 'flares';
-    cv.setAttribute('aria-hidden', 'true');
-    gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
-    if (!gl) return false;
-    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
-    if (!v || !f) return false;
-    prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
-    gl.useProgram(prog);
-    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uScale', 'uHeroH', 'uBand', 'uT', 'uK', 'uC', 'uR', 'uLife', 'uHue'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); gl = null; teardown(); });
-    // Behind the canvas the horizon's glow in both colours, cross-faded with the flares; in front the planet, sharp.
-    cover = document.createElement('div'); cover.className = 'flares-planet'; cover.setAttribute('aria-hidden', 'true');
-    hero.insertBefore(cover, hero.firstChild); hero.insertBefore(cv, cover);
-    sky = ['stable', 'beta'].map(function (c) { var d = document.createElement('div'); d.className = 'flares-sky ' + c; d.setAttribute('aria-hidden', 'true'); hero.insertBefore(d, cv); return d; });
-    hero.classList.add('fx');
-    return true;
-  }
+  function horizon(host, flip) {
+    var cv, gl, prog, U = {}, on = false, life = 0, hue = 0, sky = [], cover, vis = false, raf = 0, t0 = 0, tBase = 0, scale = 0, last = 0, frames = 0, slow = 0;
+    var geo = { w: 0, h: 0, band: 0, cx: 0, cy: 0, rx: 0, ry: 0 };
 
-  // The same ellipse as the CSS horizon (site.css: --rx of the width, --ry, --rp how far it peeks in).
-  function measure() {
-    var cs = getComputedStyle(hero), r = hero.getBoundingClientRect();
-    var rxv = cs.getPropertyValue('--rx').trim(), ry = parseFloat(cs.getPropertyValue('--ry')) || 300, rp = parseFloat(cs.getPropertyValue('--rp')) || 52;
-    var rx = /%$/.test(rxv) ? parseFloat(rxv) / 100 * r.width : parseFloat(rxv) || r.width * .92;
-    geo.w = r.width; geo.h = r.height; geo.rx = rx; geo.ry = ry; geo.cx = r.width / 2; geo.cy = r.height + ry - rp;
-    geo.band = Math.min(r.height, rp + 360);
-    // At most ~0.9 megapixels whatever the screen: the light is soft, so a Retina screen does not need every pixel.
-    if (!scale) scale = Math.min(Math.min(window.devicePixelRatio || 1, 2) * .7, Math.sqrt(900000 / Math.max(1, geo.w * geo.band)));
-    size();
+    // Back to the plain CSS horizon (download.css), e.g. when the graphics driver drops the context.
+    function teardown() { [cv, cover].concat(sky).forEach(function (d) { if (d) d.remove(); }); sky = []; host.classList.remove('fx'); }
+    function build() {
+      cv = document.createElement('canvas');
+      cv.className = flip ? 'flares down' : 'flares';
+      cv.setAttribute('aria-hidden', 'true');
+      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+      if (!gl) return false;
+      function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+      var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
+      if (!v || !f) return false;
+      prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      ['uRes', 'uScale', 'uHeroH', 'uBand', 'uT', 'uK', 'uC', 'uR', 'uLife', 'uHue'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); gl = null; teardown(); });
+      // Behind the canvas the horizon's glow in both colours, cross-faded with the flares; in front the planet, sharp.
+      cover = document.createElement('div'); cover.className = 'flares-planet'; cover.setAttribute('aria-hidden', 'true');
+      host.insertBefore(cover, host.firstChild); host.insertBefore(cv, cover);
+      sky = ['stable', 'beta'].map(function (c) { var d = document.createElement('div'); d.className = 'flares-sky ' + c; d.setAttribute('aria-hidden', 'true'); host.insertBefore(d, cv); return d; });
+      host.classList.add('fx');
+      return true;
+    }
+
+    // The same ellipse as the CSS horizon (site.css: --rx of the width, --ry, --rp how far it peeks in). The closing's
+    // sphere hangs from the top; its canvas is mirrored (CSS), so the same numbers describe it seen upside down.
+    function measure() {
+      var cs = getComputedStyle(host), r = host.getBoundingClientRect();
+      var rxv = cs.getPropertyValue('--rx').trim(), ry = parseFloat(cs.getPropertyValue('--ry')) || 300, rp = parseFloat(cs.getPropertyValue('--rp')) || 52;
+      var rx = /%$/.test(rxv) ? parseFloat(rxv) / 100 * r.width : parseFloat(rxv) || r.width * .92;
+      geo.w = r.width; geo.h = r.height; geo.rx = rx; geo.ry = ry; geo.cx = r.width / 2; geo.cy = r.height + ry - rp;
+      geo.band = Math.min(r.height, rp + (flip ? 250 : 360)); // the closing's band ends before its heading
+      // At most ~0.9 megapixels whatever the screen: the light is soft, so a Retina screen does not need every pixel.
+      if (!scale) scale = Math.min(Math.min(window.devicePixelRatio || 1, 2) * .7, Math.sqrt(900000 / Math.max(1, geo.w * geo.band)));
+      size();
+    }
+    function size() {
+      if (!gl) return;
+      var W = Math.max(1, Math.round(geo.w * scale)), H = Math.max(1, Math.round(geo.band * scale));
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      cv.style.height = geo.band + 'px';
+      gl.viewport(0, 0, W, H);
+      gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uScale, scale);
+      // The shader works in CSS px of the host; the canvas is the host's bottom band, so its y runs from the host's bottom.
+      gl.uniform1f(U.uHeroH, geo.band); gl.uniform1f(U.uBand, geo.band);
+      gl.uniform2f(U.uC, geo.cx, geo.cy - (geo.h - geo.band)); gl.uniform2f(U.uR, geo.rx, geo.ry);
+      gl.uniform1f(U.uK, Math.max(.45, Math.min(1, geo.w / 1300))); // smaller arches on narrow screens
+    }
+    // The page colours itself at once; the flares follow on their own time. Hue (Ember 0, Flare Rose 1) turns in about
+    // 1.4 s, life (gone 0, full 1) takes about 2.6 s to grow and 3 s to burn down, so the colour has turned before they go.
+    var HUE_S = 1.4, GROW_S = 2.6, DIE_S = 3;
+    function paint() {
+      var e = hue * hue * (3 - 2 * hue);
+      sky[0].style.opacity = 1 - e; sky[1].style.opacity = e;
+      // the planet's bright edge: Solar Gold #ffe89e on stable, pale rose #ffe3ec on beta
+      cover.style.setProperty('--rim', 'rgb(255 ' + Math.round(232 - 5 * e) + ' ' + Math.round(158 + 78 * e) + ')');
+    }
+    function draw(t) {
+      gl.uniform1f(U.uT, t); gl.uniform1f(U.uLife, life); gl.uniform1f(U.uHue, hue);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function step(dt) {
+      var goal = on ? 1 : 0;
+      hue += Math.max(-dt / HUE_S, Math.min(dt / HUE_S, goal - hue));
+      life += Math.max(-dt / DIE_S, Math.min(dt / GROW_S, goal - life));
+      paint();
+    }
+    function frame(now) {
+      raf = 0;
+      if (!running()) return;
+      if (!t0) t0 = now;
+      // A computer that cannot keep up gets a smaller canvas (the light is soft, it hardly shows).
+      if (last) { var dt = now - last; frames++; if (dt > 24) slow++; if (frames >= 90) { if (slow > 30 && scale > .35) { scale *= .78; size(); } frames = 0; slow = 0; } step(Math.min(dt, 100) / 1000); }
+      last = now;
+      draw(tBase + (now - t0) / 1000);
+      if (!on && life <= 0) { stop(); return; } // burnt down: the canvas is empty, nothing more to draw
+      raf = requestAnimationFrame(frame);
+    }
+    function running() { return gl && vis && !document.hidden && !reduce && (on || life > 0); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (t0) tBase += (last - t0) / 1000; t0 = 0; last = 0; }
+    function sync() {
+      on = document.body.classList.contains('beta');
+      if (on && !gl && !cv) { if (!build()) { gl = null; teardown(); return; } hue = 1; measure(); }
+      if (!gl) return;
+      // Off screen, in a hidden tab or with reduced motion there is nothing to watch: jump straight to the end.
+      if (reduce || !vis || document.hidden) { life = hue = on ? 1 : 0; paint(); draw(6.3); stop(); return; }
+      paint();
+      if (running()) { if (!raf) raf = requestAnimationFrame(frame); } else stop();
+    }
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }).observe(host);
+    else vis = true;
+    document.addEventListener('visibilitychange', sync);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (gl) { measure(); if (!raf) draw(6.3); } }).observe(host);
+    sync();
   }
-  function size() {
-    if (!gl) return;
-    var W = Math.max(1, Math.round(geo.w * scale)), H = Math.max(1, Math.round(geo.band * scale));
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    cv.style.height = geo.band + 'px';
-    gl.viewport(0, 0, W, H);
-    gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uScale, scale);
-    // The shader works in CSS px of the hero; the canvas is the hero's bottom band, so its y runs from the hero's bottom.
-    gl.uniform1f(U.uHeroH, geo.band); gl.uniform1f(U.uBand, geo.band);
-    gl.uniform2f(U.uC, geo.cx, geo.cy - (geo.h - geo.band)); gl.uniform2f(U.uR, geo.rx, geo.ry);
-    gl.uniform1f(U.uK, Math.max(.45, Math.min(1, geo.w / 1300))); // smaller arches on narrow screens
-  }
-  // The page colours itself at once; the flares follow on their own time. Hue (Ember 0, Flare Rose 1) turns in about
-  // 1.4 s, life (gone 0, full 1) takes about 2.6 s to grow and 3 s to burn down, so the colour has turned before they go.
-  var HUE_S = 1.4, GROW_S = 2.6, DIE_S = 3;
-  function paint() {
-    var e = hue * hue * (3 - 2 * hue);
-    sky[0].style.opacity = 1 - e; sky[1].style.opacity = e;
-    // the planet's bright edge: Solar Gold #ffe89e on stable, pale rose #ffe3ec on beta
-    cover.style.setProperty('--rim', 'rgb(255 ' + Math.round(232 - 5 * e) + ' ' + Math.round(158 + 78 * e) + ')');
-  }
-  function draw(t) {
-    gl.uniform1f(U.uT, t); gl.uniform1f(U.uLife, life); gl.uniform1f(U.uHue, hue);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-  function step(dt) {
-    var goal = on ? 1 : 0;
-    hue += Math.max(-dt / HUE_S, Math.min(dt / HUE_S, goal - hue));
-    life += Math.max(-dt / DIE_S, Math.min(dt / GROW_S, goal - life));
-    paint();
-  }
-  function frame(now) {
-    raf = 0;
-    if (!running()) return;
-    if (!t0) t0 = now;
-    // A computer that cannot keep up gets a smaller canvas (the light is soft, it hardly shows).
-    if (last) { var dt = now - last; frames++; if (dt > 24) slow++; if (frames >= 90) { if (slow > 30 && scale > .35) { scale *= .78; size(); } frames = 0; slow = 0; } step(Math.min(dt, 100) / 1000); }
-    last = now;
-    draw(tBase + (now - t0) / 1000);
-    if (!on && life <= 0) { stop(); return; } // burnt down: the canvas is empty, nothing more to draw
-    raf = requestAnimationFrame(frame);
-  }
-  function running() { return gl && vis && !document.hidden && !reduce && (on || life > 0); }
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (t0) tBase += (last - t0) / 1000; t0 = 0; last = 0; }
-  function sync() {
-    on = document.body.classList.contains('beta');
-    if (on && !gl && !cv) { if (!build()) { gl = null; teardown(); return; } hue = 1; measure(); }
-    if (!gl) return;
-    // Off screen, in a hidden tab or with reduced motion there is nothing to watch: jump straight to the end.
-    if (reduce || !vis || document.hidden) { life = hue = on ? 1 : 0; paint(); draw(6.3); stop(); return; }
-    paint();
-    if (running()) { if (!raf) raf = requestAnimationFrame(frame); } else stop();
-  }
-  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }).observe(hero);
-  else vis = true;
-  document.addEventListener('visibilitychange', sync);
-  if ('ResizeObserver' in window) new ResizeObserver(function () { if (gl) { measure(); if (!raf) draw(6.3); } }).observe(hero);
-  sync();
 })();

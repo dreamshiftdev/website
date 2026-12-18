@@ -316,7 +316,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     chev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     var menu = document.createElement('div');
     menu.className = 'dl-menu'; menu.hidden = true;
-    menu.innerHTML = ITEMS.map(function (i) { return '<a href="' + DIR + '#' + i[2] + '">' + icon(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') + '<a class="all" href="' + DIR + '"><span>All downloads</span></a>';
+    // On beta the menu leads to the downloads page's beta view (and its own section there).
+    function fill() { var d = DIR + (CH === 'beta' ? '?channel=beta' : ''); menu.innerHTML = ITEMS.map(function (i) { return '<a href="' + d + '#' + i[2] + '">' + icon(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') + '<a class="all" href="' + d + '"><span>All downloads</span></a>'; }
+    fill(); document.addEventListener('td:dl', fill);
     btn.insertAdjacentElement('afterend', chev);
     chev.insertAdjacentElement('afterend', menu);
     btn.classList.add('has-chev');
@@ -325,6 +327,12 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     document.addEventListener('click', function (e) { if (!menu.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   })();
+  // The downloads page has its own Stable/Beta picker ([data-chan], download.js), which colours the page (body.beta):
+  // the top bar's button and menu follow it there, so on beta they hand out the beta builds too.
+  if (document.querySelector('[data-chan]')) new MutationObserver(function () {
+    var c = document.body.classList.contains('beta') ? 'beta' : 'stable';
+    if (c !== CH) { CH = c; render(); }
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   // Chrome and Edge name the chip on request: an Intel Mac then gets the Intel build.
   var uad = navigator.userAgentData;
   if (MAC_SPLIT && mine === 'mac' && uad && uad.getHighEntropyValues) {
