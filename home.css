@@ -26,8 +26,8 @@
 .hero2 .rebrand-pill img { width: 20px; height: 20px; border-radius: 5px; flex: none; margin-left: -7px; box-shadow: 0 0 0 1px rgb(250 250 248 / .22); }
 .hero2 .rebrand-pill span { color: var(--dk-ink); margin-left: 2px; }
 .hero2 .brand { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.6vw, 22px); margin-bottom: var(--s); }
-.hero2 .mark { display: block; flex: none; width: clamp(52px, calc(var(--u) * .058), 118px); height: auto; }
-.hero2 .word { font-family: var(--serif); font-weight: 600; letter-spacing: -0.025em; line-height: 1; font-size: clamp(28px, calc(var(--u) * .033), 64px); }
+.hero2 .mark { display: block; flex: none; width: clamp(60px, calc(var(--u) * .074), 150px); height: auto; }
+.hero2 .word { font-family: var(--serif); font-weight: 600; letter-spacing: -0.025em; line-height: 1; font-size: clamp(40px, calc(var(--u) * .049), 100px); } /* as big as the headline */
 /* On a page that moves the word up into the top bar: the bar's own logo and word wait (keeps its room) until the flying ones have landed. */
 .top.wordwait .logo span, .top.wordwait .logo img { visibility: hidden; }
 .top.anim > .wrap > nav { transition: opacity .3s ease, visibility .3s; }
@@ -179,4 +179,4 @@
 /* Phones: three lines, "The Open Source / AI Workspace / for Founders"; the type shrinks so the longest phrase still fits on one line. */
 @media (max-width: 640px) { .hero2 h1 { font-size: min(40px, 10.4vw); } .hero2 h1 .rot { white-space: nowrap; } }
 /* The hero's content sits a little above the middle: a shorter gap under the top bar than above the horizon. */
-.hero2.dk { align-items: start; padding-top: calc(var(--s) * .75); padding-bottom: calc(var(--rp) + var(--s)); }
+.hero2.dk { align-items: start; padding-top: calc(var(--s) * .4); padding-bottom: calc(var(--rp) + var(--s)); }
