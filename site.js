@@ -305,8 +305,13 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     // The hero's line under its button and the closing buttons (Safari and Firefox on a Mac) carry the Intel link too.
     [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = alt + other; });
     [].forEach.call(document.querySelectorAll('[data-dl-intel]'), function (el) { el.remove(); });
+    // Right under the download button, like everywhere else: the button and the link share a column.
     if (alt) [].forEach.call(document.querySelectorAll('.endcta [data-dl-btn]'), function (el) {
-      (el.closest('.cta') || el).insertAdjacentHTML('afterend', alt.replace('<a ', '<a data-dl-intel '));
+      if (!el.parentNode.classList.contains('dl-col')) {
+        var col = document.createElement('div'); col.className = 'dl-col';
+        el.parentNode.insertBefore(col, el); col.appendChild(el);
+      }
+      el.insertAdjacentHTML('afterend', alt.replace('<a ', '<a data-dl-intel '));
     });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));

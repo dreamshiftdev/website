@@ -191,8 +191,9 @@
 .endcta .faces svg { width: 100%; height: 100%; }
 .endcta h2 { font-size: clamp(36px, 5vw, 68px); line-height: 1; letter-spacing: -0.05em; margin: 0 auto; max-width: 14em; }
 .endcta p { margin: 20px auto 0; max-width: 34em; color: var(--dk-muted); font-size: var(--fs-lede); }
-.endcta .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
-.endcta .dl-alt { margin: 16px auto 0; color: var(--dk-muted); text-decoration-color: var(--dk-line); }
+.endcta .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: flex-start; margin-top: 32px; }
+.endcta .dl-col { display: flex; flex-direction: column; align-items: center; }
+.endcta .dl-alt { margin: 12px auto 0; color: var(--dk-muted); text-decoration-color: var(--dk-line); }
 .endcta .dl-alt:hover { color: var(--dk-ink); }
 
 /* ---------- Apps ---------- */
@@ -354,6 +355,7 @@
 /* Phones: the hero and closing buttons stack at one width; small labels stay on one line. */
 @media (max-width: 640px) {
   .phero .cta, .endcta .cta { flex-direction: column; align-items: stretch; max-width: 340px; }
+  .endcta .dl-col .btn { width: 100%; }
   /* Closing block: the buttons share the width of the store badge, and the section is not taller than its content. */
   .endcta { padding: 88px 0 72px; }
   .endcta .cta { width: fit-content; max-width: 100%; margin-top: 28px; gap: 10px; }
