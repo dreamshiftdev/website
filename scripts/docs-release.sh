@@ -5,10 +5,10 @@
 # Run by the deploy workflow; it fails on any problem, and the workflow then ships the committed copy of docs/ and a
 # help index of master alone.
 #   scripts/docs-release.sh <this repository's checkout> <the site folder being built> <a checkout of the app's master>
-# Needs gh (GH_TOKEN), jq, git, python3 with venv. APP_REPO defaults to taskdeskdev/taskdesk.
+# Needs gh (GH_TOKEN), jq, git, python3 with venv. APP_REPO defaults to dreamshiftdev/dreamshift.
 set -euo pipefail
 site="$1"; out="$2"; master="$3"
-repo="${APP_REPO:-taskdeskdev/taskdesk}"
+repo="${APP_REPO:-dreamshiftdev/dreamshift}"
 tmp="${RUNNER_TEMP:-$(mktemp -d)}"
 
 list="$(gh release list -R "$repo" -L 100 --json tagName,isPrerelease,publishedAt)"

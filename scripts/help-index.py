@@ -12,7 +12,7 @@
 # Without --stable (the tags could not be read) it indexes master alone, without channel labels, as before.
 import argparse, json, pathlib, re, subprocess
 
-REPO = 'https://github.com/taskdeskdev/taskdesk/blob/'
+REPO = 'https://github.com/dreamshiftdev/dreamshift/blob/'
 # Notes for the people who build Dreamshift, not for the people who use it.
 SKIP = {'RELEASING.md', 'onboarding-research.md', 'server-parity.md', 'session-reattach.md', 'ui.md'}
 # Sections of skipped files the chat should still know: what the update channels are.

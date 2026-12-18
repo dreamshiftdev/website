@@ -36,7 +36,7 @@
       <a href="get-started.html" aria-current="page">Setup guide</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="get-started.html" aria-current="page">Get started</a>
   </div>
 </header>
@@ -60,7 +60,7 @@
       </div>
       <div class="gs-dl">
         <p class="gs-step"><b>1</b>Download the app</p>
-        <div class="dlbox" data-dl data-glide><p>The desktop app for <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/TaskdeskSetup.exe">Windows</a>, <a href="download.html">Mac</a> or <a href="https://github.com/taskdeskdev/taskdesk/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a>, and <a href="mobile.html">the phone app</a>.</p></div>
+        <div class="dlbox" data-dl data-glide><p>The desktop app for <a href="https://github.com/dreamshiftdev/dreamshift/releases/download/desktop/TaskdeskSetup.exe">Windows</a>, <a href="download.html">Mac</a> or <a href="https://github.com/dreamshiftdev/dreamshift/releases/download/desktop/Taskdesk-x86_64.AppImage">Linux</a>, and <a href="mobile.html">the phone app</a>.</p></div>
       </div>
     </div>
   </section>
@@ -127,7 +127,7 @@
           <summary>You already have a server</summary>
           <p>On a fresh Ubuntu 24.04 machine, run this over SSH. It ends with a join code for the desktop app on your computer. Your phone gets its own code there afterwards: Settings › Dreamshift network › Add a phone.</p>
           <div class="copy-box"><code id="oneliner" data-ch-cmd="curl -fsSL https://dreamshift.dev/install.sh | sudo bash">curl -fsSL https://dreamshift.dev/install.sh | sudo bash</code><button class="copy-btn" type="button" data-copy="#oneliner">Copy</button></div>
-          <p class="note2"><a href="https://github.com/taskdeskdev/taskdesk/blob/master/scripts/bootstrap.sh">Read the script first</a> · <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">Every step by hand</a> · <a href="https://github.com/taskdeskdev/taskdesk">Saves you time? Star it on GitHub</a></p>
+          <p class="note2"><a href="https://github.com/dreamshiftdev/dreamshift/blob/master/scripts/bootstrap.sh">Read the script first</a> · <a href="https://github.com/dreamshiftdev/dreamshift/blob/master/SETUP.md">Every step by hand</a> · <a href="https://github.com/dreamshiftdev/dreamshift">Saves you time? Star it on GitHub</a></p>
         </details>
         <details id="devices">
           <summary>Adding more devices later</summary>
@@ -187,8 +187,8 @@
         <details><summary>What does it cost?</summary><p>Dreamshift is free. You pay your cloud provider for the server (about $24 to $48 a month) and your model provider as usual, for example your Claude subscription.</p></details>
         <details><summary>Why a server?</summary><p>Agents work through the night and while your laptop is closed. You answer them from your computer or your phone.</p></details>
         <details><summary>Is the server on the internet?</summary><p>The app and its API are not. The server runs its own private network (WireGuard, coordinated by Headscale on the server), and only devices that joined with a code reach it. No Dreamshift service sits in between. <a href="security.html#network">More on security</a></p></details>
-        <details><summary>Already on Tailscale?</summary><p>You do not need it: the server brings its own network. A server set up on a tailnet before moves to the Dreamshift network with one command. <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md#a-server-set-up-on-tailscale">How</a></p></details>
-        <details><summary>Can I do it all by hand?</summary><p>Yes: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
+        <details><summary>Already on Tailscale?</summary><p>You do not need it: the server brings its own network. A server set up on a tailnet before moves to the Dreamshift network with one command. <a href="https://github.com/dreamshiftdev/dreamshift/blob/master/docs/deploy.md#a-server-set-up-on-tailscale">How</a></p></details>
+        <details><summary>Can I do it all by hand?</summary><p>Yes: <a href="https://github.com/dreamshiftdev/dreamshift/blob/master/SETUP.md">SETUP.md</a> has every step, and <a href="https://github.com/dreamshiftdev/dreamshift/blob/master/docs/deploy.md">the deploy guide</a> explains what the installer does.</p></details>
       </div>
     </div>
   </section>
@@ -204,7 +204,7 @@
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="download.html">Downloads</a><a href="docs/">Docs</a><a href="faq.html">FAQ</a><a href="changelog/">Changelog</a><a href="privacy.html">Privacy</a><a href="brand.html">Brand</a><a href="legal.html">Legal notice</a><a href="careers.html">Careers</a><a href="team.html">Team</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>

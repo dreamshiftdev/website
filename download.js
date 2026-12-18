@@ -3,8 +3,8 @@
 // mobile.html loads it too for its download rows and store badges: it has no channel picker, terminal or server box,
 // so every element below may be missing.
 (function () {
-  var REPO = 'https://github.com/taskdeskdev/taskdesk/releases';
-  var API = 'https://api.github.com/repos/taskdeskdev/taskdesk/releases/tags/';
+  var REPO = 'https://github.com/dreamshiftdev/dreamshift/releases';
+  var API = 'https://api.github.com/repos/dreamshiftdev/dreamshift/releases/tags/';
   var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   var touch = navigator.maxTouchPoints > 1;
   var os = /iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(pf) && touch) ? 'ios' : /Android/i.test(ua) ? 'android'

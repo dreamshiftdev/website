@@ -8,11 +8,11 @@
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $repo = 'https://github.com/taskdeskdev/taskdesk/releases'
+  $repo = 'https://github.com/dreamshiftdev/dreamshift/releases'
   $channel = if ($env:TASKDESK_CHANNEL) { $env:TASKDESK_CHANNEL } else { 'stable' }
   $tag = 'desktop'
   if ($channel -eq 'beta') {
-    $r = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/taskdeskdev/taskdesk/releases/tags/desktop-beta'
+    $r = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/dreamshiftdev/dreamshift/releases/tags/desktop-beta'
     if ($r.body -match '(desktop-v[0-9][0-9.]*)') { $tag = $Matches[1] }
     else { throw 'taskdesk: the beta build is not reachable right now; try again later or use stable' }
   } elseif ($channel -ne 'stable') { throw "taskdesk: unknown channel '$channel' (stable or beta)" }

@@ -37,7 +37,7 @@
       <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
@@ -49,9 +49,9 @@
 <p>Thanks for your interest. Bug reports, ideas and pull requests are welcome.</p>
 <p>You do not need to write code to help: <strong>an issue is enough.</strong> The Taskdesk team reads every issue and fixes the bugs and builds the ideas we agree on. A pull request is welcome when you (or your agent) can make the change, but never required.</p>
 <ul>
-<li><strong>Questions and setup help:</strong> <a href="https://github.com/taskdeskdev/taskdesk/discussions">Discussions</a> or the <a href="https://discord.gg/2MFMbFEd">Discord server</a>.</li>
+<li><strong>Questions and setup help:</strong> <a href="https://github.com/dreamshiftdev/dreamshift/discussions">Discussions</a> or the <a href="https://discord.gg/2MFMbFEd">Discord server</a>.</li>
 <li><strong>Bugs and ideas:</strong> open an issue with the templates.</li>
-<li><strong>Security issues:</strong> do not open a public issue. See <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md">SECURITY.md</a>.</li>
+<li><strong>Security issues:</strong> do not open a public issue. See <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SECURITY.md">SECURITY.md</a>.</li>
 <li><strong>Bigger changes:</strong> open an issue first, so we can agree on the approach before you spend time on it.</li>
 </ul>
 <h2 id="report-with-your-agent-the-preferred-way">Report with your agent (the preferred way)</h2>
@@ -65,8 +65,8 @@
 <p>If you decide to contribute a fix separately, see <a href="#pull-requests">Pull requests</a>.</p>
 <p>Taskdesk can also send a report privately to the team (Send privately); use that for anything you do not want in public.</p>
 <h2 id="first-run-linux-or-macos-about-5-minutes">First run (Linux or macOS, about 5 minutes)</h2>
-<p>You need Node 22.18 or newer and pnpm. With nvm, run <code>nvm install</code> before <code>nvm use</code>: <code>.nvmrc</code> selects major version 22, and <code>nvm use</code> on its own can pick an older installed 22.x that is below 22.18. Check <code>node -v</code> reports 22.18 or higher. On Windows use WSL: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/windows-wsl.md">docs/windows-wsl.md</a> walks you through it.</p>
-<pre><code class="language-bash">git clone https://github.com/taskdeskdev/taskdesk &amp;&amp; cd taskdesk
+<p>You need Node 22.18 or newer and pnpm. With nvm, run <code>nvm install</code> before <code>nvm use</code>: <code>.nvmrc</code> selects major version 22, and <code>nvm use</code> on its own can pick an older installed 22.x that is below 22.18. Check <code>node -v</code> reports 22.18 or higher. On Windows use WSL: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/windows-wsl.md">docs/windows-wsl.md</a> walks you through it.</p>
+<pre><code class="language-bash">git clone https://github.com/dreamshiftdev/dreamshift &amp;&amp; cd taskdesk
 corepack enable pnpm            # pnpm in the version package.json names
 pnpm install
 pnpm build                      # the web UI into dist/
@@ -74,9 +74,9 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 </code></pre>
 <p>On Linux, <code>pnpm install</code> builds <code>node-pty</code> from source (it ships no Linux build), so it needs Python 3, make and a C++ compiler: <code>sudo apt install build-essential python3</code> on Debian and Ubuntu.</p>
 <p>Open http://127.0.0.1:5271. The UI, settings and most pages work at once; agents need a model account (a Claude Code login, or another provider in Settings). <code>/tmp/td-dev</code> holds all data of this instance: delete it to start fresh. <code>pnpm typecheck</code> and <code>pnpm test</code> (about a minute) need nothing else: most issues need no Mac and no model login.</p>
-<p>Looking for something to start with? Issues labelled <a href="https://github.com/taskdeskdev/taskdesk/labels/good%20first%20issue">good first issue</a> are small and name the files to look at. Comment on one so nobody else picks it, and ask in the issue when you are stuck.</p>
+<p>Looking for something to start with? Issues labelled <a href="https://github.com/dreamshiftdev/dreamshift/labels/good%20first%20issue">good first issue</a> are small and name the files to look at. Comment on one so nobody else picks it, and ask in the issue when you are stuck.</p>
 <h2 id="develop">Develop</h2>
-<p>You need Node 22.18 or newer and pnpm (<code>pnpm install</code>, then <code>pnpm typecheck</code> and <code>pnpm test</code> work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with <code>./scripts/install.sh</code> (see <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md">SETUP.md</a>). Taskdesk itself then runs its own copy of the trunk (<code>~/.taskdesk/app</code>, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with <code>TASKDESK_INSTALL_HERE=1 ./scripts/install.sh</code> (back to the copy: <code>./scripts/update-mac.sh</code>), then:</p>
+<p>You need Node 22.18 or newer and pnpm (<code>pnpm install</code>, then <code>pnpm typecheck</code> and <code>pnpm test</code> work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with <code>./scripts/install.sh</code> (see <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md">SETUP.md</a>). Taskdesk itself then runs its own copy of the trunk (<code>~/.taskdesk/app</code>, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with <code>TASKDESK_INSTALL_HERE=1 ./scripts/install.sh</code> (back to the copy: <code>./scripts/update-mac.sh</code>), then:</p>
 <table>
 <thead>
 <tr>
@@ -103,39 +103,39 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-dev TASKDE
 <pre><code class="language-bash">env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKDESK_PORT=5271 node server/index.ts   # then open http://127.0.0.1:5271
 </code></pre>
 <p><code>env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET</code> keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets. A test instance still runs as you and sees your own Claude Code setup (<code>~/.claude</code>, your memory); it never changes your <code>~/.claude/settings.json</code>, but only a separate <code>HOME</code> (<code>HOME=/tmp/td-home</code>) isolates it fully.</p>
-<p><a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CLAUDE.md">CLAUDE.md</a> explains how the code base runs and its rules; <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/.claude/rules">.claude/rules/</a> has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.</p>
+<p><a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/CLAUDE.md">CLAUDE.md</a> explains how the code base runs and its rules; <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/.claude/rules">.claude/rules/</a> has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.</p>
 <h2 id="pull-requests">Pull requests</h2>
 <ul>
 <li>Before starting on an issue, check its comments and open pull requests first, and leave a short comment saying you take it so nobody else duplicates the work. A claim with no PR after ~3 days is free again.</li>
 <li>One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.</li>
 <li>Before you push: <code>pnpm typecheck</code> and <code>pnpm test</code>. <code>pnpm test</code> gives every test file a data folder of its own under the tmp folder, never your real <code>~/.taskdesk</code>; to run one file by hand: <code>node --import ./server/testenv.ts --test server/x.test.ts</code>. CI runs both and a build, plus <code>pnpm licenses:check</code> (run it when you change dependencies) and <code>shellcheck -S warning</code> on every shell script (when you change one: <code>shellcheck -S warning &lt;file&gt;</code>; CI finds the scripts itself, every <code>*.sh</code> and every file with a sh or bash shebang).</li>
-<li>UI changes: add a screenshot or a short video. Build with the shared parts and tokens (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/design-system.md">docs/design-system.md</a>, the gallery at <code>#/design</code>); <code>pnpm design:check</code> runs in CI, and the "Design audit" workflow checks every page in a browser.</li>
+<li>UI changes: add a screenshot or a short video. Build with the shared parts and tokens (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/design-system.md">docs/design-system.md</a>, the gallery at <code>#/design</code>); <code>pnpm design:check</code> runs in CI, and the "Design audit" workflow checks every page in a browser.</li>
 <li>Keyboard first: every new action gets a key, shows it in its tooltip and is listed in the <code>?</code> help and the ⌘K palette.</li>
 <li>No keys, tokens or personal data in code, tests or fixtures.</li>
 <li>Pull requests are squash-merged.</li>
 </ul>
 <h2 id="license-of-contributions">License of contributions</h2>
-<p>Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/LICENSE">MIT license</a>, as GitHub's terms already say (<a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license">section D.6</a>). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.</p>
+<p>Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/LICENSE">MIT license</a>, as GitHub's terms already say (<a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license">section D.6</a>). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.</p>
 <h2 id="conduct">Conduct</h2>
-<p>Be kind and assume good intent. The <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere in the project.</p>
+<p>Be kind and assume good intent. The <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/CODE_OF_CONDUCT.md">Code of Conduct</a> applies everywhere in the project.</p>
 <h2 id="thank-you">Thank you</h2>
 <p>Thank you to everyone who reports a bug, answers a question or sends a pull request: Taskdesk gets better with each one. If Taskdesk is useful to you, a star helps other people find it.</p>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub. Plain text: <a href="contributing.md">contributing.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">
     <div class="wrap">
       <h2>Start with Dreamshift tonight.</h2>
       <p>Free and open source. Install it on your own server or computer in about 15 minutes.</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">Read the code</a></div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/dreamshiftdev/dreamshift">Read the code</a></div>
     </div>
   </section>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a><a href="../team.html">Team</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>

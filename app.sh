@@ -10,7 +10,7 @@
 # The server install is another script: https://dreamshift.dev/install.sh
 set -eu
 
-repo=https://github.com/taskdeskdev/taskdesk/releases
+repo=https://github.com/dreamshiftdev/dreamshift/releases
 channel=${TASKDESK_CHANNEL:-${TASKDESK_UPDATE_CHANNEL:-stable}}
 say() { printf 'taskdesk: %s\n' "$*" >&2; }
 die() { say "$*"; exit 1; }
@@ -19,7 +19,7 @@ command -v curl >/dev/null 2>&1 || die "needs curl"
 case $channel in
   stable) tag=desktop ;;
   beta)
-    tag=$(curl -fsSL https://api.github.com/repos/taskdeskdev/taskdesk/releases/tags/desktop-beta \
+    tag=$(curl -fsSL https://api.github.com/repos/dreamshiftdev/dreamshift/releases/tags/desktop-beta \
       | grep -o 'desktop-v[0-9][0-9.]*' | head -n 1) || true
     [ -n "$tag" ] || die "the beta build is not reachable right now; try again later or use stable"
     ;;

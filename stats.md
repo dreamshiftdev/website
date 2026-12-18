@@ -135,7 +135,7 @@ About these numbers
 
 ## What we count, and what we don’t.
 
-Every number comes from the public GitHub API of taskdeskdev/taskdesk . You can check each one yourself on GitHub. Windows end at the start of the current hour, in UTC.
+Every number comes from the public GitHub API of dreamshiftdev/dreamshift . You can check each one yourself on GitHub. Windows end at the start of the current hour, in UTC.
 
 We do not show how many pull requests an agent wrote. Our agents open pull requests with the account of the person who started the chat, so GitHub cannot tell the two apart, and we would rather leave a number out than guess it.
 

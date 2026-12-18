@@ -4,7 +4,7 @@
 import datetime, html, json, pathlib
 
 SITE = 'https://dreamshift.dev'
-REPO = 'https://github.com/taskdeskdev/taskdesk'
+REPO = 'https://github.com/dreamshiftdev/dreamshift'
 APPLY = 'hiring@dreamshift.dev'
 POSTED = '2026-12-09'
 VALID = '2027-03-31'
@@ -177,7 +177,7 @@ def role_body(r):
 def about_taskdesk():
     return ('<p>Dreamshift runs Claude Code, Codex and other agents on your own server, with your tools, logins and connectors. They work until the job is '
             'done and bring you only what needs you, on the web, the desktop and the phone. It is open source (MIT) and '
-            f'self-hosted: <a href="{REPO}">github.com/taskdeskdev/taskdesk</a>.</p>')
+            f'self-hosted: <a href="{REPO}">github.com/dreamshiftdev/dreamshift</a>.</p>')
 
 
 # Old role URLs that moved: each keeps working as a small page that sends the visitor on.

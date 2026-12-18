@@ -1,6 +1,6 @@
 name: Deploy
 # The website at https://dreamshift.dev on GitHub Pages (taskdesk.dev redirects there). Besides this repository's own
-# files the site serves four things built from the app repository (taskdeskdev/taskdesk):
+# files the site serves four things built from the app repository (dreamshiftdev/dreamshift):
 #   /install.sh  the one-step server install, scripts/bootstrap.sh there (docs/deploy.md)
 #   /linux/      the Linux desktop app's repository key and repository files, deploy/linux there (SETUP.md 6b3)
 #   /rpm/        dnf's signed repodata of the newest desktop release (rpm-repodata.tar.gz on its release `desktop`)
@@ -20,7 +20,7 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
-  # A release can ask for a deploy right away (POST /repos/taskdeskdev/website/dispatches, event_type "release").
+  # A release can ask for a deploy right away (POST /repos/dreamshiftdev/website/dispatches, event_type "release").
   # Nothing here commits or pushes, so no run can start another one.
   repository_dispatch:
     types: [release]
@@ -32,7 +32,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  APP_REPO: taskdeskdev/taskdesk
+  APP_REPO: dreamshiftdev/dreamshift
 jobs:
   deploy:
     runs-on: ubuntu-24.04

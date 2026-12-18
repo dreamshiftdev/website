@@ -1,5 +1,5 @@
 # Builds the live numbers of stats.html ("Dreamshift builds Dreamshift") from the public GitHub API of the app repository
-# (taskdeskdev/taskdesk): stats.json, plus the same numbers, the chart and the release table written into stats.html,
+# (dreamshiftdev/dreamshift): stats.json, plus the same numbers, the chart and the release table written into stats.html,
 # so the page reads right without JavaScript and the committed copy is the fallback when GitHub does not answer.
 #
 # Only public data, only counts: no names, no handles, no titles. The time windows end at the start of the current
@@ -10,7 +10,7 @@
 # rate limit (a run makes about 15 core requests and 4 search requests).
 import datetime, html, json, os, pathlib, re, statistics, sys, urllib.parse, urllib.request
 
-APP = os.environ.get('APP_REPO', 'taskdeskdev/taskdesk')
+APP = os.environ.get('APP_REPO', 'dreamshiftdev/dreamshift')
 API = 'https://api.github.com'
 root = pathlib.Path(__file__).resolve().parent.parent
 UTC = datetime.timezone.utc

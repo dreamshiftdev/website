@@ -18,7 +18,7 @@ import argparse, datetime, html, json, pathlib, re, shutil, subprocess, sys
 import markdown
 
 SITE = 'https://dreamshift.dev'
-REPO = 'https://github.com/taskdeskdev/taskdesk'
+REPO = 'https://github.com/dreamshiftdev/dreamshift'
 root = pathlib.Path(__file__).resolve().parent.parent
 
 # The site's own pages, for sitemap.xml and llms.txt: path, title, one line.
@@ -170,14 +170,14 @@ def page(title, desc, path, body, current='', date=None, canon=None):
     <div class="wrap">
       <h2>Start with Dreamshift tonight.</h2>
       <p>Free and open source. Install it on your own server or computer in about 15 minutes.</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">Read the code</a></div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/dreamshiftdev/dreamshift">Read the code</a></div>
     </div>
   </section>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a><a href="../team.html">Team</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>
@@ -266,7 +266,7 @@ def build(app, entries, out, ref, version, date, beta=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--app', required=True, help='checkout of taskdeskdev/taskdesk (the stable tag, or master)')
+    ap.add_argument('--app', required=True, help='checkout of dreamshiftdev/dreamshift (the stable tag, or master)')
     ap.add_argument('--version', help='the stable tag the checkout is at, e.g. v0.5.0')
     ap.add_argument('--date', help='its release date, YYYY-MM-DD')
     ap.add_argument('--beta-app', help='checkout at the newest beta tag, when it is newer than the stable one')

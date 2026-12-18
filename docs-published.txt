@@ -1,7 +1,7 @@
 # The docs that are public on dreamshift.dev (scripts/docs.py builds them from the newest stable release tag, and the
 # newest beta tag under /docs/beta/). Only the core pages go out; the rest of the app's docs/ folder stays on GitHub.
 # One line per page:
-#   slug | source file in taskdeskdev/taskdesk | title | description (meta description and the hub)
+#   slug | source file in dreamshiftdev/dreamshift | title | description (meta description and the hub)
 
 self-host | docs/deploy.md | Run Dreamshift on your own server | Your own Dreamshift server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.
 security-model | docs/security-model.md | Security model | What Dreamshift protects, what it does not, and what leaves your machine.

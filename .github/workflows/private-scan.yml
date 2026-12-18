@@ -1,7 +1,7 @@
 name: Private data scan
 
 # Keeps private and infra data out of this public repository, with the same scanner as the app repository
-# (kit/lib/privatescan.mjs in taskdeskdev/taskdesk) and the same PRIVATE_DENYLIST secret (hashes only).
+# (kit/lib/privatescan.mjs in dreamshiftdev/dreamshift) and the same PRIVATE_DENYLIST secret (hashes only).
 
 on:
   pull_request:

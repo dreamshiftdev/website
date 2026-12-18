@@ -1,4 +1,4 @@
-# Builds the changelog from the GitHub releases of the app repository (taskdeskdev/taskdesk): changelog/index.html
+# Builds the changelog from the GitHub releases of the app repository (dreamshiftdev/dreamshift): changelog/index.html
 # (the site's look) and changelog/feed.xml (RSS 2.0). Newest first; versioned releases (v1.2.3, marked stable or beta) get their
 # notes, the desktop builds (desktop-v1.2.3) are listed under the release of the same minor version. Rolling tags
 # (desktop, android-preview) are left out.
@@ -18,7 +18,7 @@ import datetime, hashlib, html, json, os, pathlib, re, sys, urllib.request
 from email.utils import format_datetime
 
 SITE = 'https://dreamshift.dev'
-APP = os.environ.get('APP_REPO', 'taskdeskdev/taskdesk')
+APP = os.environ.get('APP_REPO', 'dreamshiftdev/dreamshift')
 REPO = f'https://github.com/{APP}'
 FEED = f'{SITE}/changelog/feed.xml'
 # The feed items' GUIDs keep the repository's first name for good, whatever APP_REPO says: the GitHub organization

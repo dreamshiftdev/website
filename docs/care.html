@@ -37,7 +37,7 @@
       <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
@@ -136,14 +136,14 @@ for everyone.</p>
 <h2 id="4-report-upstream">4. Report upstream</h2>
 <p>When the cause of a failure is in Taskdesk itself (its code, prompts, kit or an update; not the person's own job or
 script, not a service outside), the nightly run reports it to the Taskdesk project, <strong>on by default</strong>, without a click.
-This is the one exception to "nothing leaves without a click" (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a>); the manual flows stay as they are.</p>
-<p><strong>In short</strong> (the summaries in <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a> and <a href="security-model.html">security-model.md</a> point here):</p>
+This is the one exception to "nothing leaves without a click" (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a>); the manual flows stay as they are.</p>
+<p><strong>In short</strong> (the summaries in <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a> and <a href="security-model.html">security-model.md</a> point here):</p>
 <ul>
 <li><strong>Default:</strong> on (<code>issue</code>) for every person, on servers and computers alike.</li>
 <li><strong>What goes without a click:</strong> only the nightly care run's reports of failures whose cause is in Taskdesk itself. The
   immediate repair turns report nothing (they only mark the cause for the nightly run). Report a bug (⇧Q), the offer
   cards and an agent's draft card still wait for the person's click.</li>
-<li><strong>Public or private:</strong> with the person's own GitHub login, a <strong>public</strong> issue in <code>taskdeskdev/taskdesk</code> (or a comment
+<li><strong>Public or private:</strong> with the person's own GitHub login, a <strong>public</strong> issue in <code>dreamshiftdev/dreamshift</code> (or a comment
   on the same one) under that login. Without a GitHub login,
   <strong>privately</strong> to the Taskdesk team's report endpoint (<code>TASKDESK_REPORT_URL</code>); with <code>TASKDESK_REPORT_URL=off</code> nothing
   goes that way and the failure stays unreported.</li>
@@ -166,7 +166,7 @@ This is the one exception to "nothing leaves without a click" (<a href="https://
 <tbody>
 <tr>
 <td><code>issue</code> (default)</td>
-<td>With a GitHub login: searches open and closed issues and PRs of <code>taskdeskdev/taskdesk</code> (<code>TASKDESK_REPORT_REPO</code>) for the same problem; comments there with what is new, else opens one issue by the bug template: what happened, steps, versions, the masked error and trail, the suspected cause with file:line, a suggested fix. Without a GitHub login: the private report endpoint (<code>TASKDESK_REPORT_URL</code>, <code>POST /api/care/failures/&lt;id&gt;/send</code>). At most 3 new issues a night, one per cause.</td>
+<td>With a GitHub login: searches open and closed issues and PRs of <code>dreamshiftdev/dreamshift</code> (<code>TASKDESK_REPORT_REPO</code>) for the same problem; comments there with what is new, else opens one issue by the bug template: what happened, steps, versions, the masked error and trail, the suspected cause with file:line, a suggested fix. Without a GitHub login: the private report endpoint (<code>TASKDESK_REPORT_URL</code>, <code>POST /api/care/failures/&lt;id&gt;/send</code>). At most 3 new issues a night, one per cause.</td>
 </tr>
 <tr>
 <td><code>off</code></td>
@@ -242,21 +242,21 @@ that runs a checkout by hand (no channel file) refuses. The phone listener allow
 </tbody>
 </table>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/care.md">docs/care.md</a> on GitHub. Plain text: <a href="care.md">care.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/care.md">docs/care.md</a> on GitHub. Plain text: <a href="care.md">care.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">
     <div class="wrap">
       <h2>Start with Dreamshift tonight.</h2>
       <p>Free and open source. Install it on your own server or computer in about 15 minutes.</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">Read the code</a></div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/dreamshiftdev/dreamshift">Read the code</a></div>
     </div>
   </section>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a><a href="../team.html">Team</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>

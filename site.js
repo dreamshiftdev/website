@@ -157,7 +157,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Dreamshift question') + (body ? '&body=' + encodeURIComponent(body) : '');
   }
   function fail(m, note) { m.content = ''; m.note = note; }
-  var OFFLINE = 'I cannot answer right now. A person answers by email: <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or open an issue on <a href="https://github.com/taskdeskdev/taskdesk/issues" target="_blank" rel="noopener">GitHub</a>.';
+  var OFFLINE = 'I cannot answer right now. A person answers by email: <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or open an issue on <a href="https://github.com/dreamshiftdev/dreamshift/issues" target="_blank" rel="noopener">GitHub</a>.';
 
   function ask(q) {
     if (busy || !q.trim()) return;
@@ -227,7 +227,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
 // itself; Edge is a switch in the app (Settings › Care › Channel), not a download. The choice is kept per visitor
 // (localStorage) and can come in the address (?channel=beta). [data-ch-cmd] shows the server install line for it.
 (function () {
-  var BASE = 'https://github.com/taskdeskdev/taskdesk/releases/download/';
+  var BASE = 'https://github.com/dreamshiftdev/dreamshift/releases/download/';
   var CH = 'stable';
   try { CH = localStorage.getItem('td-channel') === 'beta' ? 'beta' : 'stable'; } catch (e) {}
   var q = /[?&]channel=(stable|beta)\b/.exec(location.search);

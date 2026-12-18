@@ -37,7 +37,7 @@
       <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
@@ -45,7 +45,7 @@
   <div class="wrap doc-wrap">
     <p class="doc-crumb"><a href="./">Docs</a> / Connectors</p>
     <article class="doc-body">
-<p><a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/README.md">← README</a></p>
+<p><a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/README.md">← README</a></p>
 <h1 id="connectors">Connectors</h1>
 <h2 id="find-and-add">Find and add</h2>
 <pre><code class="language-bash">taskdesk search notion
@@ -66,7 +66,7 @@
 <tbody>
 <tr>
 <td><code>tested</code></td>
-<td><strong>Recipes</strong> in <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/recipes.json"><code>recipes.json</code></a></td>
+<td><strong>Recipes</strong> in <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/recipes.json"><code>recipes.json</code></a></td>
 <td>Tested by us. For services whose vendor publishes no usable server (Slack, HubSpot, Cal.com, Qonto, Google Workspace), or where the vendor's server works better with a key (Linear)</td>
 </tr>
 <tr>
@@ -174,7 +174,7 @@ taskdesk level slack         # prints its level
 <tr>
 <td><code>slack</code></td>
 <td><code>SLACK_USER_TOKEN</code></td>
-<td>api.slack.com/apps → Create New App → <strong>From a manifest</strong> → paste <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/assets/slack-app-manifest.json"><code>assets/slack-app-manifest.json</code></a> → Install to Workspace → copy the User OAuth Token (<code>xoxp-…</code>). One app per workspace; more workspaces with <code>--account</code>. Details: <a href="#slack">Slack</a></td>
+<td>api.slack.com/apps → Create New App → <strong>From a manifest</strong> → paste <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/assets/slack-app-manifest.json"><code>assets/slack-app-manifest.json</code></a> → Install to Workspace → copy the User OAuth Token (<code>xoxp-…</code>). One app per workspace; more workspaces with <code>--account</code>. Details: <a href="#slack">Slack</a></td>
 </tr>
 <tr>
 <td><code>google</code></td>
@@ -199,11 +199,11 @@ taskdesk level slack         # prints its level
 </tbody>
 </table>
 <p>Each key is created by you, in your own account at that service. Don't share keys between people.</p>
-<p>The recipes' packages are pinned to a tested version (<code>slack-mcp-server@1.3.0</code>, <code>@hubspot/mcp-server@0.4.0</code>, <code>@calcom/cal-mcp@0.0.6</code>), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in <code>recipes.json</code>, test it, merge it to master; every Mac gets it within about 10 minutes (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/docs/same-setup.md">Same setup on every Mac</a>).</p>
+<p>The recipes' packages are pinned to a tested version (<code>slack-mcp-server@1.3.0</code>, <code>@hubspot/mcp-server@0.4.0</code>, <code>@calcom/cal-mcp@0.0.6</code>), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in <code>recipes.json</code>, test it, merge it to master; every Mac gets it within about 10 minutes (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/docs/same-setup.md">Same setup on every Mac</a>).</p>
 <h3 id="slack">Slack</h3>
 <p>The manifest asks for every user scope Claude could need: read and write in channels, private channels, DMs and group DMs (also starting new DMs), search, reactions, files, pins, bookmarks, saved items, reminders, canvases, lists, user groups, profiles, emoji and DND status. Claude acts as you and sees only what you can see.</p>
 <p>The server (<a href="https://github.com/korotovsky/slack-mcp-server">slack-mcp-server</a>) has all its write tools switched on: posting, reactions, reading file contents and marking as read. For what it has no tool for (uploading a file, a reminder, a canvas), Claude can call the Slack API with the same key.</p>
-<p><strong>App icon:</strong> Slack can't take the icon from the manifest. Under <strong>Basic Information</strong> → <strong>Display Information</strong> → <strong>App icon</strong>, upload <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/assets/slack-app-icon.png"><code>assets/slack-app-icon.png</code></a>, then Save Changes.</p>
+<p><strong>App icon:</strong> Slack can't take the icon from the manifest. Under <strong>Basic Information</strong> → <strong>Display Information</strong> → <strong>App icon</strong>, upload <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/assets/slack-app-icon.png"><code>assets/slack-app-icon.png</code></a>, then Save Changes.</p>
 <p><strong>Already have the app?</strong> api.slack.com/apps → your app → <strong>App Manifest</strong> → paste the current manifest → Save → <strong>Reinstall to Workspace</strong>. The token usually stays the same; if Slack shows a new one, store it again with <code>taskdesk secret set</code>.</p>
 <h3 id="hubspot">HubSpot</h3>
 <p><code>@hubspot/mcp-server</code> covers the whole CRM: search, read, create and update any object, associations, notes, tasks, calls and meetings, properties, schemas and workflows. What it may touch is decided by the service key's scopes. In the scope picker, add these (read <strong>and</strong> write wherever both exist):</p>
@@ -216,7 +216,7 @@ taskdesk level slack         # prints its level
 <p><strong>Already have the key?</strong> Edit it, add the scopes and save. If HubSpot shows a new key, store it again with <code>taskdesk secret set</code>.</p>
 <h3 id="google">Google</h3>
 <p>One local server (<code>workspace-mcp</code>) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs <code>uv</code> (<code>brew install uv</code>) and, for now, one OAuth client per team (below).</p>
-<p><strong>Taskdesk Cloud has its own client; a self-hosted install uses one of its own.</strong> Google's API terms (<a href="https://developers.google.com/terms">developers.google.com/terms</a>, 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file <code>/etc/taskdesk/oauth/google.json</code> (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/cloud-clients.md">docs/cloud-clients.md</a>; <code>TASKDESK_GOOGLE_CLIENT=off</code> turns it off). Every other install makes its own client, as below; the person's own client always wins.</p>
+<p><strong>Taskdesk Cloud has its own client; a self-hosted install uses one of its own.</strong> Google's API terms (<a href="https://developers.google.com/terms">developers.google.com/terms</a>, 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file <code>/etc/taskdesk/oauth/google.json</code> (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/cloud-clients.md">docs/cloud-clients.md</a>; <code>TASKDESK_GOOGLE_CLIENT=off</code> turns it off). Every other install makes its own client, as below; the person's own client always wins.</p>
 <p><strong>What it may reach on Taskdesk Cloud.</strong> Google verifies an app for a fixed list of scopes, and the sign-in must ask for exactly that list. With Taskdesk Cloud's client the connector asks for the scopes in the operator file's <code>desktop.scopes</code> (default: Calendar only) plus your email address, and offers only the tools those scopes run (<code>kit/lib/google-scopes.py</code> starts workspace-mcp with them; <code>cloudScopes</code> in <code>kit/lib/googleclient.mjs</code>). Today that is Calendar; Drive and Gmail (read, organize, drafts and send) follow once Google approves them. Docs, Sheets, Slides, Forms, Contacts, Tasks, Chat, Apps Script and Gmail settings (filters) are not part of Taskdesk Cloud's app: Drive still reads and exports Docs and Sheets files and imports files into them. Your own client (below) keeps every service.</p>
 <p><strong>How Taskdesk's Connect does it</strong> (Settings › Connectors › Connect a service › Google Workspace, on the web and in the phone apps; the brief is <code>connectPrompt</code> in <code>web/connectorCatalog.ts</code>, <code>GET /api/connectors/prompt?id=google</code>). A task asks which Google account, then takes the first way that needs no new Google Cloud project:</p>
 <ol>
@@ -288,21 +288,21 @@ taskdesk add https://mcp.zoom.us/mcp/meeting/streamable --name zoom --client-id 
 <pre><code class="language-bash">taskdesk setup --no-strict
 </code></pre>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/docs/connectors.md">kit/docs/connectors.md</a> on GitHub. Plain text: <a href="connectors.md">connectors.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/docs/connectors.md">kit/docs/connectors.md</a> on GitHub. Plain text: <a href="connectors.md">connectors.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">
     <div class="wrap">
       <h2>Start with Dreamshift tonight.</h2>
       <p>Free and open source. Install it on your own server or computer in about 15 minutes.</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">Read the code</a></div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/dreamshiftdev/dreamshift">Read the code</a></div>
     </div>
   </section>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a><a href="../team.html">Team</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>

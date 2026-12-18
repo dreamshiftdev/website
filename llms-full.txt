@@ -2,7 +2,7 @@
 
 > Dreamshift runs Claude Code, OpenAI Codex, Google Antigravity, OpenRouter and local models as background AI agents on your own server, with your tools, zero-knowledge logins and connectors. They work until the job is done and bring you only real decisions as cards. Web, desktop, iPhone and Android apps. Open source, MIT license.
 
-Source code: https://github.com/taskdeskdev/taskdesk
+Source code: https://github.com/dreamshiftdev/dreamshift
 
 This file holds the full text of every page in the Dreamshift docs. The short index is https://dreamshift.dev/llms.txt.
 
@@ -17,62 +17,62 @@ Source: https://dreamshift.dev/docs/overview.html (updated 2026-12-15)
 
 Pick one:
 
-- **The desktop app (recommended start).** Download it for macOS or Linux ([README](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/README.md#get-started)); it runs Taskdesk on your computer, a welcome tour connects your model account, and Taskdesk's setup session does the rest. Windows connects to a server for now.
-- **Your own server (recommended for the full experience).** Taskdesk runs on a Linux server (Ubuntu 24.04) with its own private network (no Tailscale account needed), agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. The setup session of a desktop-app install walks you through it; or one line or a cloud-init file: [deploy.md](self-host.html). Every detail: [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Server".
+- **The desktop app (recommended start).** Download it for macOS or Linux ([README](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/README.md#get-started)); it runs Taskdesk on your computer, a welcome tour connects your model account, and Taskdesk's setup session does the rest. Windows connects to a server for now.
+- **Your own server (recommended for the full experience).** Taskdesk runs on a Linux server (Ubuntu 24.04) with its own private network (no Tailscale account needed), agents keep working while your computer sleeps, and you use it from the web, the desktop app and your phone. The setup session of a desktop-app install walks you through it; or one line or a cloud-init file: [deploy.md](self-host.html). Every detail: [SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md), "Server".
 
-Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/AGENTS-SETUP.md). How each setup is protected: [security-model.md](security-model.html).
+Let an AI agent install the desktop app from one prompt: [AGENTS-SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/AGENTS-SETUP.md). How each setup is protected: [security-model.md](security-model.html).
 
 ## Concepts
 
 - **Task:** one agent session (Claude Code, Codex, Antigravity, or a model through OpenRouter or a local server) with one goal. It runs in the background until it is done or needs you, and survives restarts.
-- **Card:** how an agent stops. A **question card** asks you something (options, a text field, commands, an approval); a **done card** gives a summary, links, screenshots or a video, and next steps. Spec: [cards.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/cards.md).
+- **Card:** how an agent stops. A **question card** asks you something (options, a text field, commands, an approval); a **done card** gives a summary, links, screenshots or a video, and next steps. Spec: [cards.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/cards.md).
 - **Needs you:** the list of tasks waiting for you. Everything else works without you; the orchestrator answers the simple stops itself.
 - **Scheduled** (formerly Workflows): tasks that run on a schedule, for example a daily check. They show a card only when something needs you. Set one up without an agent: turn on **Repeat** on the New task screen (⇧⌘E: every day, weekday, week, month, or your own cron, at most once an hour); the first run is now. The Scheduled page (G F) lists every schedule with its next and last run, and Run now (R), Pause/Resume (P), Edit schedule (S) and Delete (⌫ twice).
 - **First start:** a short tour (where your agents run: your own server, recommended, or this computer; your name, everyday work or software development, your model account, on a Mac computer use and its permissions), then a setup task that walks you through the rest with a checklist next to it (⇧S): on a server GitHub if you write software, security, passwords and the phone app; on a computer a server after all, GitHub if you write software, mail and calendar, Chrome for agents, the phone app or WhatsApp, dictation. When everything is set up or skipped, it asks what to start with.
 - **Places:** where an agent runs: this machine, another machine over SSH, or (from a server) your own computer (Mac, Windows or Linux). "Auto" picks one per task.
 - **Connectors:** MCP servers that give agents access to other services (GitHub, Linear, Google, ...). Taskdesk's kit adds and signs them in; each has a level (Fills at once, Asks you, Never for agents), and one at "Asks you" needs your Face ID per task.
-- **Server browser:** on a server, a Chrome that agents use for web work, with a live view you can watch and click in. Website logins come from Taskdesk's own vaults ([passwords.md](passwords.html)) or your password manager: 1Password, Bitwarden or KeePassXC ([logins.md](logins.html)); Chrome on a Mac: [chrome.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/chrome.md).
+- **Server browser:** on a server, a Chrome that agents use for web work, with a live view you can watch and click in. Website logins come from Taskdesk's own vaults ([passwords.md](passwords.html)) or your password manager: 1Password, Bitwarden or KeePassXC ([logins.md](logins.html)); Chrome on a Mac: [chrome.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/chrome.md).
 - **To-dos:** your own list, plus what done cards left for you ([todos.md](todos.html)).
 
 ## More
 
-- [recipes.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/recipes.md): worked examples to copy, starting with a daily GitHub check that costs nothing on quiet days
+- [recipes.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/recipes.md): worked examples to copy, starting with a daily GitHub check that costs nothing on quiet days
 - [mesh.md](mesh.html): the Taskdesk network: your devices reach the server with an invite link, no VPN app
 - [passwords.md](passwords.html): Taskdesk's own password manager for logins, cards and one-time codes
 - [deploy.md](self-host.html): your own server in one step (cloud-init or one command), with the providers and sizes
-- [hosted.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/hosted.md): hosted Taskdesk (pilot): the operator's script that creates a customer's private server and its invite link
+- [hosted.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/hosted.md): hosted Taskdesk (pilot): the operator's script that creates a customer's private server and its invite link
 - [security-model.md](security-model.html): who can reach Taskdesk, what agents can see, what leaves the machine
-- [server-parity.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/server-parity.md): what works on a server compared with a local install
+- [server-parity.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/server-parity.md): what works on a server compared with a local install
 - [iphone.md](iphone.html): build the iPhone and iPad app with your own Apple ID, pair it, push (optional)
 - [android.md](android.html): the Android app (Google Play coming soon, internal test until then): build it, pair it, push
 - [logins.md](logins.html): website logins, payment cards and SMS codes for agents
 - [secrets.md](secrets.html): the Keys page: API keys, tokens and provider keys for programs and agents
-- [phone-setup.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/phone-setup.md): set Taskdesk up from the phone app alone, without the desktop app
-- [bots.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bots.md), [whatsapp.md](whatsapp.html), [todos.md](todos.html)
-- [webhooks.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/webhooks.md): incoming webhooks: per-person secret URLs that start a task (or optionally reply to one) from CI, alerts, or forms
+- [phone-setup.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/phone-setup.md): set Taskdesk up from the phone app alone, without the desktop app
+- [bots.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bots.md), [whatsapp.md](whatsapp.html), [todos.md](todos.html)
+- [webhooks.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/webhooks.md): incoming webhooks: per-person secret URLs that start a task (or optionally reply to one) from CI, alerts, or forms
 - [channels.md](messengers.html): the assistant's own bot or mailbox in Telegram, Slack, Discord or email, next to WhatsApp: how to connect each one, who may write to it, privacy
 - [inbox.md](inbox.html): the Inbox: Gmail and Slack messages from other people in one list, each conversation with its own agent that sorts it and drafts a reply
 - [memory.md](memory.html): one memory that every model shares: what a note holds, the modes, Claude Code's own memory, the nightly run, sync with your computer
-- [voice-transcription.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/voice-transcription.md): which models turn voice messages and dictation into text, on a server and on a Mac, and the settings for them
+- [voice-transcription.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/voice-transcription.md): which models turn voice messages and dictation into text, on a server and on a Mac, and the settings for them
 - [github-app.md](github-app.html): your own GitHub App for the agents' GitHub sign-in instead of Taskdesk Agents (recommended for production self-hosting): how to register it, its permissions, what changes
-- [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md): report a bug or an idea from any app, as a GitHub issue or privately to the team: what a report holds, what is masked, where it goes
-- [devservers.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/devservers.md): dev servers in `.taskdesk/launch.json`: Taskdesk starts, restarts and stops them, and the preview's Start server button
+- [bug-reports.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md): report a bug or an idea from any app, as a GitHub issue or privately to the team: what a report holds, what is masked, where it goes
+- [devservers.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/devservers.md): dev servers in `.taskdesk/launch.json`: Taskdesk starts, restarts and stops them, and the preview's Start server button
 - [care.md](care.html): how Taskdesk keeps itself healthy: updates, failures repaired at once, the nightly care run, reports to the Taskdesk project
 
 ## For contributors
 
-- [windows-wsl.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/windows-wsl.md): develop Taskdesk on Windows with WSL, from a fresh Ubuntu to passing tests
-- [design-system.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/design-system.md): the design system: tokens, shared parts, the gallery `#/design` and the checks (lint, audit, screenshots)
-- [ui.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/ui.md): the UI rules for the web, desktop and phone apps: buttons, form controls, colors, type sizes, screenshots in PRs
-- [session-reattach.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/session-reattach.md): the design that keeps agent sessions on a shared server running through a deploy, and its trade-offs
-- [local-callers.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/local-callers.md): how the API tells the person from an agent on a single-user install
-- [setup-flow.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/setup-flow.md): the setup flow, generated from `web/setupflow.ts` (do not edit by hand)
-- [release-round.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/release-round.md): how a release round goes, step by step
-- [onboarding-research.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/onboarding-research.md): what the setup checklist takes from other tools' onboarding
-- [RELEASING.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/RELEASING.md): versions, update channels, releases
-- [maintainers/](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers): for the people who build and release Taskdesk: the Android app's plan and Play release ([android.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/android.md)), TestFlight and the App Store ([iphone.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/iphone.md)), the voice model tests ([voice-transcription.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/voice-transcription.md)), why agents use Chrome DevTools ([chrome.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/chrome.md))
-- [CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CLAUDE.md) and [.claude/rules/](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/.claude/rules): the map of the code and one note per feature (written for coding agents, useful for people too)
-- [CONTRIBUTING.md](contributing.html), [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md)
+- [windows-wsl.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/windows-wsl.md): develop Taskdesk on Windows with WSL, from a fresh Ubuntu to passing tests
+- [design-system.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/design-system.md): the design system: tokens, shared parts, the gallery `#/design` and the checks (lint, audit, screenshots)
+- [ui.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/ui.md): the UI rules for the web, desktop and phone apps: buttons, form controls, colors, type sizes, screenshots in PRs
+- [session-reattach.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/session-reattach.md): the design that keeps agent sessions on a shared server running through a deploy, and its trade-offs
+- [local-callers.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/local-callers.md): how the API tells the person from an agent on a single-user install
+- [setup-flow.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/setup-flow.md): the setup flow, generated from `web/setupflow.ts` (do not edit by hand)
+- [release-round.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/release-round.md): how a release round goes, step by step
+- [onboarding-research.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/onboarding-research.md): what the setup checklist takes from other tools' onboarding
+- [RELEASING.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/RELEASING.md): versions, update channels, releases
+- [maintainers/](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers): for the people who build and release Taskdesk: the Android app's plan and Play release ([android.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/android.md)), TestFlight and the App Store ([iphone.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/iphone.md)), the voice model tests ([voice-transcription.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/voice-transcription.md)), why agents use Chrome DevTools ([chrome.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/chrome.md))
+- [CLAUDE.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/CLAUDE.md) and [.claude/rules/](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/.claude/rules): the map of the code and one note per feature (written for coding agents, useful for people too)
+- [CONTRIBUTING.md](contributing.html), [SECURITY.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SECURITY.md)
 
 
 ---
@@ -90,8 +90,8 @@ The setup takes about 15 minutes, mostly waiting.
 You need:
 
 - A cloud account (DigitalOcean, AWS, Google Cloud, Vultr, Akamai (Linode), ... any provider with Ubuntu 24.04).
-- The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the [README](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/README.md), all on the release
-  [desktop](https://github.com/taskdeskdev/taskdesk/releases/tag/desktop)) or the phone app, on the device you open
+- The Taskdesk desktop app (Mac, Windows or Linux: the downloads in the [README](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/README.md), all on the release
+  [desktop](https://github.com/dreamshiftdev/dreamshift/releases/tag/desktop)) or the phone app, on the device you open
   Taskdesk on. Connecting to the server from the desktop app also sets that computer up as yours: nothing to install
   or allow on top.
 - A model account for the agents: a Claude subscription (recommended), or Codex, OpenRouter, ... The welcome tour
@@ -114,7 +114,7 @@ Tailscale address to type anywhere. The plain user data below works as well; the
 ## 1. The machine
 
 Pick a size with **4 vCPU and 8 GB RAM** (2 vCPU / 4 GB is the least; a team wants 8 vCPU / 16 GB), **Ubuntu 24.04**,
-any region near you, add your SSH key as usual, and paste [deploy/cloud-init.yaml](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/deploy/cloud-init.yaml) into the
+any region near you, add your SSH key as usual, and paste [deploy/cloud-init.yaml](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/deploy/cloud-init.yaml) into the
 user data field as it is:
 
 ```yaml
@@ -156,7 +156,7 @@ A code is good for one device for 30 minutes. Every SSH login shows a fresh one 
 `sudo taskdesk-join` makes one any time. Your next devices: Settings › Environments › Taskdesk network in the app (C a computer, P a
 phone). Someone else connects as their own person:
 `sudo /srv/taskdesk/app/scripts/add-person.sh <id> --login <id>@taskdesk.invalid`, then `sudo taskdesk-join <id>`
-([SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
+([SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md), "Several people"). An admin can also do this in the app: Settings › Team (name, and on a
 Tailscale server their login) shows the invite link at the end; the ⋯ menu of a person's row there changes their role
 or removes them from the server (`scripts/remove-person.sh` by hand).
 
@@ -168,7 +168,7 @@ The recommended way: no SSH at all. You watch the install live and connect from 
 
 1. Make a setup token: the desktop app's welcome tour (No, set one up for me › a provider with steps: it makes the token by itself and
    copies the user data for the provider you pick, with that provider's steps; the list is `CREATE` in
-   [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/setupclaim.cjs)), its start page › **Set up a new server** › Make a setup
+   [electron/setupclaim.cjs](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/electron/setupclaim.cjs)), its start page › **Set up a new server** › Make a setup
    token (also File › Set Up a New Server…), or [taskdesk.dev/setup/](https://taskdesk.dev/setup/) › Make a setup token (a page with no
    analytics and a strict content policy). Both make it on your device and print the user data with the token inside:
 
@@ -208,8 +208,8 @@ How it works and what it keeps:
   report too, and nobody can take an id before the server reports. The server keeps the token root-only in
   `/etc/taskdesk/claim`, with its creation time in `/etc/taskdesk/claim-created`, and never logs it.
 - The server seals its progress with a key derived from the token (HKDF-SHA256, AES-256-GCM;
-  [electron/setupclaim.cjs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/setupclaim.cjs) is the format) and puts it on the Taskdesk team's setup relay
-  ([setup-relay/](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/setup-relay/README.md), `https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1`); your page reads and opens it.
+  [electron/setupclaim.cjs](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/electron/setupclaim.cjs) is the format) and puts it on the Taskdesk team's setup relay
+  ([setup-relay/](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/setup-relay/README.md), `https://setup-relay.taskdesk.dev/api/taskdesk-setup/v1`); your page reads and opens it.
   The relay sees only the token's id and the sealed blob, keeps the newest one only, and deletes it after 48 hours.
   What is in it: the steps, the server's public address and network name, a guess of its provider, the log's last lines
   when a step fails (keys and codes removed), and the invite link.
@@ -316,7 +316,7 @@ Not here: Scaleway (creating a server there needs a project id or the access key
 more calls); use "Without SSH" with its console.
 
 **Sign in instead of a token** (for the maintainers; the code is ready for it in `OAUTH` of
-[electron/cloudcreate.cjs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/electron/cloudcreate.cjs), the page still asks for a token): DigitalOcean takes a public
+[electron/cloudcreate.cjs](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/electron/cloudcreate.cjs), the page still asks for a token): DigitalOcean takes a public
 OAuth client (authorization code with PKCE S256, a loopback redirect `http://127.0.0.1/…` on any port); register it
 once (Dynamic Client Registration at `https://cloud.digitalocean.com/v1/oauth/register`, keep the
 `registration_access_token`) and ship its client id as `TASKDESK_OAUTH_DIGITALOCEAN_CLIENT_ID`. Akamai (Linode): an
@@ -334,8 +334,8 @@ curl -fsSL https://taskdesk.dev/install.sh | sudo bash
 It asks nothing, installs, and prints your invite link with a QR code at the end.
 
 Before you run a script from the internet as root, read it:
-[scripts/bootstrap.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/bootstrap.sh) (it clones this repository to `/opt/taskdesk-deploy` and runs
-[scripts/install-server.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/install-server.sh) and [scripts/server/mesh-first.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/mesh-first.sh)).
+[scripts/bootstrap.sh](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/scripts/bootstrap.sh) (it clones this repository to `/opt/taskdesk-deploy` and runs
+[scripts/install-server.sh](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/scripts/install-server.sh) and [scripts/server/mesh-first.sh](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/scripts/server/mesh-first.sh)).
 
 ## Your own name
 
@@ -354,7 +354,7 @@ If you already use Tailscale, the server can live on your tailnet instead: gener
 lines (or `curl -fsSL https://taskdesk.dev/install.sh | sudo TS_AUTHKEY=tskey-auth-… bash`; with
 `TASKDESK_NETWORK=tailscale` and no key, in a terminal, it prints a sign-in link). The web UI is then at
 `https://taskdesk.<your tailnet>.ts.net/`, the tailnet's owner is the first person, and SSH goes over Tailscale SSH
-([scripts/server/tailnet.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/tailnet.sh)). With Tailnet Lock on, sign the new machine afterwards. A
+([scripts/server/tailnet.sh](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/scripts/server/tailnet.sh)). With Tailnet Lock on, sign the new machine afterwards. A
 server keeps the network it was set up with; both can run side by side
 (`sudo /opt/taskdesk-deploy/scripts/server/mesh.sh` adds the Taskdesk network to a tailnet server).
 
@@ -362,12 +362,12 @@ server keeps the network it was set up with; both can run side by side
 
 1. Clones Taskdesk to `/opt/taskdesk-deploy`, on the newest release (`TASKDESK_UPDATE_CHANNEL=beta` takes betas a few
    days before a release, `TASKDESK_UPDATE_CHANNEL=edge` every merge).
-2. Runs [scripts/install-server.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/install-server.sh): Node, Claude Code, Google Chrome for the server
+2. Runs [scripts/install-server.sh](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/scripts/install-server.sh): Node, Claude Code, Google Chrome for the server
    browser, Docker, the systemd units, each person's agents as their own Linux user; and the base hardening
    (automatic security updates; a firewall that lets in only SSH and the network's ports 443/tcp, 3478/udp,
    41642/udp and the sign-in port 8444/tcp; SSH with keys only when root has an authorized key, which cloud providers put there, root keeping its
    key login; with no key at all SSH stays as it was and the install says so).
-3. Runs [scripts/server/mesh-first.sh](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/scripts/server/mesh-first.sh): Headscale (the network's coordination server
+3. Runs [scripts/server/mesh-first.sh](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/scripts/server/mesh-first.sh): Headscale (the network's coordination server
    and relay, public on 443/tcp and 3478/udp), the server's own sign-in address (8444/tcp, the same certificate; only
    connector sign-ins coming back), the server's own node that serves the web UI to the network only, you
    as the first person (id `admin`; `TASKDESK_OWNER_ID` picks another), the login message and your invite link.
@@ -380,7 +380,7 @@ Afterwards:
   Settings › Maintenance › Server updates (Update now, ⇧U; the channel; pause). Agents can do the same through
   `POST /api/server-update`. By hand: `sudo /opt/taskdesk-deploy/scripts/update-server.sh`.
 - **Check:** `sudo /srv/taskdesk/app/scripts/doctor-server.sh`.
-- **Backups, memory limits, quiet reboots:** [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Optional server scripts".
+- **Backups, memory limits, quiet reboots:** [SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md), "Optional server scripts".
 
 ## Updates: how it fits together
 
@@ -415,7 +415,7 @@ the timer off.
   it prints a sign-in link instead. A tagged machine (an auth key with tags) has no owner: run
   `sudo TASKDESK_OWNER_LOGIN=<your Tailscale login> /opt/taskdesk-deploy/scripts/server/tailnet.sh`.
 
-Every step by hand, with all options: [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md), "Server".
+Every step by hand, with all options: [SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md), "Server".
 
 
 ---
@@ -632,13 +632,13 @@ Source: https://dreamshift.dev/docs/iphone.html (updated 2026-12-15)
 Get the app from the [App Store](https://apps.apple.com/app/id6838464799) (Taskdesk: AI Agents), or try the newest builds in the [beta on TestFlight](https://testflight.apple.com/join/5MjGPRa6). Its first
 screen has Try the demo (sample tasks, nothing leaves the phone) next to the pairing. Paired with your own Taskdesk, it
 gets push notifications through the Taskdesk push relay. They are end-to-end encrypted: the relay and Apple only see
-"A task needs you", and the app decrypts the real text on the phone ([push-relay/README.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/push-relay/README.md);
+"A task needs you", and the app decrypts the real text on the phone ([push-relay/README.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/push-relay/README.md);
 `TASKDESK_PUSH_RELAY=off` turns it off). The app itself reaches only the Taskdesk you pair it with, over Tailscale or the Taskdesk network ([mesh.md](mesh.html)).
 The rest of this page is for building the app yourself on a Mac with Xcode and your own Apple ID. A build of your own
 uses your own push key and never the relay.
 
 Maintainers: how the TestFlight and App Store builds are made and released, and the app's security review, are in
-[maintainers/iphone.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/iphone.md).
+[maintainers/iphone.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/iphone.md).
 
 What you get: the task lists, the chat with question and done cards, replies (typed or dictated), new tasks, and the
 approvals (website logins, payments, jobs on your computer) with Face ID. With a paid Apple developer team, push notifications too.
@@ -758,11 +758,11 @@ Source: https://dreamshift.dev/docs/android.html (updated 2026-12-15)
 
 # The Android app
 
-Fully supported: every feature of the iPhone app. Google Play (`dev.taskdesk.mobile`) is coming soon; until then testers get it through our internal test on Google Play (ask us in an [issue](https://github.com/taskdeskdev/taskdesk/issues)), or build it yourself (below). Install and pair: SETUP.md,
+Fully supported: every feature of the iPhone app. Google Play (`dev.taskdesk.mobile`) is coming soon; until then testers get it through our internal test on Google Play (ask us in an [issue](https://github.com/dreamshiftdev/dreamshift/issues)), or build it yourself (below). Install and pair: SETUP.md,
 "6b1. Android app". This page is for people who build, pair or host it.
 
 Maintainers: the plan it was built by, the decisions, the security review and how it is released (signing, Google Play)
-are in [maintainers/android.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/maintainers/android.md).
+are in [maintainers/android.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/android.md).
 
 A native Android app (Kotlin + Jetpack Compose) with the features and design of the iPhone app (`ios/`). It talks to
 the same phone listener (`server/mobile.ts`: Tailscale only, bearer token, the same allowlist) and gets push through
@@ -865,7 +865,7 @@ Source: https://dreamshift.dev/docs/security-model.html (updated 2026-12-15)
 
 # Security model
 
-What Taskdesk protects, what it does not, and what leaves your machine. To report a problem, see [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md).
+What Taskdesk protects, what it does not, and what leaves your machine. To report a problem, see [SECURITY.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SECURITY.md).
 
 ## The one rule first: agents can do what you can do
 
@@ -877,7 +877,7 @@ Everything below is the boundary around the agents: who can reach Taskdesk, and 
 
 | Setup | Who the agents run as | Who can reach the UI and API |
 | --- | --- | --- |
-| **Single-user Mac** (path A) | your own macOS user | only this Mac: `127.0.0.1:5270`, `Host` check and an `x-taskdesk` header, so web pages cannot call it; a local process acts as you only when it is yours, not an agent's ([local-callers.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/local-callers.md)) |
+| **Single-user Mac** (path A) | your own macOS user | only this Mac: `127.0.0.1:5270`, `Host` check and an `x-taskdesk` header, so web pages cannot call it; a local process acts as you only when it is yours, not an agent's ([local-callers.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/local-callers.md)) |
 | **Single-user server** (path B, one person) | the service's Unix user `taskdesk`; all agents share it, its files and its keys | only your tailnet, through `tailscale serve` on a unix socket (or the Taskdesk network, same rule) |
 | **Multiplayer server** (`people.json`) | one Linux user per person (`td-<person>`), started through the root wrapper `taskdesk-as`; a person's agents cannot read another person's home | only the tailnet or the Taskdesk network; each request acts as the login that `tailscale serve` names |
 
@@ -888,7 +888,7 @@ More about each:
 - **Published pages** (optional, on a server with the Taskdesk network): a page an agent showed with `widget` can be made public by the person's own click (Publish in its full screen; agents cannot publish). Anyone with its link opens it in any browser. They are served by their own unit, `taskdesk-pages.service` (`server/pagesd.ts`, set up by `scripts/server/pages.sh`), on the server's public address on port 8443 with the network's certificate. It serves only `/p/<key>/` and `/p/<key>/v<n>` (the key is 128 random bits), sees only the published folder (the rest of `/srv/taskdesk` and `/home` are hidden from it), gets no secrets, and sends each page with a sandbox CSP without `allow-same-origin`, no referrer and noindex. Unpublish (or deleting the task) deletes every version. The web UI and the API stay behind the network as before.
 - **Incognito tasks** (multiplayer server) run in a box of their own: an empty home, their own uid, no `/home`, `/opt`, `/var`, `/run`, `/usr/local`, no localhost and no tailnet, no connectors, no Taskdesk tools, no memory or CLAUDE.md. Deleting the task deletes the box.
 - **The iPhone listener** binds to the Tailscale address only, needs a bearer token and allows a fixed list of calls (no terminals, commands, accounts or settings).
-- **Local callers** (a computer, a single-user server): the API's `127.0.0.1` port is open to every local process, so Taskdesk asks the kernel which process sent a request. One that Taskdesk started (an agent, its tools, an agent's terminal) or that carries a task's `TASKDESK_TASK` acts as an agent, with the same refusals as the agents' `api` tool; only the desktop app, a browser and your own terminals act as you. Not a sandbox: see [local-callers.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/local-callers.md) for the rule and its limits.
+- **Local callers** (a computer, a single-user server): the API's `127.0.0.1` port is open to every local process, so Taskdesk asks the kernel which process sent a request. One that Taskdesk started (an agent, its tools, an agent's terminal) or that carries a task's `TASKDESK_TASK` acts as an agent, with the same refusals as the agents' `api` tool; only the desktop app, a browser and your own terminals act as you. Not a sandbox: see [local-callers.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/local-callers.md) for the rule and its limits.
 - **A single-user server is not a multi-user boundary.** All agents there share one Unix user. Use the multiplayer setup when more than one person uses the server.
 
 ## Keys and tokens
@@ -899,7 +899,7 @@ More about each:
 
 ## The Mac guard
 
-When a server can run commands on your Mac (`run_on_mac`, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: [.claude/rules/mac-guard.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/.claude/rules/mac-guard.md).
+When a server can run commands on your Mac (`run_on_mac`, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: [.claude/rules/mac-guard.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/.claude/rules/mac-guard.md).
 
 ## Website logins and payment cards
 
@@ -942,10 +942,10 @@ Taskdesk itself sends **no telemetry** and no analytics. The desktop app does no
 | Tailscale | the server, the iPhone app and the Mac channel use your tailnet; Tailscale's coordination server sees the devices, not the traffic. Not with the Taskdesk network ([mesh.md](mesh.html)): its coordination and relay run on your server |
 | Let's Encrypt, sslip.io (nip.io after Let's Encrypt's limit per name) | only with the Taskdesk network: the certificate for its public name, and (without a name of your own) the DNS name of the server's address |
 | 1Password, Bitwarden, KeePassXC | only when you connect one for website logins: the `op` CLI, the 1Password SDK, `bw` or `keepassxc-cli` reads the vaults you chose. Taskdesk's own vaults call nobody. |
-| Apple Push Notification service | only with a paired iPhone and your own APNs key: a push when a task needs you (the task title and up to 240 characters of the question or summary, through Apple). Without your own key the public app goes through the Taskdesk push relay instead: end-to-end sealed, it sees only "A task needs you" and a blob (`TASKDESK_PUSH_RELAY=off` turns it off; [push-relay/README.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/push-relay/README.md)). The Android app uses Firebase the same way. |
+| Apple Push Notification service | only with a paired iPhone and your own APNs key: a push when a task needs you (the task title and up to 240 characters of the question or summary, through Apple). Without your own key the public app goes through the Taskdesk push relay instead: end-to-end sealed, it sees only "A task needs you" and a blob (`TASKDESK_PUSH_RELAY=off` turns it off; [push-relay/README.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/push-relay/README.md)). The Android app uses Firebase the same way. |
 | The browser's push service (Google for Chrome and Edge on Android, Mozilla, Apple, Microsoft) | only when you allow notifications in a browser (Web Push, `server/webpush.ts`): a push when a task needs you, end-to-end encrypted to that browser (RFC 8291), so the push service sees only a blob, its size and the time. The server sends only to the known push services' hosts. Settings › Notifications › With no tab open › Turn off ends it for that browser |
-| The Taskdesk team's bug-report endpoint | when you press Send on a bug report (an agent cannot send one), and when the nightly care run reports a failure whose cause is in Taskdesk itself while you have no GitHub login (Settings › Maintenance › Report problems in Taskdesk: on by default, changed by you or your own sessions, Off stops it). The report is masked first; a manual one you can see before it leaves (`TASKDESK_REPORT_URL=off` keeps every report on this machine; [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md), [care.md](care.html#4-report-upstream)) |
-| GitHub, the public `taskdeskdev/taskdesk` repository | the nightly care run with your own GitHub login, on by default: a public issue (or a comment on the same one) for a failure whose cause is in Taskdesk itself, written from the masked report. Your own scripts' failures are never reported. Settings › Maintenance › Send problems to the Taskdesk team › Off stops it ([care.md](care.html#4-report-upstream)) |
+| The Taskdesk team's bug-report endpoint | when you press Send on a bug report (an agent cannot send one), and when the nightly care run reports a failure whose cause is in Taskdesk itself while you have no GitHub login (Settings › Maintenance › Report problems in Taskdesk: on by default, changed by you or your own sessions, Off stops it). The report is masked first; a manual one you can see before it leaves (`TASKDESK_REPORT_URL=off` keeps every report on this machine; [bug-reports.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md), [care.md](care.html#4-report-upstream)) |
+| GitHub, the public `dreamshiftdev/dreamshift` repository | the nightly care run with your own GitHub login, on by default: a public issue (or a comment on the same one) for a failure whose cause is in Taskdesk itself, written from the masked report. Your own scripts' failures are never reported. Settings › Maintenance › Send problems to the Taskdesk team › Off stops it ([care.md](care.html#4-report-upstream)) |
 | GitHub's public API | the version check: how far the running code is behind the newest release (at most twice an hour; `TASKDESK_VERSION_CHECK=off`). Also the star prompt: only when you click Star, with your own `gh` login |
 | OpenRouter, Anthropic, OpenAI, Google (public pages and lists) | price lists for the Usage page: OpenRouter's public model list and the vendors' public pricing pages, every 12 hours (`TASKDESK_PRICES=off`). No account data is sent |
 | OpenRouter, OpenAI | voice messages: the audio goes to the transcription models with the person's own OpenRouter key (Voxtral) and an OpenAI key; turn voice input off in Settings › Voice |
@@ -2764,7 +2764,7 @@ A folder of plain Markdown files in the person's home, by default `~/.taskdesk/m
 
 - a note that exists keeps its own name: a `name` that is the file name of a note in the store (with or without `.md`, also one Claude Code wrote, such as `feedback_testing`, or an import's `<name>--<project>`) updates that note;
 - a new note's name is lower-case kebab, made from the `name` given or else the description; text with letters of another script (Bengali, Japanese, …) gets what is left of that, or `note`, then `-` and the first 8 hex of the sha1 of the text (case, Unicode form and spaces folded), so two different notes never share a name and the same text keeps its note, and its index line shows the original words as the title;
-- `MEMORY.md`, the index: one line per note, `- [Title](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/name.md) — hook`.
+- `MEMORY.md`, the index: one line per note, `- [Title](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/name.md) — hook`.
 
 This is exactly the format of Claude Code's own auto memory, so Claude Code uses the folder natively and nothing has to be converted.
 
@@ -2984,15 +2984,15 @@ for everyone.
 
 When the cause of a failure is in Taskdesk itself (its code, prompts, kit or an update; not the person's own job or
 script, not a service outside), the nightly run reports it to the Taskdesk project, **on by default**, without a click.
-This is the one exception to "nothing leaves without a click" ([bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md)); the manual flows stay as they are.
+This is the one exception to "nothing leaves without a click" ([bug-reports.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md)); the manual flows stay as they are.
 
-**In short** (the summaries in [bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md) and [security-model.md](security-model.html) point here):
+**In short** (the summaries in [bug-reports.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md) and [security-model.md](security-model.html) point here):
 
 - **Default:** on (`issue`) for every person, on servers and computers alike.
 - **What goes without a click:** only the nightly care run's reports of failures whose cause is in Taskdesk itself. The
   immediate repair turns report nothing (they only mark the cause for the nightly run). Report a bug (⇧Q), the offer
   cards and an agent's draft card still wait for the person's click.
-- **Public or private:** with the person's own GitHub login, a **public** issue in `taskdeskdev/taskdesk` (or a comment
+- **Public or private:** with the person's own GitHub login, a **public** issue in `dreamshiftdev/dreamshift` (or a comment
   on the same one) under that login. Without a GitHub login,
   **privately** to the Taskdesk team's report endpoint (`TASKDESK_REPORT_URL`); with `TASKDESK_REPORT_URL=off` nothing
   goes that way and the failure stays unreported.
@@ -3008,7 +3008,7 @@ Setting **Report problems in Taskdesk** (`careReports`, each person's own):
 
 | Value | What happens |
 | --- | --- |
-| `issue` (default) | With a GitHub login: searches open and closed issues and PRs of `taskdeskdev/taskdesk` (`TASKDESK_REPORT_REPO`) for the same problem; comments there with what is new, else opens one issue by the bug template: what happened, steps, versions, the masked error and trail, the suspected cause with file:line, a suggested fix. Without a GitHub login: the private report endpoint (`TASKDESK_REPORT_URL`, `POST /api/care/failures/<id>/send`). At most 3 new issues a night, one per cause. |
+| `issue` (default) | With a GitHub login: searches open and closed issues and PRs of `dreamshiftdev/dreamshift` (`TASKDESK_REPORT_REPO`) for the same problem; comments there with what is new, else opens one issue by the bug template: what happened, steps, versions, the masked error and trail, the suspected cause with file:line, a suggested fix. Without a GitHub login: the private report endpoint (`TASKDESK_REPORT_URL`, `POST /api/care/failures/<id>/send`). At most 3 new issues a night, one per cause. |
 | `off` | Nothing leaves by itself. Report a bug (⇧Q) and the offer cards still work. |
 
 Existing `issue+pr` settings are treated as `issue`.
@@ -3080,7 +3080,7 @@ This is the same trade-off other self-hosted tools document for their built-in G
 What changes with your own app:
 
 - Nobody but you (the app's owner) sees its installations.
-- Bug reports as GitHub issues on Taskdesk's repository need Taskdesk Agents: it is installed there, your app is not, so your token cannot open issues there. Send reports privately to the Taskdesk team instead ([bug-reports.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md)), or open the issue on github.com yourself.
+- Bug reports as GitHub issues on Taskdesk's repository need Taskdesk Agents: it is installed there, your app is not, so your token cannot open issues there. Send reports privately to the Taskdesk team instead ([bug-reports.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md)), or open the issue on github.com yourself.
 
 ## Register the app
 
@@ -3130,10 +3130,10 @@ Source: https://dreamshift.dev/docs/support.html (updated 2026-12-15)
 
 # Support
 
-- **Setup help and questions:** [Discussions](https://github.com/taskdeskdev/taskdesk/discussions). Start with [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md) and the [docs](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs).
-- **Bugs:** open an [issue](https://github.com/taskdeskdev/taskdesk/issues/new/choose) with your version, operating system, the steps and the relevant log lines. Post nothing private: issues are public.
+- **Setup help and questions:** [Discussions](https://github.com/dreamshiftdev/dreamshift/discussions). Start with [SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md) and the [docs](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs).
+- **Bugs:** open an [issue](https://github.com/dreamshiftdev/dreamshift/issues/new/choose) with your version, operating system, the steps and the relevant log lines. Post nothing private: issues are public.
 - **Ideas and changes:** read [CONTRIBUTING.md](contributing.html) first.
-- **Security problems:** do not post them in public. See [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md).
+- **Security problems:** do not post them in public. See [SECURITY.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SECURITY.md).
 
 We answer new issues, pull requests and discussions within one work day, and give a clear outcome within a week.
 
@@ -3148,9 +3148,9 @@ Thanks for your interest. Bug reports, ideas and pull requests are welcome.
 
 You do not need to write code to help: **an issue is enough.** The Taskdesk team reads every issue and fixes the bugs and builds the ideas we agree on. A pull request is welcome when you (or your agent) can make the change, but never required.
 
-- **Questions and setup help:** [Discussions](https://github.com/taskdeskdev/taskdesk/discussions) or the [Discord server](https://discord.gg/2MFMbFEd).
+- **Questions and setup help:** [Discussions](https://github.com/dreamshiftdev/dreamshift/discussions) or the [Discord server](https://discord.gg/2MFMbFEd).
 - **Bugs and ideas:** open an issue with the templates.
-- **Security issues:** do not open a public issue. See [SECURITY.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md).
+- **Security issues:** do not open a public issue. See [SECURITY.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SECURITY.md).
 - **Bigger changes:** open an issue first, so we can agree on the approach before you spend time on it.
 
 ## Report with your agent (the preferred way)
@@ -3168,10 +3168,10 @@ Taskdesk can also send a report privately to the team (Send privately); use that
 
 ## First run (Linux or macOS, about 5 minutes)
 
-You need Node 22.18 or newer and pnpm. With nvm, run `nvm install` before `nvm use`: `.nvmrc` selects major version 22, and `nvm use` on its own can pick an older installed 22.x that is below 22.18. Check `node -v` reports 22.18 or higher. On Windows use WSL: [docs/windows-wsl.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/windows-wsl.md) walks you through it.
+You need Node 22.18 or newer and pnpm. With nvm, run `nvm install` before `nvm use`: `.nvmrc` selects major version 22, and `nvm use` on its own can pick an older installed 22.x that is below 22.18. Check `node -v` reports 22.18 or higher. On Windows use WSL: [docs/windows-wsl.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/windows-wsl.md) walks you through it.
 
 ```bash
-git clone https://github.com/taskdeskdev/taskdesk && cd taskdesk
+git clone https://github.com/dreamshiftdev/dreamshift && cd taskdesk
 corepack enable pnpm            # pnpm in the version package.json names
 pnpm install
 pnpm build                      # the web UI into dist/
@@ -3182,11 +3182,11 @@ On Linux, `pnpm install` builds `node-pty` from source (it ships no Linux build)
 
 Open http://127.0.0.1:5271. The UI, settings and most pages work at once; agents need a model account (a Claude Code login, or another provider in Settings). `/tmp/td-dev` holds all data of this instance: delete it to start fresh. `pnpm typecheck` and `pnpm test` (about a minute) need nothing else: most issues need no Mac and no model login.
 
-Looking for something to start with? Issues labelled [good first issue](https://github.com/taskdeskdev/taskdesk/labels/good%20first%20issue) are small and name the files to look at. Comment on one so nobody else picks it, and ask in the issue when you are stuck.
+Looking for something to start with? Issues labelled [good first issue](https://github.com/dreamshiftdev/dreamshift/labels/good%20first%20issue) are small and name the files to look at. Comment on one so nobody else picks it, and ask in the issue when you are stuck.
 
 ## Develop
 
-You need Node 22.18 or newer and pnpm (`pnpm install`, then `pnpm typecheck` and `pnpm test` work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with `./scripts/install.sh` (see [SETUP.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SETUP.md)). Taskdesk itself then runs its own copy of the trunk (`~/.taskdesk/app`, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with `TASKDESK_INSTALL_HERE=1 ./scripts/install.sh` (back to the copy: `./scripts/update-mac.sh`), then:
+You need Node 22.18 or newer and pnpm (`pnpm install`, then `pnpm typecheck` and `pnpm test` work on Linux and macOS alike). For the full app with live reload you need macOS and Claude Code with a login. Set up once with `./scripts/install.sh` (see [SETUP.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SETUP.md)). Taskdesk itself then runs its own copy of the trunk (`~/.taskdesk/app`, updated within minutes of a merge), so your checkout never changes what runs. To develop with live reload, run your checkout instead with `TASKDESK_INSTALL_HERE=1 ./scripts/install.sh` (back to the copy: `./scripts/update-mac.sh`), then:
 
 | You changed | Do this |
 | --- | --- |
@@ -3202,25 +3202,25 @@ env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET TASKDESK_DATA=/tmp/td-test TASKD
 
 `env -u TASKDESK_SOCKET -u TASKDESK_ADMIN_SOCKET` keeps a second instance off the running service's unix sockets (on a server they are in the service's environment). A test instance must never use them; give it socket paths of its own under a fresh tmp dir when you test the sockets. A test instance still runs as you and sees your own Claude Code setup (`~/.claude`, your memory); it never changes your `~/.claude/settings.json`, but only a separate `HOME` (`HOME=/tmp/td-home`) isolates it fully.
 
-[CLAUDE.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CLAUDE.md) explains how the code base runs and its rules; [.claude/rules/](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/.claude/rules) has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.
+[CLAUDE.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/CLAUDE.md) explains how the code base runs and its rules; [.claude/rules/](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/.claude/rules) has one note per feature (Claude Code loads a note when an agent touches its files). Both are written for coding agents, but they are the best map for people too.
 
 ## Pull requests
 
 - Before starting on an issue, check its comments and open pull requests first, and leave a short comment saying you take it so nobody else duplicates the work. A claim with no PR after ~3 days is free again.
 - One topic per pull request. Describe what changes for the person who uses Taskdesk, and how you checked it.
 - Before you push: `pnpm typecheck` and `pnpm test`. `pnpm test` gives every test file a data folder of its own under the tmp folder, never your real `~/.taskdesk`; to run one file by hand: `node --import ./server/testenv.ts --test server/x.test.ts`. CI runs both and a build, plus `pnpm licenses:check` (run it when you change dependencies) and `shellcheck -S warning` on every shell script (when you change one: `shellcheck -S warning <file>`; CI finds the scripts itself, every `*.sh` and every file with a sh or bash shebang).
-- UI changes: add a screenshot or a short video. Build with the shared parts and tokens ([docs/design-system.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/design-system.md), the gallery at `#/design`); `pnpm design:check` runs in CI, and the "Design audit" workflow checks every page in a browser.
+- UI changes: add a screenshot or a short video. Build with the shared parts and tokens ([docs/design-system.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/design-system.md), the gallery at `#/design`); `pnpm design:check` runs in CI, and the "Design audit" workflow checks every page in a browser.
 - Keyboard first: every new action gets a key, shows it in its tooltip and is listed in the `?` help and the ⌘K palette.
 - No keys, tokens or personal data in code, tests or fixtures.
 - Pull requests are squash-merged.
 
 ## License of contributions
 
-Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same [MIT license](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/LICENSE), as GitHub's terms already say ([section D.6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license)). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.
+Taskdesk is MIT-licensed. By opening a pull request you agree that your contribution is licensed under the same [MIT license](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/LICENSE), as GitHub's terms already say ([section D.6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license)). You keep the copyright to your work, and you only submit code you have the right to submit. We ask for no contributor license agreement and no sign-off.
 
 ## Conduct
 
-Be kind and assume good intent. The [Code of Conduct](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/CODE_OF_CONDUCT.md) applies everywhere in the project.
+Be kind and assume good intent. The [Code of Conduct](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/CODE_OF_CONDUCT.md) applies everywhere in the project.
 
 ## Thank you
 
@@ -3231,7 +3231,7 @@ Thank you to everyone who reports a bug, answers a question or sends a pull requ
 
 Source: https://dreamshift.dev/docs/connectors.html (updated 2026-12-15)
 
-[← README](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/README.md)
+[← README](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/README.md)
 
 # Connectors
 
@@ -3253,7 +3253,7 @@ taskdesk add https://mcp.example.com/mcp --name example
 
 | Label | Source | What it means |
 |---|---|---|
-| `tested` | **Recipes** in [`recipes.json`](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/recipes.json) | Tested by us. For services whose vendor publishes no usable server (Slack, HubSpot, Cal.com, Qonto, Google Workspace), or where the vendor's server works better with a key (Linear) |
+| `tested` | **Recipes** in [`recipes.json`](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/recipes.json) | Tested by us. For services whose vendor publishes no usable server (Slack, HubSpot, Cal.com, Qonto, Google Workspace), or where the vendor's server works better with a key (Linear) |
 | `vendor` | Anthropic's directory or the **official MCP Registry** | Published by the service itself. The registry only accepts `com.notion/…` from whoever controls notion.com, and `io.github.github/…` from the GitHub org "github" |
 | `anthropic` | **Anthropic's connector directory** | The list claude.ai shows, vetted by Anthropic, published by someone other than the service |
 | `community`, `proxy` | Official MCP Registry, only with `--all` | Anyone's server, or a third party relaying the service through its own servers and key |
@@ -3341,7 +3341,7 @@ Limits: "Asks you" needs a shared server (the approval path runs there; on a com
 | Recipe | Key | Where to get it |
 |---|---|---|
 | `linear` | `LINEAR_API_KEY` | Linear → Settings → Security & access → Personal API keys. Runs on Linear's own server, with the key instead of the browser login |
-| `slack` | `SLACK_USER_TOKEN` | api.slack.com/apps → Create New App → **From a manifest** → paste [`assets/slack-app-manifest.json`](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/assets/slack-app-manifest.json) → Install to Workspace → copy the User OAuth Token (`xoxp-…`). One app per workspace; more workspaces with `--account`. Details: [Slack](#slack) |
+| `slack` | `SLACK_USER_TOKEN` | api.slack.com/apps → Create New App → **From a manifest** → paste [`assets/slack-app-manifest.json`](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/assets/slack-app-manifest.json) → Install to Workspace → copy the User OAuth Token (`xoxp-…`). One app per workspace; more workspaces with `--account`. Details: [Slack](#slack) |
 | `google` | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` (not needed on Taskdesk Cloud) | see [Google](#google) |
 | `hubspot` | `HUBSPOT_PRIVATE_APP_TOKEN` | HubSpot → Settings → Integrations → **Service keys** (they replace private apps). Scopes: see [HubSpot](#hubspot) |
 | `calcom` | `CAL_API_KEY` | cal.com → Settings → Developer → API Keys |
@@ -3349,7 +3349,7 @@ Limits: "Asks you" needs a shared server (the approval path runs there; on a com
 
 Each key is created by you, in your own account at that service. Don't share keys between people.
 
-The recipes' packages are pinned to a tested version (`slack-mcp-server@1.3.0`, `@hubspot/mcp-server@0.4.0`, `@calcom/cal-mcp@0.0.6`), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in `recipes.json`, test it, merge it to master; every Mac gets it within about 10 minutes ([Same setup on every Mac](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/docs/same-setup.md)).
+The recipes' packages are pinned to a tested version (`slack-mcp-server@1.3.0`, `@hubspot/mcp-server@0.4.0`, `@calcom/cal-mcp@0.0.6`), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in `recipes.json`, test it, merge it to master; every Mac gets it within about 10 minutes ([Same setup on every Mac](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/docs/same-setup.md)).
 
 ### Slack
 
@@ -3357,7 +3357,7 @@ The manifest asks for every user scope Claude could need: read and write in chan
 
 The server ([slack-mcp-server](https://github.com/korotovsky/slack-mcp-server)) has all its write tools switched on: posting, reactions, reading file contents and marking as read. For what it has no tool for (uploading a file, a reminder, a canvas), Claude can call the Slack API with the same key.
 
-**App icon:** Slack can't take the icon from the manifest. Under **Basic Information** → **Display Information** → **App icon**, upload [`assets/slack-app-icon.png`](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/assets/slack-app-icon.png), then Save Changes.
+**App icon:** Slack can't take the icon from the manifest. Under **Basic Information** → **Display Information** → **App icon**, upload [`assets/slack-app-icon.png`](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/assets/slack-app-icon.png), then Save Changes.
 
 **Already have the app?** api.slack.com/apps → your app → **App Manifest** → paste the current manifest → Save → **Reinstall to Workspace**. The token usually stays the same; if Slack shows a new one, store it again with `taskdesk secret set`.
 
@@ -3377,7 +3377,7 @@ The *sensitive* and *highly sensitive* variants only unlock properties marked as
 
 One local server (`workspace-mcp`) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs `uv` (`brew install uv`) and, for now, one OAuth client per team (below).
 
-**Taskdesk Cloud has its own client; a self-hosted install uses one of its own.** Google's API terms ([developers.google.com/terms](https://developers.google.com/terms), 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file `/etc/taskdesk/oauth/google.json` ([docs/cloud-clients.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/cloud-clients.md); `TASKDESK_GOOGLE_CLIENT=off` turns it off). Every other install makes its own client, as below; the person's own client always wins.
+**Taskdesk Cloud has its own client; a self-hosted install uses one of its own.** Google's API terms ([developers.google.com/terms](https://developers.google.com/terms), 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file `/etc/taskdesk/oauth/google.json` ([docs/cloud-clients.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/cloud-clients.md); `TASKDESK_GOOGLE_CLIENT=off` turns it off). Every other install makes its own client, as below; the person's own client always wins.
 
 **What it may reach on Taskdesk Cloud.** Google verifies an app for a fixed list of scopes, and the sign-in must ask for exactly that list. With Taskdesk Cloud's client the connector asks for the scopes in the operator file's `desktop.scopes` (default: Calendar only) plus your email address, and offers only the tools those scopes run (`kit/lib/google-scopes.py` starts workspace-mcp with them; `cloudScopes` in `kit/lib/googleclient.mjs`). Today that is Calendar; Drive and Gmail (read, organize, drafts and send) follow once Google approves them. Docs, Sheets, Slides, Forms, Contacts, Tasks, Chat, Apps Script and Gmail settings (filters) are not part of Taskdesk Cloud's app: Drive still reads and exports Docs and Sheets files and imports files into them. Your own client (below) keeps every service.
 

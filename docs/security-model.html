@@ -37,7 +37,7 @@
       <a href="../get-started.html">Get started</a>
     </nav>
     <div class="spacer"></div>
-    <a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
     <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
   </div>
 </header>
@@ -46,7 +46,7 @@
     <p class="doc-crumb"><a href="./">Docs</a> / Security model</p>
     <article class="doc-body">
 <h1 id="security-model">Security model</h1>
-<p>What Taskdesk protects, what it does not, and what leaves your machine. To report a problem, see <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/SECURITY.md">SECURITY.md</a>.</p>
+<p>What Taskdesk protects, what it does not, and what leaves your machine. To report a problem, see <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/SECURITY.md">SECURITY.md</a>.</p>
 <h2 id="the-one-rule-first-agents-can-do-what-you-can-do">The one rule first: agents can do what you can do</h2>
 <p>Agents run Claude Code (or Codex) in <strong>bypass-permissions mode</strong>. An agent reads and changes files and runs commands as the Unix user it runs as, without asking. Taskdesk does not sandbox normal tasks. Give Taskdesk only a machine, accounts and keys that you trust an agent with. A prompt injection (a web page, an email, a file that tells the agent to do something) can make an agent act against you; Taskdesk limits where secrets go, but it cannot stop an agent from misusing what it can reach.</p>
 <p>Everything below is the boundary around the agents: who can reach Taskdesk, and which secrets an agent can and cannot see.</p>
@@ -63,7 +63,7 @@
 <tr>
 <td><strong>Single-user Mac</strong> (path A)</td>
 <td>your own macOS user</td>
-<td>only this Mac: <code>127.0.0.1:5270</code>, <code>Host</code> check and an <code>x-taskdesk</code> header, so web pages cannot call it; a local process acts as you only when it is yours, not an agent's (<a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/local-callers.md">local-callers.md</a>)</td>
+<td>only this Mac: <code>127.0.0.1:5270</code>, <code>Host</code> check and an <code>x-taskdesk</code> header, so web pages cannot call it; a local process acts as you only when it is yours, not an agent's (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/local-callers.md">local-callers.md</a>)</td>
 </tr>
 <tr>
 <td><strong>Single-user server</strong> (path B, one person)</td>
@@ -84,7 +84,7 @@
 <li><strong>Published pages</strong> (optional, on a server with the Taskdesk network): a page an agent showed with <code>widget</code> can be made public by the person's own click (Publish in its full screen; agents cannot publish). Anyone with its link opens it in any browser. They are served by their own unit, <code>taskdesk-pages.service</code> (<code>server/pagesd.ts</code>, set up by <code>scripts/server/pages.sh</code>), on the server's public address on port 8443 with the network's certificate. It serves only <code>/p/&lt;key&gt;/</code> and <code>/p/&lt;key&gt;/v&lt;n&gt;</code> (the key is 128 random bits), sees only the published folder (the rest of <code>/srv/taskdesk</code> and <code>/home</code> are hidden from it), gets no secrets, and sends each page with a sandbox CSP without <code>allow-same-origin</code>, no referrer and noindex. Unpublish (or deleting the task) deletes every version. The web UI and the API stay behind the network as before.</li>
 <li><strong>Incognito tasks</strong> (multiplayer server) run in a box of their own: an empty home, their own uid, no <code>/home</code>, <code>/opt</code>, <code>/var</code>, <code>/run</code>, <code>/usr/local</code>, no localhost and no tailnet, no connectors, no Taskdesk tools, no memory or CLAUDE.md. Deleting the task deletes the box.</li>
 <li><strong>The iPhone listener</strong> binds to the Tailscale address only, needs a bearer token and allows a fixed list of calls (no terminals, commands, accounts or settings).</li>
-<li><strong>Local callers</strong> (a computer, a single-user server): the API's <code>127.0.0.1</code> port is open to every local process, so Taskdesk asks the kernel which process sent a request. One that Taskdesk started (an agent, its tools, an agent's terminal) or that carries a task's <code>TASKDESK_TASK</code> acts as an agent, with the same refusals as the agents' <code>api</code> tool; only the desktop app, a browser and your own terminals act as you. Not a sandbox: see <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/local-callers.md">local-callers.md</a> for the rule and its limits.</li>
+<li><strong>Local callers</strong> (a computer, a single-user server): the API's <code>127.0.0.1</code> port is open to every local process, so Taskdesk asks the kernel which process sent a request. One that Taskdesk started (an agent, its tools, an agent's terminal) or that carries a task's <code>TASKDESK_TASK</code> acts as an agent, with the same refusals as the agents' <code>api</code> tool; only the desktop app, a browser and your own terminals act as you. Not a sandbox: see <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/local-callers.md">local-callers.md</a> for the rule and its limits.</li>
 <li><strong>A single-user server is not a multi-user boundary.</strong> All agents there share one Unix user. Use the multiplayer setup when more than one person uses the server.</li>
 </ul>
 <h2 id="keys-and-tokens">Keys and tokens</h2>
@@ -94,7 +94,7 @@
 <li>Connector keys and logins (on a server) live in the person's connector gateway (<code>taskdesk-gateway@&lt;user&gt;</code>), which runs the connectors; sessions talk to the gateway, not to the keys.</li>
 </ul>
 <h2 id="the-mac-guard">The Mac guard</h2>
-<p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/.claude/rules/mac-guard.md">.claude/rules/mac-guard.md</a>.</p>
+<p>When a server can run commands on your Mac (<code>run_on_mac</code>, Mac as a place), the Mac guard makes the Mac refuse every job of the server unless you approved it: with Face ID on your paired iPhone (a grant signed by the iPhone's Secure Enclave key) or with Touch ID on the Mac. Grants are limited in time (at most 24 h) and checked by the Mac with its own clock. Turning the guard off, ending a grant and unpairing are signed too, so a taken-over server cannot create, extend or switch off the guard. Details: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/.claude/rules/mac-guard.md">.claude/rules/mac-guard.md</a>.</p>
 <h2 id="website-logins-and-payment-cards">Website logins and payment cards</h2>
 <p>Taskdesk's own vaults (<a href="passwords.html">passwords.md</a>) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way (<a href="logins.html">logins.md</a>). Agents never see passwords, one-time codes or card numbers. Taskdesk types them into the page itself (<code>login_fill</code>, <code>login_otp</code>, <code>card_fill</code>), only on the item's own site, and checks the page's address again just before it types.</p>
 <ul>
@@ -149,7 +149,7 @@
 </tr>
 <tr>
 <td>Apple Push Notification service</td>
-<td>only with a paired iPhone and your own APNs key: a push when a task needs you (the task title and up to 240 characters of the question or summary, through Apple). Without your own key the public app goes through the Taskdesk push relay instead: end-to-end sealed, it sees only "A task needs you" and a blob (<code>TASKDESK_PUSH_RELAY=off</code> turns it off; <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/push-relay/README.md">push-relay/README.md</a>). The Android app uses Firebase the same way.</td>
+<td>only with a paired iPhone and your own APNs key: a push when a task needs you (the task title and up to 240 characters of the question or summary, through Apple). Without your own key the public app goes through the Taskdesk push relay instead: end-to-end sealed, it sees only "A task needs you" and a blob (<code>TASKDESK_PUSH_RELAY=off</code> turns it off; <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/push-relay/README.md">push-relay/README.md</a>). The Android app uses Firebase the same way.</td>
 </tr>
 <tr>
 <td>The browser's push service (Google for Chrome and Edge on Android, Mozilla, Apple, Microsoft)</td>
@@ -157,10 +157,10 @@
 </tr>
 <tr>
 <td>The Taskdesk team's bug-report endpoint</td>
-<td>when you press Send on a bug report (an agent cannot send one), and when the nightly care run reports a failure whose cause is in Taskdesk itself while you have no GitHub login (Settings › Maintenance › Report problems in Taskdesk: on by default, changed by you or your own sessions, Off stops it). The report is masked first; a manual one you can see before it leaves (<code>TASKDESK_REPORT_URL=off</code> keeps every report on this machine; <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a>, <a href="care.html#4-report-upstream">care.md</a>)</td>
+<td>when you press Send on a bug report (an agent cannot send one), and when the nightly care run reports a failure whose cause is in Taskdesk itself while you have no GitHub login (Settings › Maintenance › Report problems in Taskdesk: on by default, changed by you or your own sessions, Off stops it). The report is masked first; a manual one you can see before it leaves (<code>TASKDESK_REPORT_URL=off</code> keeps every report on this machine; <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a>, <a href="care.html#4-report-upstream">care.md</a>)</td>
 </tr>
 <tr>
-<td>GitHub, the public <code>taskdeskdev/taskdesk</code> repository</td>
+<td>GitHub, the public <code>dreamshiftdev/dreamshift</code> repository</td>
 <td>the nightly care run with your own GitHub login, on by default: a public issue (or a comment on the same one) for a failure whose cause is in Taskdesk itself, written from the masked report. Your own scripts' failures are never reported. Settings › Maintenance › Send problems to the Taskdesk team › Off stops it (<a href="care.html#4-report-upstream">care.md</a>)</td>
 </tr>
 <tr>
@@ -191,21 +191,21 @@
 </table>
 <p>The agents themselves reach whatever their task needs: the connectors you set up, websites, package registries, your servers. Claude Code and Codex may send their own usage and error reports to their vendors under their own settings; see their documentation (for Claude Code, <code>DISABLE_TELEMETRY=1</code> or <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code> in your environment turns them off). Sessions on other providers already run with <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code>.</p>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/security-model.md">docs/security-model.md</a> on GitHub. Plain text: <a href="security-model.md">security-model.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/security-model.md">docs/security-model.md</a> on GitHub. Plain text: <a href="security-model.md">security-model.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">
     <div class="wrap">
       <h2>Start with Dreamshift tonight.</h2>
       <p>Free and open source. Install it on your own server or computer in about 15 minutes.</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/taskdeskdev/taskdesk">Read the code</a></div>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/dreamshiftdev/dreamshift">Read the code</a></div>
     </div>
   </section>
 <footer class="foot dk">
   <div class="wrap">
     <div class="f-row">
       <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a><a href="../team.html">Team</a></nav>
-      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/taskdeskdev/taskdesk"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/taskdeskapp" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@taskdeskapp" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
     </div>
     <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
   </div>

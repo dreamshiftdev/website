@@ -1,4 +1,4 @@
-[← README](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/README.md)
+[← README](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/README.md)
 
 # Connectors
 
@@ -20,7 +20,7 @@ taskdesk add https://mcp.example.com/mcp --name example
 
 | Label | Source | What it means |
 |---|---|---|
-| `tested` | **Recipes** in [`recipes.json`](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/recipes.json) | Tested by us. For services whose vendor publishes no usable server (Slack, HubSpot, Cal.com, Qonto, Google Workspace), or where the vendor's server works better with a key (Linear) |
+| `tested` | **Recipes** in [`recipes.json`](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/recipes.json) | Tested by us. For services whose vendor publishes no usable server (Slack, HubSpot, Cal.com, Qonto, Google Workspace), or where the vendor's server works better with a key (Linear) |
 | `vendor` | Anthropic's directory or the **official MCP Registry** | Published by the service itself. The registry only accepts `com.notion/…` from whoever controls notion.com, and `io.github.github/…` from the GitHub org "github" |
 | `anthropic` | **Anthropic's connector directory** | The list claude.ai shows, vetted by Anthropic, published by someone other than the service |
 | `community`, `proxy` | Official MCP Registry, only with `--all` | Anyone's server, or a third party relaying the service through its own servers and key |
@@ -108,7 +108,7 @@ Limits: "Asks you" needs a shared server (the approval path runs there; on a com
 | Recipe | Key | Where to get it |
 |---|---|---|
 | `linear` | `LINEAR_API_KEY` | Linear → Settings → Security & access → Personal API keys. Runs on Linear's own server, with the key instead of the browser login |
-| `slack` | `SLACK_USER_TOKEN` | api.slack.com/apps → Create New App → **From a manifest** → paste [`assets/slack-app-manifest.json`](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/assets/slack-app-manifest.json) → Install to Workspace → copy the User OAuth Token (`xoxp-…`). One app per workspace; more workspaces with `--account`. Details: [Slack](#slack) |
+| `slack` | `SLACK_USER_TOKEN` | api.slack.com/apps → Create New App → **From a manifest** → paste [`assets/slack-app-manifest.json`](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/assets/slack-app-manifest.json) → Install to Workspace → copy the User OAuth Token (`xoxp-…`). One app per workspace; more workspaces with `--account`. Details: [Slack](#slack) |
 | `google` | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` (not needed on Taskdesk Cloud) | see [Google](#google) |
 | `hubspot` | `HUBSPOT_PRIVATE_APP_TOKEN` | HubSpot → Settings → Integrations → **Service keys** (they replace private apps). Scopes: see [HubSpot](#hubspot) |
 | `calcom` | `CAL_API_KEY` | cal.com → Settings → Developer → API Keys |
@@ -116,7 +116,7 @@ Limits: "Asks you" needs a shared server (the approval path runs there; on a com
 
 Each key is created by you, in your own account at that service. Don't share keys between people.
 
-The recipes' packages are pinned to a tested version (`slack-mcp-server@1.3.0`, `@hubspot/mcp-server@0.4.0`, `@calcom/cal-mcp@0.0.6`), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in `recipes.json`, test it, merge it to master; every Mac gets it within about 10 minutes ([Same setup on every Mac](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/docs/same-setup.md)).
+The recipes' packages are pinned to a tested version (`slack-mcp-server@1.3.0`, `@hubspot/mcp-server@0.4.0`, `@calcom/cal-mcp@0.0.6`), so a broken or tampered release never reaches anyone by itself. To update one: raise the version in `recipes.json`, test it, merge it to master; every Mac gets it within about 10 minutes ([Same setup on every Mac](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/docs/same-setup.md)).
 
 ### Slack
 
@@ -124,7 +124,7 @@ The manifest asks for every user scope Claude could need: read and write in chan
 
 The server ([slack-mcp-server](https://github.com/korotovsky/slack-mcp-server)) has all its write tools switched on: posting, reactions, reading file contents and marking as read. For what it has no tool for (uploading a file, a reminder, a canvas), Claude can call the Slack API with the same key.
 
-**App icon:** Slack can't take the icon from the manifest. Under **Basic Information** → **Display Information** → **App icon**, upload [`assets/slack-app-icon.png`](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/kit/assets/slack-app-icon.png), then Save Changes.
+**App icon:** Slack can't take the icon from the manifest. Under **Basic Information** → **Display Information** → **App icon**, upload [`assets/slack-app-icon.png`](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/kit/assets/slack-app-icon.png), then Save Changes.
 
 **Already have the app?** api.slack.com/apps → your app → **App Manifest** → paste the current manifest → Save → **Reinstall to Workspace**. The token usually stays the same; if Slack shows a new one, store it again with `taskdesk secret set`.
 
@@ -144,7 +144,7 @@ The *sensitive* and *highly sensitive* variants only unlock properties marked as
 
 One local server (`workspace-mcp`) covers Gmail, Calendar, Drive, Docs, Sheets and Slides, for as many Google accounts as you like. It needs `uv` (`brew install uv`) and, for now, one OAuth client per team (below).
 
-**Taskdesk Cloud has its own client; a self-hosted install uses one of its own.** Google's API terms ([developers.google.com/terms](https://developers.google.com/terms), 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file `/etc/taskdesk/oauth/google.json` ([docs/cloud-clients.md](https://github.com/taskdeskdev/taskdesk/blob/v0.5.0/docs/cloud-clients.md); `TASKDESK_GOOGLE_CLIENT=off` turns it off). Every other install makes its own client, as below; the person's own client always wins.
+**Taskdesk Cloud has its own client; a self-hosted install uses one of its own.** Google's API terms ([developers.google.com/terms](https://developers.google.com/terms), 4(b)(1)) say a developer's OAuth credentials identify that developer's API client, must not be used by other API clients and may not be embedded in open source projects. So Taskdesk's own clients (a Desktop client for this connector) are not in this repository: only Taskdesk Cloud servers have them, as the operator's file `/etc/taskdesk/oauth/google.json` ([docs/cloud-clients.md](https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/cloud-clients.md); `TASKDESK_GOOGLE_CLIENT=off` turns it off). Every other install makes its own client, as below; the person's own client always wins.
 
 **What it may reach on Taskdesk Cloud.** Google verifies an app for a fixed list of scopes, and the sign-in must ask for exactly that list. With Taskdesk Cloud's client the connector asks for the scopes in the operator file's `desktop.scopes` (default: Calendar only) plus your email address, and offers only the tools those scopes run (`kit/lib/google-scopes.py` starts workspace-mcp with them; `cloudScopes` in `kit/lib/googleclient.mjs`). Today that is Calendar; Drive and Gmail (read, organize, drafts and send) follow once Google approves them. Docs, Sheets, Slides, Forms, Contacts, Tasks, Chat, Apps Script and Gmail settings (filters) are not part of Taskdesk Cloud's app: Drive still reads and exports Docs and Sheets files and imports files into them. Your own client (below) keeps every service.
 
