@@ -587,3 +587,60 @@ header.top .btn.is-badge img { height: 36px; }
 .dk + .endcta.dk, .band + .closing.dk, .dk + .closing.dk { --cap: var(--dk); }
 .band + .closing.dk { --cap: var(--band); } /* the band is a shade darker than obsidian in dark mode */
 @media (max-width: 900px) { .endcta.dk, .closing.dk { --rx: 115%; --ry: 220px; --rp: 48px; } .endcta.dk { padding-top: calc(72px + var(--rp)); } }
+
+/* Beta (Flare Rose). Every page with the Stable/Beta switch (the downloads page, Get started and the home page's
+   closing) colours itself while Beta is picked (body.beta, set by site.js or download.js): the main buttons and links
+   turn Flare Rose, and the hero's horizon and the closing's rim turn rose with solar flares on them (flares.js). */
+body.beta { --primary: #ff4f8b; --primary-hv: #ff6b9e; --on-primary: #1a0610; --link: #be185d; }
+body.beta .dk, body.beta .top { --go: #ff4f8b; --go-ink: #ff7aa8; }
+body.beta .dl-chev { border-left-color: rgb(26 6 16 / .22); }
+@media (prefers-color-scheme: dark) { body.beta { --link: #ff7aa8; } }
+.btn-primary, .dl-btn, .dl-chev, .dl-ch button { transition: background .35s, color .35s, border-color .35s; }
+.phero .kick i { transition: background .35s; }
+body.beta .phero .kick i { box-shadow: 0 0 0 4px rgb(255 79 139 / .28); }
+/* The switch itself: the picked Beta in Flare Rose. */
+body.beta .dl-ch button[data-ch="beta"][aria-pressed="true"] { background: #ff4f8b; border-color: #ff4f8b; color: #1a0610; opacity: 1; }
+/* The horizons in Flare Rose: what shows without WebGL. */
+body.beta :is(.phero, .hero2).dk:not(.fx) { background:
+    linear-gradient(to top, var(--planet) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%),
+    var(--dk); }
+body.beta :is(.endcta, .closing).dk:not(.fx) { background:
+    linear-gradient(var(--cap) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 79 139 / .45) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(190 24 93 / .26) 80%, rgb(190 24 93 / 0) 100%),
+    var(--dk); }
+/* With WebGL (flares.js adds .fx) a horizon comes apart into layers behind the section's content, so the flares can
+   burn down and grow back: the sky glow in both colours (cross-faded by flares.js), the canvas, and the planet in front
+   of them at full sharpness. */
+:is(.phero, .hero2, .endcta, .closing).dk.fx { position: relative; isolation: isolate; background: var(--dk); }
+.fx > :is(.flares-sky, .flares, .flares-planet) { position: absolute; z-index: -1; pointer-events: none; }
+.fx > :is(.flares-sky, .flares-planet) { inset: 0; }
+:is(.phero, .hero2).fx > .flares-sky.stable { background:
+    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 164 54 / .55) 92%, rgb(255 164 54 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(245 110 30 / .30) 80%, rgb(245 110 30 / 0) 100%),
+    radial-gradient(60% 46% at 50% 100%, rgb(255 194 77 / .10), transparent 70%); }
+:is(.phero, .hero2).fx > .flares-sky.beta { opacity: 0; background:
+    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%); }
+:is(.phero, .hero2).fx > .flares { left: 0; bottom: 0; width: 100%; }
+:is(.phero, .hero2).fx > .flares-planet { --rim: #ffe89e;
+  background: linear-gradient(to top, var(--planet) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }
+:is(.endcta, .closing).fx > .flares-sky.stable { background:
+    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 164 54 / .45) 92%, rgb(255 164 54 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(245 110 30 / .22) 80%, rgb(245 110 30 / 0) 100%); }
+:is(.endcta, .closing).fx > .flares-sky.beta { opacity: 0; background:
+    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 79 139 / .45) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(190 24 93 / .26) 80%, rgb(190 24 93 / 0) 100%); }
+:is(.endcta, .closing).fx > .flares { left: 0; top: 0; width: 100%; transform: scaleY(-1); }
+:is(.endcta, .closing).fx > .flares-planet { --rim: #ffe89e;
+  background: linear-gradient(var(--cap) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }

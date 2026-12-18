@@ -1,10 +1,6 @@
 /* The download page. The channel colours the whole page: stable Ember (the brand colour), beta Flare Rose with solar flares on the horizon (flares.js). */
 body { --ch: #c2410c; --ch-hi: #f56e1e; --ch-soft: rgb(245 110 30 / .10); --ch-line: rgb(245 110 30 / .34); --ch-fill: #c2410c; --ch-on: #ffffff; --ch-lit: #e2622a; }
 body.beta { --ch: #be185d; --ch-hi: #ff4f8b; --ch-soft: rgb(255 79 139 / .12); --ch-line: rgb(255 79 139 / .38); --ch-fill: #ff4f8b; --ch-on: #1a0610; --ch-lit: #ff7aa8; }
-/* Beta recolours every main button and link on the page, the top bar's Download and the closing included. */
-body.beta { --primary: #ff4f8b; --primary-hv: #ff6b9e; --on-primary: #1a0610; --link: #be185d; }
-body.beta .dk, body.beta .top { --go: #ff4f8b; --go-ink: #ff7aa8; }
-body.beta .dl-chev { border-left-color: rgb(26 6 16 / .22); }
 .btn-primary, .dl-btn, .dl-chev { transition: background .35s, color .35s; }
 body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, border-color .35s, color .35s, box-shadow .35s; }
 
@@ -12,30 +8,8 @@ body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, 
 /* The channel's glow lies over the Rising Horizon background every page hero has (site.css). */
 .dl-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(1000px 380px at 50% -60px, color-mix(in srgb, var(--ch-hi) 22%, transparent), transparent 70%), radial-gradient(700px 260px at 85% 0, color-mix(in srgb, var(--ch-hi) 14%, transparent), transparent 70%); transition: opacity .35s; }
 .dl-hero .wrap { position: relative; z-index: 1; }
-/* Beta: the horizon in Flare Rose (also the fallback without WebGL), and flares.js's canvas over its bottom band. */
-body.beta .dl-hero { background:
-    linear-gradient(to top, var(--planet) 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
-    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%),
-    var(--dk); }
-/* With WebGL (flares.js adds .fx) the horizon comes apart into layers, so the flares can burn down and grow back:
-   the sky glow in both colours (cross-faded by flares.js), the canvas, and the planet in front at full sharpness. */
-.phero.dl-hero.fx { background: var(--dk); }
-.dl-hero .flares-sky { position: absolute; inset: 0; pointer-events: none; }
-.dl-hero .flares-sky.stable { background:
-    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 164 54 / .55) 92%, rgb(255 164 54 / 0) 100%),
-    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(245 110 30 / .30) 80%, rgb(245 110 30 / 0) 100%),
-    radial-gradient(60% 46% at 50% 100%, rgb(255 194 77 / .10), transparent 70%); }
-.dl-hero .flares-sky.beta { opacity: 0; background:
-    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
-    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%); }
-.dl-hero .flares { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
-.dl-hero .flares-planet { position: absolute; inset: 0; pointer-events: none; --rim: #ffe89e;
-  background: linear-gradient(to top, var(--planet) 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }
+/* Beta's colours, horizons and flares are shared with every page that has the Stable/Beta switch (site.css, flares.js). */
+.dl-hero.fx::before { z-index: -2; } /* the channel's glow stays under the flares' layers */
 .dl-hero .wrap { display: flex; flex-direction: column; align-items: center; }
 .dl-title { display: flex; align-items: center; gap: 22px; }
 .dl-logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 1px var(--ch-line), 0 10px 40px -8px var(--ch-soft); }
@@ -203,27 +177,3 @@ body.beta { --line: #f6d3df; }
 /* The computer downloads on the apps page: the download page's card inside a dark section */
 .app-dl { margin: 40px 0 0; }
 .dk .app-dl .dl-card { color: var(--ink); }
-
-/* The closing at the bottom has the same horizon seen from below: on beta its rim is Flare Rose (also without WebGL),
-   and with WebGL flares.js hangs the same flares from it, burning down and growing back with the channel. */
-body.beta .endcta.dk { background:
-    linear-gradient(var(--cap) 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 79 139 / .45) 92%, rgb(255 79 139 / 0) 100%),
-    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(190 24 93 / .26) 80%, rgb(190 24 93 / 0) 100%),
-    var(--dk); }
-.endcta.dk.fx { position: relative; background: var(--dk); }
-.endcta.dk.fx .wrap { position: relative; z-index: 1; }
-.endcta .flares-sky { position: absolute; inset: 0; pointer-events: none; }
-.endcta .flares-sky.stable { background:
-    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 164 54 / .45) 92%, rgb(255 164 54 / 0) 100%),
-    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(245 110 30 / .22) 80%, rgb(245 110 30 / 0) 100%); }
-.endcta .flares-sky.beta { opacity: 0; background:
-    radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 79 139 / .45) 92%, rgb(255 79 139 / 0) 100%),
-    radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(190 24 93 / .26) 80%, rgb(190 24 93 / 0) 100%); }
-.endcta .flares.down { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; transform: scaleY(-1); }
-.endcta .flares-planet { position: absolute; inset: 0; pointer-events: none; --rim: #ffe89e;
-  background: linear-gradient(var(--cap) 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }

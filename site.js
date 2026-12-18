@@ -323,6 +323,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
     [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
+    // A page with the Stable/Beta switch colours itself in Flare Rose while Beta is picked (site.css), with solar flares
+    // on its horizons where it loads flares.js. The downloads page has its own picker (download.js) and sets it there.
+    if (!document.querySelector('[data-chan]')) document.body.classList.toggle('beta', CH === 'beta' && !!document.querySelector('[data-dl] .dl-ch'));
     document.dispatchEvent(new Event('td:dl'));
   }
   if (mine === 'mac') MAC_CHIP = macChip();

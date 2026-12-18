@@ -1,15 +1,16 @@
-// Beta on the download page: solar flares on the horizon, drawn by one small WebGL shader.
+// Beta: solar flares on the horizon, drawn by one small WebGL shader. Every page with the Stable/Beta switch loads it
+// (the downloads page, Get started, the home page); it follows body.beta, which download.js or site.js set.
 // Picking Stable lets them burn down: they turn Ember, sink into the limb and break up into tatters until nothing is
 // left. Picking Beta again lets them grow out of the limb, born in Ember and blushing into Flare Rose.
 // The canvas covers only the bottom band of the hero (the horizon and the sky above it), draws at a reduced
 // resolution (the light is soft), and runs only while beta is picked, the hero is on screen and the tab is visible.
 // It measures its own frames and draws smaller if a computer struggles. Reduced motion: one still frame.
-// Without WebGL the CSS horizon in Flare Rose stays (download.css).
+// Without WebGL the CSS horizon in Flare Rose stays (site.css).
 (function () {
   // Two horizons: the hero's (planet below, flares rise) and the closing's at the bottom of the page (the sphere
   // above, flares hang down from its rim). Each has its own small canvas and runs only while it is on screen.
-  var hosts = [[document.querySelector('.dl-hero'), false], [document.querySelector('.endcta.dk'), true]];
-  if (!hosts[0][0] || !window.WebGLRenderingContext) return;
+  var hosts = [[document.querySelector('.phero.dk, .hero2.dk'), false], [document.querySelector('.endcta.dk, .closing.dk'), true]];
+  if (!(hosts[0][0] || hosts[1][0]) || !window.WebGLRenderingContext) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
