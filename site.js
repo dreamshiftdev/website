@@ -316,8 +316,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     chev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     var menu = document.createElement('div');
     menu.className = 'dl-menu'; menu.hidden = true;
-    // On beta the menu leads to the downloads page's beta view (and its own section there).
-    function fill() { var d = DIR + (CH === 'beta' ? '?channel=beta' : ''); menu.innerHTML = ITEMS.map(function (i) { return '<a href="' + d + '#' + i[2] + '">' + icon(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') + '<a class="all" href="' + d + '"><span>All downloads</span></a>'; }
+    menu.innerHTML = ITEMS.map(function (i) { return '<a href="' + DIR + '#' + i[2] + '">' + icon(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') + '<a class="all" href="' + DIR + '"><span>All downloads</span></a>';
+    // On beta the menu leads to the downloads page's beta view (only the address changes, the items stay).
+    function fill() { [].forEach.call(menu.querySelectorAll('a'), function (a) { var u = new URL(a.href); u.search = CH === 'beta' ? '?channel=beta' : ''; a.href = u.href; }); }
     fill(); document.addEventListener('td:dl', fill);
     btn.insertAdjacentElement('afterend', chev);
     chev.insertAdjacentElement('afterend', menu);
