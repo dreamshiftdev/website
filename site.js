@@ -69,15 +69,15 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
 (function () {
   var MAIL = 'support@dreamshift.dev'; // private-scan: allow the public support address
   var API = window.TASKDESK_HELP_API || 'https://help.taskdesk.dev/v1/chat';
-  // The Support Bot in the app's Bot face (BotFace.tsx): open ring, pill eyes and the status dot in the ring's gap,
-  // here in Ember; the headset ends in that dot.
-  var FACE = '<svg viewBox="7 -0.5 60 60" aria-hidden="true"><circle cx="35" cy="33" r="22.5" fill="#eba976"/><circle cx="35" cy="33" r="22.5" fill="none" stroke="#fafaf8" stroke-width="4.1" stroke-linecap="round" pathLength="100" stroke-dasharray="66 34" transform="rotate(-98 35 33)"/><path d="M8.51 18.92A30 30 0 0 1 64.34 26.76" fill="none" stroke="#fafaf8" stroke-width="3" stroke-linecap="round"/><rect x="59.6" y="26" width="6.4" height="14" rx="3.2" fill="#fafaf8"/><rect x="26.5" y="24.6" width="5.5" height="10" rx="2.75" fill="#18181b"/><rect x="38" y="24.6" width="5.5" height="10" rx="2.75" fill="#18181b"/><path d="M30 40.4q5 5.2 10 0" fill="none" stroke="#18181b" stroke-width="3.6" stroke-linecap="round"/><circle cx="13.8" cy="24" r="5.6" fill="#e2622a" stroke="#090b12" stroke-width="1.7"/></svg>';
+  // The Support Bot in the app's current Bot face (web/BotFace.tsx, dark theme): the Dreamshift Corona face with its
+  // sunrise light on the upper right.
+  var FACE = '<svg viewBox="9 7 52 52" aria-hidden="true"><circle cx="35" cy="33" r="22.5" fill="#f2a172"/><circle cx="35" cy="33" r="22.5" fill="none" stroke="#f38a4c" stroke-width="3"/><defs><linearGradient id="hb-light" x1="15" y1="53" x2="55" y2="13" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#f56e1e" stop-opacity="0"/><stop offset=".6" stop-color="#f56e1e"/><stop offset="1" stop-color="#fddbc7"/></linearGradient></defs><circle cx="35" cy="33" r="23" fill="none" stroke="url(#hb-light)" stroke-width="5" style="filter:blur(1px);opacity:.55"/><circle cx="35" cy="33" r="22.5" fill="none" stroke="url(#hb-light)" stroke-width="4.6"/><rect x="26.5" y="24.6" width="5.5" height="10" rx="2.75" fill="#18181b"/><rect x="38" y="24.6" width="5.5" height="10" rx="2.75" fill="#18181b"/><path d="M30 40.4q5 5.2 10 0" fill="none" stroke="#18181b" stroke-width="3.6" stroke-linecap="round"/></svg>';
   var wrap = document.createElement('div');
   wrap.className = 'helpbot';
   wrap.innerHTML =
     '<div class="hb-card" role="dialog" aria-label="Help" hidden>' +
       '<button type="button" class="hb-x" aria-label="Close (Esc)" title="Close (Esc)">×</button>' +
-      '<div class="hb-head"><span class="hb-face bot">' + FACE + '</span><div><b>Support Bot</b><span>Answers from the Dreamshift docs</span></div></div>' +
+      '<div class="hb-head"><span class="hb-face bot">' + FACE.replace(/hb-light/g, 'hb-light-c') + '</span><div><b>Support Bot</b><span>Answers from the Dreamshift docs</span></div></div>' +
       '<div class="hb-log" aria-live="polite"></div>' +
       '<form class="hb-ask"><textarea rows="1" maxlength="2000" placeholder="Ask about Dreamshift…" aria-label="Your question"></textarea>' +
         '<button type="submit" class="hb-send" aria-label="Send (Enter)" title="Send (Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>' +
