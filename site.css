@@ -1,8 +1,9 @@
 /* Dreamshift site: same system as the app. One 1120px column, flat sections, shadows only on real objects (screens, cards).
    Every page shares the same top bar, notice and footer. No inline styles: a one-off spacing is a class here. */
-/* Geist and Geist Mono (SIL OFL 1.1, see fonts/OFL.txt), served from here so no visitor data goes to a font CDN. */
+/* Geist, Geist Mono and Source Serif 4 (SIL OFL 1.1, see fonts/OFL.txt), served from here so no visitor data goes to a font CDN. */
 @font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   --top-h: 60px; --sec-pad: 96px;
   --bg: #fafaf8; --surface: #ffffff; --line: #e4e0d9; --line-strong: #d3cec6; --hover: #f3f2ee;
@@ -13,6 +14,7 @@
   --shadow-card: 0 1px 2px rgb(41 37 36 / .05), 0 2px 8px -2px rgb(41 37 36 / .06);
   --shadow-float: 0 12px 32px -8px rgb(41 37 36 / .16), 0 2px 6px rgb(41 37 36 / .05);
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --r-sm: 8px; --r-lg: 12px; --r-xl: 14px;
   --fs-xs: 12px; --fs-small: 14px; --fs-body: 16px; --fs-lede: 18px; --fs-h3: 18px;
@@ -48,7 +50,7 @@ code, pre, kbd { font-family: var(--mono); }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: var(--top-h); }
 .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 .logo img { width: 28px; height: 28px; border-radius: 7px; }
-.logo span { font-family: var(--sans); font-weight: 550; font-size: var(--fs-lede); letter-spacing: -0.035em; }
+.logo span { font-family: var(--serif); font-weight: 600; font-size: 20px; letter-spacing: -0.025em; }
 .top nav { display: flex; gap: 24px; margin-left: 16px; font-size: var(--fs-small); color: var(--muted); }
 .top nav a { text-decoration: none; transition: color .15s; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
@@ -359,8 +361,8 @@ footer.foot .f-directory { display: flex; padding-block: 8px 12px; }
 footer.foot .f-osa { max-width: 100%; }
 footer.foot .f-osa img { display: block; max-width: 100%; height: auto; }
 footer.foot .wm { position: relative; height: clamp(90px, 15vw, 250px); margin-top: clamp(24px, 4vw, 64px); overflow: hidden; pointer-events: none; user-select: none; }
-footer.foot .wm::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 100%, #4ade8026, transparent 70%); }
-footer.foot .wm span { position: absolute; left: 0; right: 0; bottom: -.12em; text-align: center; font-size: clamp(55px, 18.2vw, 311px); font-weight: 650; letter-spacing: -.06em; line-height: .8; background: linear-gradient(180deg, #fafaf8 20%, #fafaf800 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+footer.foot .wm::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 100%, #f56e1e26, transparent 70%); }
+footer.foot .wm span { position: absolute; left: 0; right: 0; bottom: -.12em; text-align: center; font-family: var(--serif); font-size: clamp(55px, 18.2vw, 311px); font-weight: 600; letter-spacing: -.035em; line-height: .82; background: linear-gradient(180deg, #fafaf8 20%, #fafaf800 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .bot.off .eo, .bot.off .aw { display: none; }
 .bot.off .ec, .bot.off .zz { display: inline; }
 .bot.off .live { fill: #57534e; }

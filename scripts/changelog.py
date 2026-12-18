@@ -511,7 +511,7 @@ def page(entries):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@taskdeskapp">
+<meta name="twitter:site" content="@dreamshiftdev">
 <script type="application/ld+json">{ld}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">

@@ -11,27 +11,28 @@ Brand
 
 Say that you use Dreamshift, build on it and put our logo on your site. The one thing we ask: don't pass something else off as Dreamshift.
 
-## Logo
+## Logo & wordmark
 
-Use the files as they are: no new colors, no stretching, no effects, and some space around them. Next to the logo, write the name as Dreamshift : one word, capital D.
+Dreamshift (formerly Taskdesk) uses the Obsidian Corona mark in its Rising 3/4 crop alongside a unified Source Serif 4 wordmark. Use the files as they are: no new colors, no stretching, no effects, and some space around them. Write the name as Dreamshift: one word, capital D.
 
-App icon The default. Use it wherever you can.
+App icon (Squircle) — The default. Use it wherever you can.
 SVG PNG 1024
 
-App icon, light For dark pages where the dark icon gets lost.
+Full-bleed square — For avatars and platforms that apply their own mask.
 SVG PNG 1024
 
-Symbol on light No background, for light pages.
-SVG PNG 1024
+Wordmark — Source Serif 4 (Semibold 600), upright monochrome.
+WOFF2
 
-Symbol on dark No background, for dark pages.
-SVG PNG 1024
+- Obsidian #090B12
+
+- Corona Orange #F56E1E
+
+- Solar Gold #FFC24D
 
 - Ink #1C1917
 
 - Paper #FAFAF8
-
-- Green #4ADE80
 
 ## Go ahead, no need to ask
 

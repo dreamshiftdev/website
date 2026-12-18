@@ -3,25 +3,27 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The logo draws itself: the green dot runs ahead of the line's tip at the same distance all the way (45 degrees on the ring) and stops where it sits in the finished logo.
+  // Legacy Taskdesk arc animation (skipped for the Dreamshift Obsidian Corona mark).
   const mark = document.querySelector('[data-mark]');
   if (mark && !reduce) {
     const arc = mark.querySelector('[data-arc]'), dot = mark.querySelector('[data-dot]');
-    const L = arc.getTotalLength(), C = { x: 253, y: 255 }, R = 111, FROM = 137, SWEEP = 250, LEAD = 45; // degrees on screen, the line runs counter-clockwise
-    const ease = t => 1 - Math.pow(1 - t, 6); // fast start, long soft landing
-    const T0 = 0, T1 = 1800, t0 = performance.now();
-    const place = p => {
-      const a = (FROM - SWEEP * p - LEAD) * Math.PI / 180;
-      dot.setAttribute('cx', C.x + R * Math.cos(a)); dot.setAttribute('cy', C.y + R * Math.sin(a));
-      arc.style.strokeDashoffset = L * (1 - p);
-    };
-    arc.style.strokeDasharray = L; place(0);
-    (function frame(now) {
-      const t = now - t0;
-      if (t >= T0 + T1) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; dot.setAttribute('cx', 150); dot.setAttribute('cy', 213); return; }
-      place(t < T0 ? 0 : ease((t - T0) / T1));
-      requestAnimationFrame(frame);
-    })(t0);
+    if (arc && dot) {
+      const L = arc.getTotalLength(), C = { x: 253, y: 255 }, R = 111, FROM = 137, SWEEP = 250, LEAD = 45; // degrees on screen, the line runs counter-clockwise
+      const ease = t => 1 - Math.pow(1 - t, 6); // fast start, long soft landing
+      const T0 = 0, T1 = 1800, t0 = performance.now();
+      const place = p => {
+        const a = (FROM - SWEEP * p - LEAD) * Math.PI / 180;
+        dot.setAttribute('cx', C.x + R * Math.cos(a)); dot.setAttribute('cy', C.y + R * Math.sin(a));
+        arc.style.strokeDashoffset = L * (1 - p);
+      };
+      arc.style.strokeDasharray = L; place(0);
+      (function frame(now) {
+        const t = now - t0;
+        if (t >= T0 + T1) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; dot.setAttribute('cx', 150); dot.setAttribute('cy', 213); return; }
+        place(t < T0 ? 0 : ease((t - T0) / T1));
+        requestAnimationFrame(frame);
+      })(t0);
+    }
   }
 
   // The logo and the word next to it fly up into the top bar as the page scrolls: scroll-linked, with a little damping so they glide.
