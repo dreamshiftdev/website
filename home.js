@@ -137,7 +137,7 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('anim'))));
 })();
 
-// Hero: the second line ("for Founders", etc.) is typed out and stays centered throughout, with "for " in white and the audience word in Ember, set in the wordmark serif (Source Serif 4).
+// Hero: the second line ("for Founders", etc.) is typed out and stays centered throughout, with "for " in white and the audience word in Ember.
 (() => {
   const rot = document.querySelector('[data-rot]'); if (!rot) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

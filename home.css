@@ -6,7 +6,8 @@
 /* One size unit for the whole hero: the screen's width, limited by its height (so wide, short windows do not blow it up), grown fully up to a 1512 px laptop and at 45 % beyond that. Every size below is a share of --u, so all screens keep the same proportions without huge type on big monitors. */
 .hero2 { --g: calc(min(1512px, min(100vw, 160vh)) + max(min(100vw, 160vh) - 1512px, 0px) * .85); --u: calc(min(1512px, min(100vw, 160vh)) + max(min(100vw, 160vh) - 1512px, 0px) * .45); }
 .hero2 .payoff { text-align: center; max-width: calc(var(--u) * .65); }
-.hero2 h1 { font-size: clamp(40px, calc(var(--u) * .055), 112px); line-height: .95; letter-spacing: -0.055em; }
+/* The whole headline in the wordmark serif (Source Serif 4), like "Dreamshift" above it. */
+.hero2 h1 { font-family: var(--serif); font-size: clamp(40px, calc(var(--u) * .055), 112px); line-height: 1; letter-spacing: -0.025em; }
 .hero2 .hl { display: inline-block; }
 /* One line wherever it fits (tablets included); phones keep the two lines. If a screen is too narrow for one line, the two lines stay even. */
 @media (min-width: 641px) { .hero2 h1 br.sm { display: none; } .hero2 h1 { text-wrap: balance; } }
@@ -166,9 +167,6 @@
 /* Hero: the whole second line ("for Founders", etc.) is typed and stays centered as its width changes (home.js, data-rot); "for" stays white (.pre) while the audience word is green. A zero-width space keeps the line height when empty; without script the first phrase shows. */
 .hero2 .rot { display: inline-block; color: var(--go); white-space: nowrap; }
 .hero2 .rot .pre { color: var(--dk-ink); }
-.hero2 .rot .w, .hero2 .rot .aud { font-family: var(--serif); font-weight: 600; font-size: 1.06em; letter-spacing: -0.025em; }
-.hero2 .rot .pre { font-family: var(--sans); letter-spacing: -0.055em; }
-.hero2 .rot .w .pre { font-size: calc(1em / 1.06); }
 .hero2 .rot .w:not(.on), .hero2 .rot.typing .w { display: none; }
 .hero2 .rot .t { position: relative; display: inline-block; }
 .hero2 .rot .t::before { content: "\200b"; }
