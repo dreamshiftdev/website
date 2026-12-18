@@ -21,6 +21,8 @@ Is Dreamshift the same as Talkdesk or Taskade? No. Dreamshift (dreamshift.dev, f
 
 Who is Dreamshift for? Founders, small teams, developers, agencies, freelancers and operators who want to hand whole jobs to AI agents: code, inbox, websites, accounts and recurring work.
 
+Who builds Dreamshift? Janik Sauerbier and Tim Gutberlet. They met studying at the University of Mannheim and in 2024 founded InsurMagic, a bootstrapped SaaS for insurance brokers in Germany. Running it with a small team and many AI agents is where Dreamshift comes from. Read the story: https://dreamshift.dev/team.html <!-- private-scan: allow founders name themselves on the public team page, public company -->
+
 ## Agents and models
 
 Which AI agents and models does Dreamshift support? Claude Code, OpenAI Codex, Google Antigravity, models through OpenRouter, and local models. You can pick a different engine per chat. Dreamshift uses the logins and subscriptions you already have.

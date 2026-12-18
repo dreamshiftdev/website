@@ -28,6 +28,7 @@ Source code: https://github.com/taskdeskdev/taskdesk
 - [Privacy](https://dreamshift.dev/privacy.html): What the app and this website collect: no telemetry in the app.
 - [Brand](https://dreamshift.dev/brand.html): The Dreamshift logo to download, and how to use the Dreamshift name and logo.
 - [Legal notice](https://dreamshift.dev/legal.html): Imprint and legal notice (Impressum) for Dreamshift.
+- [Team](https://dreamshift.dev/team.html): Who builds Dreamshift: the two founders and the bootstrapped company that came first.
 - [Changelog](https://dreamshift.dev/changelog/): What changed in each Dreamshift release, newest first. RSS: https://dreamshift.dev/changelog/feed.xml
 - [Dreamshift builds Dreamshift](https://dreamshift.dev/stats.html): Live numbers from the public repository: pull requests merged, releases, contributors, good first issues.
 - [Careers](https://dreamshift.dev/careers.html): Open roles at Dreamshift: fully remote, worldwide.
