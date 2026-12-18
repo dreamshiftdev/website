@@ -251,8 +251,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       // iPhone: the App Store on stable, the public TestFlight on beta.
       iphone: CH === 'beta' ? { phone: 1, logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
         : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
-      // Android: no public download until Google Play is live (testers go on the Play internal track).
-      android: { phone: 1, logo: 'android', label: 'Android app coming soon' }
+      // Android: Google Play.
+      android: { phone: 1, logo: 'android', label: 'Get it on Google Play', short: 'Google Play', href: 'https://play.google.com/store/apps/details?id=dev.taskdesk.mobile' }
     };
   }
   var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
