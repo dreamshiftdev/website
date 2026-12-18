@@ -352,6 +352,10 @@
 /* Phones: the hero and closing buttons stack at one width; small labels stay on one line. */
 @media (max-width: 640px) {
   .phero .cta, .endcta .cta { flex-direction: column; align-items: stretch; max-width: 340px; }
+  /* Closing block: the buttons share the width of the store badge, and the section is not taller than its content. */
+  .endcta { padding: 88px 0 72px; }
+  .endcta .cta { width: fit-content; max-width: 100%; margin-top: 28px; gap: 10px; }
+  .endcta .cta .btn:not(.is-badge) { min-width: 0; }
   .phero.center .cta, .endcta .cta { margin-left: auto; margin-right: auto; }
   .phero .cta .btn, .endcta .cta .btn { justify-content: center; }
   .pill { white-space: nowrap; }
