@@ -550,18 +550,22 @@ header.top .btn.is-badge img { height: 36px; }
    the bottom of its first section, lit by the corona like the app icon. The sphere is an ellipse as wide as the screen and
    more, so the rim always runs edge to edge and gets flatter on wide screens. Backgrounds only: nothing is clipped, and the
    hero's flying logo and buttons stay as they are. --rx/--ry are its radii, --rp how far it peeks in. */
-.hero2, .phero { --rx: 82%; --ry: 360px; --rp: 96px; --rc: 50% calc(100% + var(--ry) - var(--rp));
+.hero2, .phero { --rx: 82%; --ry: 360px; --rp: 96px; --rc: 50% calc(100% + var(--ry) - var(--rp)); --planet: var(--bg);
   /* The first layer fills the last 2px with the planet: a hero whose height ends on a fraction of a pixel otherwise
      lets the sky glow through there as a thin straight line under the horizon. */
   background:
-    linear-gradient(to top, #090b12 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
+    linear-gradient(to top, var(--planet) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffe89e calc(100% - 2px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 164 54 / .55) 92%, rgb(255 164 54 / 0) 100%),
     radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(245 110 30 / .30) 80%, rgb(245 110 30 / 0) 100%),
     radial-gradient(60% 46% at 50% 100%, rgb(255 194 77 / .10), transparent 70%),
     var(--dk);
 }
+/* The planet is the page that follows (--planet): white in light mode, obsidian in dark mode or before a dark section,
+   so the horizon is the only edge between the hero and the page, like the closing's sphere seen from the other side. */
+.hero2:has(+ .dk), .phero:has(+ .dk), main:has(> .phero:last-child) > .phero { --planet: var(--dk); }
+.hero2:has(+ .band), .phero:has(+ .band) { --planet: var(--band); }
 .hero2.dk { padding-bottom: max(8vh, 76px, calc(var(--rp) + 40px)); }
 .phero.dk { --rx: 92%; --rp: 64px; --ry: 300px; padding-bottom: calc(104px + var(--rp)); }
 .phero.dk.slim { --rp: 52px; padding-bottom: calc(72px + var(--rp)); }

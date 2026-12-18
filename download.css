@@ -9,8 +9,8 @@ body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, 
 .dl-hero .wrap { position: relative; z-index: 1; }
 /* Beta: the horizon in Flare Rose (also the fallback without WebGL), and flares.js's canvas over its bottom band. */
 body.beta .dl-hero { background:
-    linear-gradient(to top, #090b12 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
+    linear-gradient(to top, var(--planet) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
     radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%),
@@ -28,8 +28,8 @@ body.beta .dl-hero { background:
     radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%); }
 .dl-hero .flares { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 .dl-hero .flares-planet { position: absolute; inset: 0; pointer-events: none; --rim: #ffe89e;
-  background: linear-gradient(to top, #090b12 2px, transparent 2px),
-    radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
+  background: linear-gradient(to top, var(--planet) 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--planet) calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }
 .dl-hero .wrap { display: flex; flex-direction: column; align-items: center; }
 .dl-title { display: flex; align-items: center; gap: 22px; }
@@ -45,9 +45,11 @@ body.beta .dl-hero { background:
 
 .dls { padding: 48px 0 72px; transition: background .35s; }
 body.beta .dls { background: linear-gradient(#ffe4ee, #fff6f9 240px, #fff6f9); }
+body.beta .dl-hero { --planet: #ffe4ee; } /* the planet runs on into the pink of the beta downloads below */
 body.beta { --line: #f6d3df; }
 @media (prefers-color-scheme: dark) {
   body.beta .dls { background: none; }
+  body.beta .dl-hero { --planet: var(--bg); }
   body.beta { --line: #3d2530; --ch: #ff4f8b; }
 }
 .dl-os { margin-bottom: 36px; }
