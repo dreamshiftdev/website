@@ -166,6 +166,9 @@
 /* Hero: the whole second line ("for Founders", etc.) is typed and stays centered as its width changes (home.js, data-rot); "for" stays white (.pre) while the audience word is green. A zero-width space keeps the line height when empty; without script the first phrase shows. */
 .hero2 .rot { display: inline-block; color: var(--go); white-space: nowrap; }
 .hero2 .rot .pre { color: var(--dk-ink); }
+.hero2 .rot .w, .hero2 .rot .aud { font-family: var(--serif); font-weight: 600; font-size: 1.06em; letter-spacing: -0.025em; }
+.hero2 .rot .pre { font-family: var(--sans); letter-spacing: -0.055em; }
+.hero2 .rot .w .pre { font-size: calc(1em / 1.06); }
 .hero2 .rot .w:not(.on), .hero2 .rot.typing .w { display: none; }
 .hero2 .rot .t { position: relative; display: inline-block; }
 .hero2 .rot .t::before { content: "\200b"; }
