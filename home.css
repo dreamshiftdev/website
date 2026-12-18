@@ -161,6 +161,8 @@
 .hero2 .dl-other:hover, .closing .dl-other:hover { color: var(--dk-ink); }
 .hero2 .hero-other { margin-top: 10px; }
 .hero2 .hero-other .dl-other { margin-top: 0; }
+.hero2 .hero-other .dl-alt { margin: 0 auto 8px; color: var(--dk-muted); text-decoration-color: var(--dk-line); }
+.hero2 .hero-other .dl-alt:hover { color: var(--dk-ink); }
 @media (max-width: 640px) { .hero2 .dl-col .btn { width: 100%; } }
 .closing .dl-alt { color: var(--dk-muted); text-decoration-color: var(--dk-line); }
 .closing .dl-alt:hover { color: var(--dk-ink); }

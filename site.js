@@ -240,7 +240,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   // downloads page, an Intel app on Apple silicon updates itself into the Apple silicon one, and the Apple silicon
   // disk image tells an Intel Mac where its build is.
   var MAC_SPLIT = true, MAC_ARM = true;
-  // Safari and Firefox say "Intel" on every Mac: there the Mac button gets a small "Mac with Intel" link under it.
+  // Safari and Firefox say "Intel" on every Mac: there every Mac button outside the top bar gets a small "Mac with Intel" link under it.
   var CHIP_KNOWN = !!(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues);
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
@@ -302,7 +302,12 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
     var alt = o && o.intel ? '<a class="dl-alt" href="' + o.intel + '">Download for Mac with Intel</a>' : '';
     var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + alt + other;
-    [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
+    // The hero's line under its button and the closing buttons (Safari and Firefox on a Mac) carry the Intel link too.
+    [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = alt + other; });
+    [].forEach.call(document.querySelectorAll('[data-dl-intel]'), function (el) { el.remove(); });
+    if (alt) [].forEach.call(document.querySelectorAll('.endcta [data-dl-btn]'), function (el) {
+      (el.closest('.cta') || el).insertAdjacentHTML('afterend', alt.replace('<a ', '<a data-dl-intel '));
+    });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));
   }
