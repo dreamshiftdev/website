@@ -56,7 +56,7 @@
 <li>Only the Claude login is swapped. MCP logins, settings, sessions and connectors stay as they are.</li>
 <li>Before a switch, the previous login item is kept in the Keychain (<code>taskdesk-login-backup</code>), and the result is checked.</li>
 <li>Running <code>claude</code> sessions keep their old login until you restart them. <code>claude --continue</code> resumes the conversation.</li>
-<li>Saved logins stay fresh: every 15 minutes the watcher renews each saved login whose access token ends within 2 hours, the same way Claude Code does (new access and refresh token). Only accounts you are not on are renewed; the active one is Claude Code's own to refresh, and it is saved fresh when you switch away. <code>taskdesk account renew</code> does it now. If a renewal is refused (for example after a password change), a notification says so once; add that account again.</li>
+<li>Saved logins stay fresh: every 15 minutes the watcher renews each saved login whose access token ends within 2 hours, the same way Claude Code does (new access and refresh token). Only accounts you are not on are renewed; the active one is Claude Code's own to refresh, and it is saved fresh when you switch away. A switch saves it under the account Anthropic names for it, not simply the one you used last: a login made outside taskdesk (Claude Code's own <code>claude auth login --console</code> or <code>--sso</code>, which the app runs for Console and SSO, or <code>/login</code>) is saved as its own account. If its access token has run out (no Claude Code request for 8 hours), the switch first renews it, as Claude Code would. When Anthropic cannot be asked, it is saved only if it is the login already saved for that account; otherwise <code>use</code> says so, and it stays only in <code>taskdesk-login-backup</code> until the next switch. <code>taskdesk account renew</code> does it now. If a renewal is refused (for example after a password change), a notification says so once; add that account again.</li>
 </ul>
 <h2 id="desktop-app">Desktop app</h2>
 <p><code>taskdesk use &lt;account&gt;</code> switches the desktop app too: it merges everything, quits the app, puts in the login saved for that account and starts the app again. No new login. <code>--terminal</code> leaves the app alone.</p>
@@ -191,7 +191,7 @@ echo '{&quot;plan&quot;:{&quot;windows&quot;:[…]}}' | taskdesk usage report   
 <td><code>claude_desktop_config.json</code></td>
 </tr>
 <tr>
-<td>Dev-server configs for the preview</td>
+<td>Dev-server configs for the local browser</td>
 <td><code>.claude/launch.json</code> in each project</td>
 </tr>
 </tbody>
@@ -271,7 +271,7 @@ echo '{&quot;plan&quot;:{&quot;windows&quot;:[…]}}' | taskdesk usage report   
 </tbody>
 </table>
     </article>
-    <p class="doc-meta">Updated 2026-12-06. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/accounts.md">kit/docs/accounts.md</a> on GitHub. Plain text: <a href="accounts.md">accounts.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-17. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/kit/docs/accounts.md">kit/docs/accounts.md</a> on GitHub. Plain text: <a href="accounts.md">accounts.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">

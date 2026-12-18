@@ -40,7 +40,7 @@
     <p class="doc-crumb"><a href="./">Docs</a> / Voice transcription</p>
     <article class="doc-body">
 <h1 id="voice-transcription">Voice transcription</h1>
-<p>How Taskdesk turns voice messages and dictation into text, on a computer and on a server. Each person picks it in <strong>Settings › Voice</strong> (⌘K "Voice"): one <strong>Transcribe with</strong> choice, <strong>Silence filtering</strong>, <strong>Remove filler words</strong>, <strong>Clean up transcripts</strong> (on by default: a fast, cheap model of your main AI provider, Haiku on Claude, at low effort; only text, never audio), <strong>Microphone</strong> and <strong>Your dictionary</strong>. Everything else picks itself. An agent can set it up too (<code>GET /api/speech</code>, the setup checklist's "Speech to text" item); the API also takes the finer settings the page does not show (language, translate, aliases, clean-up model and instructions).</p>
+<p>How Dreamshift turns voice messages and dictation into text, on a computer and on a server. Each person picks it in <strong>Settings › Voice</strong> (⌘K "Voice"): one <strong>Transcribe with</strong> choice, <strong>Silence filtering</strong>, <strong>Remove filler words</strong>, <strong>Clean up transcripts</strong> (on by default: a fast, cheap model of your main AI provider, Haiku on Claude, at low effort; only text, never audio), <strong>Microphone</strong> and <strong>Your dictionary</strong>. Everything else picks itself. An agent can set it up too (<code>GET /api/speech</code>, the setup checklist's "Speech to text" item); the API also takes the finer settings the page does not show (language, translate, aliases, clean-up model and instructions).</p>
 <p>Maintainers: how the cloud models were picked and tested is in <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/maintainers/voice-transcription.md">maintainers/voice-transcription.md</a>.</p>
 <h2 id="transcribe-with">Transcribe with</h2>
 <table>
@@ -69,7 +69,7 @@
 </tr>
 <tr>
 <td><strong>Automatic</strong> (default)</td>
-<td>A downloaded model when there is one, else what Taskdesk did before (table below).</td>
+<td>Apple speech where it runs (a Mac on macOS 26; the person's language must be one Apple has), else a downloaded model when there is one, else what Dreamshift did before (table below). The order per platform is <code>automaticEngines</code> in <code>server/speech/prefs.ts</code>.</td>
 <td>Depends</td>
 </tr>
 <tr>
@@ -80,11 +80,11 @@
 </tbody>
 </table>
 <h2 id="on-your-own-device">On your own device</h2>
-<p>When Taskdesk runs on a server, Settings › Voice has two parts: this device and the Taskdesk server.</p>
+<p>When Dreamshift runs on a server, Settings › Voice has two parts: this device and the Dreamshift server.</p>
 <ul>
-<li><strong>This Mac</strong> (the desktop app on a Mac): <em>Transcribe with › On this Mac › Apple Speech</em> makes the text of a dictation (hold fn, the reply box's mic) on the Mac with Apple's built-in speech to text (macOS 26). The audio stays on the Mac; only the text goes to Taskdesk for your dictionary, the filler words and the clean-up. Your other devices keep the server's choice. The phone app has the same choice for its own mic (Behavior › Voice).</li>
+<li><strong>This Mac</strong> (the desktop app on a Mac): <em>Transcribe with › On this Mac › Apple Speech</em> makes the text of a dictation (hold fn, the reply box's mic) on the Mac with Apple's built-in speech to text (macOS 26). The audio stays on the Mac; only the text goes to Dreamshift for your dictionary, the filler words and the clean-up. Your other devices keep the server's choice. The phone app has the same choice for its own mic (Behavior › Voice).</li>
 <li><strong>Microphone</strong>: your microphones in your order; voice input uses the first one that is connected. Kept per device (this browser, or the desktop app).</li>
-<li><strong>Taskdesk server</strong>: what the server keeps for all your devices: its engine, Silence filtering, Remove filler words, Clean up transcripts and your dictionary.</li>
+<li><strong>Dreamshift server</strong>: what the server keeps for all your devices: its engine, Silence filtering, Remove filler words, Clean up transcripts and your dictionary.</li>
 </ul>
 <h2 id="local-models">Local models</h2>
 <p>The list is a pinned catalog (<code>server/speech/catalog.json</code>, from <code>@handy-computer/models</code>): Parakeet, Canary, Whisper, Voxtral, Qwen3-ASR, Moonshine and more, each with its Hugging Face revision, size and SHA-256. A model downloads on the person's click into <code>&lt;data&gt;/speech/models</code> (resumed after a stop, checked before use; a copy in the Hugging Face cache is linked instead). On a shared server only admins download or delete models; everyone can pick one.</p>
@@ -97,9 +97,9 @@
 <p>Every engine's text gets the same fixes:</p>
 <ul>
 <li><strong>Silence filtering</strong>: silence and noise are dropped before the model hears them (Silero VAD for local models, a loudness check before a cloud call), so no words are invented for them.</li>
-<li><strong>Your dictionary</strong>: names and words in your spelling, with aliases ("task desk" → Taskdesk). Local models that support it also get the words as vocabulary.</li>
+<li><strong>Your dictionary</strong>: names and words in your spelling, with aliases ("task desk" → Dreamshift). Local models that support it also get the words as vocabulary.</li>
 <li><strong>Remove filler words</strong>: um, uh, äh and the like, without a model.</li>
-<li><strong>Clean-up</strong>: a language model fixes punctuation and false starts, never translates. It runs on a cheap model of the person's main provider (the default for new tasks): Haiku on Claude, the cheap open model on OpenRouter, the chosen model of Ollama, LM Studio or a custom endpoint (<code>mainCleanupModel</code> in <code>server/speech/llm.ts</code>). Codex or Antigravity as the main provider, or a failed call: the earlier path (the local Qwen model on a Mac, else OpenAI with the server's key). Haiku is faster and cheaper than Sonnet and enough for this work.</li>
+<li><strong>Clean-up</strong>: a language model fixes punctuation and false starts, never translates. It runs on a cheap model of the person's main provider (the default for new chats): Haiku on Claude, the cheap open model on OpenRouter, the chosen model of Ollama, LM Studio or a custom endpoint (<code>mainCleanupModel</code> in <code>server/speech/llm.ts</code>). When that call fails, then the cheap model of the next provider set to switch automatically in the person's order (subscriptions by default; <code>autoCleanupModels</code>), else the earlier path (the local Qwen model on a Mac, else OpenAI with the server's key). Haiku is faster and cheaper than Sonnet and enough for this work.</li>
 </ul>
 <p><strong>Hardware</strong> picks itself (GPU when there is one, the model leaves memory 15 minutes after the last use); an admin can change it through <code>POST /api/speech/machine</code>.</p>
 <h2 id="automatic-without-a-downloaded-model">Automatic without a downloaded model</h2>
@@ -130,11 +130,12 @@
 </tbody>
 </table>
 <p>Without an OpenRouter key, voice messages use <code>gpt-transcribe</code> like dictation. Settings: <code>TASKDESK_VOICE_STT_MODEL</code> (an OpenRouter speech model, or <code>off</code>), <code>TASKDESK_STT_MODEL</code>, <code>TASKDESK_STT_RETRY_MODEL</code>, <code>TASKDESK_VOICE_STT_WAIT_MS</code>, <code>TASKDESK_VOICE_MERGE_WAIT_MS</code>.</p>
+<p><strong>Your language</strong>: with one language (or a fixed one), these engines get it as Whisper's two-letter code ("pt-BR" is "pt"; <code>legacyLanguage</code> in <code>server/dictate.ts</code>), so they do not have to detect it. Several languages, or one Whisper does not know: the engine detects. An engine that refuses the code (Voxtral knows fewer languages than Whisper: Hebrew, Swahili, Welsh and others get a 400) is asked once more without it and detects. The cloud prompt's hint that German and English are often mixed goes only to German, English and detected speech; every other language gets the vocabulary alone.</p>
 <p><strong>Too-short check</strong> (<code>looksCut</code> in <code>server/dictate.ts</code>): complete transcripts have 2.3 or more words per second of loud audio. Transcripts with skipped sentences had 0.3 to 0.9. Below 1.2 words per second (and at least 4 s of speech), the next engine transcribes the recording again, and the longer text wins.</p>
 <h2 id="credits">Credits</h2>
 <p>Parts of the recommendation rules, filler-word lists and the dictionary's matching are under the MIT License (see the notes in <code>server/speech/catalog.ts</code> and <code>words.ts</code>). Engine: transcribe.cpp (MIT).</p>
     </article>
-    <p class="doc-meta">Updated 2026-12-11. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/voice-transcription.md">docs/voice-transcription.md</a> on GitHub. Plain text: <a href="voice-transcription.md">voice-transcription.md</a>.</p>
+    <p class="doc-meta">Updated 2026-12-18. Source: <a href="https://github.com/taskdeskdev/taskdesk/blob/master/docs/voice-transcription.md">docs/voice-transcription.md</a> on GitHub. Plain text: <a href="voice-transcription.md">voice-transcription.md</a>.</p>
   </div>
 </main>
 <footer class="foot dk">
