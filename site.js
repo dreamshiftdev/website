@@ -224,12 +224,11 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
 // orders its [data-os] children (the desktop cards on the downloads page) with the visitor's system first.
 // Two channels to start on: Stable (the default; the release `desktop`) and Beta (the pointer release `desktop-beta`,
 // which carries the beta build's files under the same names). An app installed from the Beta files stays on beta by
-// itself; Edge is a switch in the app (Settings › Care › Channel), not a download. The choice is kept per visitor
-// (localStorage) and can come in the address (?channel=beta). [data-ch-cmd] shows the server install line for it.
+// itself; Edge is a switch in the app (Settings › Care › Channel), not a download. Every page opens on Stable: the choice
+// holds only on the page where it is made, or comes in the address (?channel=beta). [data-ch-cmd] shows the server install line for it.
 (function () {
   var BASE = 'https://github.com/dreamshiftdev/dreamshift/releases/download/';
   var CH = 'stable';
-  try { CH = localStorage.getItem('td-channel') === 'beta' ? 'beta' : 'stable'; } catch (e) {}
   var q = /[?&]channel=(stable|beta)\b/.exec(location.search);
   if (q) CH = q[1];
   var ALL = 'download.html';
@@ -342,9 +341,6 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var menu = document.createElement('div');
     menu.className = 'dl-menu'; menu.hidden = true;
     menu.innerHTML = ITEMS.map(function (i) { return '<a href="' + DIR + '#' + i[2] + '">' + icon(i[0]) + '<span>' + i[1] + '</span></a>'; }).join('') + '<a class="all" href="' + DIR + '"><span>All downloads</span></a>';
-    // On beta the menu leads to the downloads page's beta view (only the address changes, the items stay).
-    function fill() { [].forEach.call(menu.querySelectorAll('a'), function (a) { var u = new URL(a.href); u.search = CH === 'beta' ? '?channel=beta' : ''; a.href = u.href; }); }
-    fill(); document.addEventListener('td:dl', fill);
     btn.insertAdjacentElement('afterend', chev);
     chev.insertAdjacentElement('afterend', menu);
     btn.classList.add('has-chev');
@@ -378,7 +374,6 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var b = e.target.closest && e.target.closest('[data-ch]');
     if (!b) return;
     CH = b.getAttribute('data-ch');
-    try { localStorage.setItem('td-channel', CH); } catch (e2) {}
     render();
     var again = document.querySelector('[data-ch="' + CH + '"]');
     if (again) again.focus();

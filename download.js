@@ -94,10 +94,7 @@
     if (history.replaceState && document.querySelector('[data-chan]')) history.replaceState(null, '', (ch === 'beta' ? '?channel=beta' : location.pathname) + location.hash); // keep #mac, #android … so the page still scrolls there
     load(ch); apply();
   }
-  // The choice is the visitor's (localStorage td-channel, the same key as site.js): it holds on every page with the
-  // switch (Get started, the home page) until it is changed again.
-  function keep(ch) { try { localStorage.setItem('td-channel', ch); } catch (e) {} }
-  document.querySelectorAll('[data-chan]').forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-chan'); keep(c); pick(c); }); });
+  document.querySelectorAll('[data-chan]').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-chan')); }); });
   document.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () { tab = b.getAttribute('data-t'); showCmd(); }); });
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -123,9 +120,6 @@
     document.addEventListener('click', function (e) { if (!help.contains(e.target)) { help.classList.remove('open'); q.setAttribute('aria-expanded', false); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { help.classList.remove('open'); q.setAttribute('aria-expanded', false); } });
   });
-  // The address wins (?channel=beta or stable), else the visitor's last choice on a page with the switch. The apps page
-  // (no switch) always opens on stable.
-  var q = /[?&]channel=(stable|beta)\b/.exec(location.search), saved = '';
-  try { saved = localStorage.getItem('td-channel'); } catch (e) {}
-  pick(q ? q[1] : document.querySelector('[data-chan]') && saved === 'beta' ? 'beta' : 'stable');
+  // Every page opens on stable: the choice holds only on the page where it is made (or comes in the address, ?channel=beta).
+  pick(/[?&]channel=beta/.test(location.search) ? 'beta' : 'stable');
 })();
