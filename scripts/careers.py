@@ -73,6 +73,20 @@ HEADER = tpl[tpl.index('<header'):tpl.index('</header>') + len('</header>')].rep
 FOOTER = tpl[tpl.index('<footer'):]
 
 
+def role_cta(path):
+    """A role page closes like every page: the lit curve with one clear next step."""
+    if not path.startswith('careers-'):
+        return ''
+    return f'''  <section class="endcta dk">
+    <div class="wrap">
+      <h2>Sound like you?</h2>
+      <p>Send your CV and tell us about work you’ve already done. We answer everyone.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="mailto:{APPLY}">Apply by email</a><a class="btn btn-ghost btn-lg" href="careers.html#roles">See all roles</a></div>
+    </div>
+  </section>
+'''
+
+
 def page(path, title, desc, body, jsonld=None):
     url = f'{SITE}/{path}'
     t, d = html.escape(title), html.escape(desc, quote=True)
@@ -111,7 +125,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
   </div>
 </main>
-{FOOTER}'''
+{role_cta(path)}{FOOTER}'''
 
 
 def ul(items):

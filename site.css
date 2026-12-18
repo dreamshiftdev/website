@@ -562,12 +562,17 @@ header.top .btn.is-badge img { height: 36px; }
 .phero.dk.slim { --rp: 52px; padding-bottom: calc(72px + var(--rp)); }
 @media (max-width: 900px) { .hero2.dk, .phero.dk { --rx: 100%; --ry: 260px; --rp: 64px; } .phero.dk, .phero.dk.slim { --rp: 44px; padding-bottom: calc(72px + var(--rp)); } }
 @media (max-width: 520px) { .hero2.dk, .phero.dk { --rx: 115%; --ry: 200px; --rp: 48px; } .phero.dk, .phero.dk.slim { --rp: 36px; } }
-/* A closing call to action after a light section: the light page ends in the same lit curve, seen from the other side. */
-.sec:not(.dk) + .endcta.dk { border-top: 0; --rx: 92%; --ry: 340px; --rp: 70px; --rc: 50% calc(var(--rp) - var(--ry)); padding-top: calc(128px + var(--rp));
+/* Every page closes with a call to action under the same lit curve, seen from the other side: the page above ends in a
+   huge sphere (--cap, the colour of what comes before) whose rim glows over the obsidian closing section. After a dark
+   section the sphere is obsidian too and only its lit rim shows, like the hero's horizon. */
+.endcta.dk, .closing.dk { --cap: var(--bg); border-top: 0; --rx: 92%; --ry: 340px; --rp: 70px; --rc: 50% calc(var(--rp) - var(--ry));
   background:
-    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--bg) calc(100% - 1.5px), transparent 100%),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffe89e calc(100% - 2px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 164 54 / .45) 92%, rgb(255 164 54 / 0) 100%),
     radial-gradient(calc(var(--rx) * 1.11) calc(var(--ry) + 160px) at var(--rc), rgb(245 110 30 / .22) 80%, rgb(245 110 30 / 0) 100%),
     var(--dk); }
-@media (max-width: 900px) { .sec:not(.dk) + .endcta.dk { --rx: 115%; --ry: 220px; --rp: 48px; padding-top: calc(72px + var(--rp)); } }
+.endcta.dk { padding-top: calc(128px + var(--rp)); }
+.closing.dk { padding-top: calc(clamp(72px, 10vw, 140px) + var(--rp)); }
+.dk + .endcta.dk, .band + .closing.dk, .dk + .closing.dk { --cap: var(--dk); }
+@media (max-width: 900px) { .endcta.dk, .closing.dk { --rx: 115%; --ry: 220px; --rp: 48px; } .endcta.dk { padding-top: calc(72px + var(--rp)); } }
