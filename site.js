@@ -234,22 +234,34 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   if (q) CH = q[1];
   var ALL = 'download.html';
   // The Mac app comes in one build per chip: Apple silicon (M1 and newer) and Intel (Taskdesk-arm64.dmg,
-  // Taskdesk-x64.dmg; Taskdesk.dmg is only the Apple silicon one, kept for old links). Browsers rarely say the chip
-  // (Safari says Intel on every Mac), so Apple silicon is the default, every Mac since 2020; Chrome and Edge tell
-  // (below) and an Intel Mac then gets its own build. The button does not name the chip: the other build is on the
-  // downloads page, an Intel app on Apple silicon updates itself into the Apple silicon one, and the Apple silicon
-  // disk image tells an Intel Mac where its build is.
-  var MAC_SPLIT = true, MAC_ARM = true;
-  // Safari and Firefox say "Intel" on every Mac: there every Mac button outside the top bar gets a small "Mac with Intel" link under it.
-  var CHIP_KNOWN = !!(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues);
+  // Taskdesk-x64.dmg; Taskdesk.dmg is only the Apple silicon one, kept for old links). The Apple silicon app does not
+  // open on an Intel Mac at all (a crossed-out icon), so the Mac button links a disk image only once the chip is known:
+  // Chrome and Edge say it on request (below), Safari and Firefox show it through WebGL (macChip). Not known (no
+  // WebGL): the plain Download button to the downloads page, where the person picks the chip.
+  var MAC_CHIP = '';
+  // The chip from WebGL: 'arm', 'intel' or '' (unknown). Outside Safari the renderer names the GPU ("Intel Iris",
+  // "AMD Radeon", "Apple M1"). Safari always says "Apple GPU", but offers ASTC textures only on Apple silicon: Metal
+  // has ASTC only on Apple's own GPUs, never on the Intel, AMD or NVIDIA GPUs of Intel Macs, and WebKit's WebGL (ANGLE
+  // on Metal) offers what Metal has. No WebGL (turned off, Lockdown Mode): unknown.
+  function macChip() {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl');
+      if (!gl) return '';
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      var r = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+      if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(r)) return 'intel';
+      if (/Apple M\d/i.test(r)) return 'arm';
+      if (/Apple GPU/i.test(r)) return gl.getExtension('WEBGL_compressed_texture_astc') ? 'arm' : 'intel';
+    } catch (e) {}
+    return '';
+  }
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
-    var dmg = !MAC_SPLIT ? 'Taskdesk.dmg' : MAC_ARM ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg';
     return {
-      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: R + dmg, intel: MAC_SPLIT && MAC_ARM && !CHIP_KNOWN ? R + 'Taskdesk-x64.dmg' : '', desktop: true },
+      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: MAC_CHIP ? R + (MAC_CHIP === 'arm' ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg') : '', desktop: true },
       windows: { logo: 'windows', label: 'Download for Windows', short: 'Download', href: R + 'TaskdeskSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
-      linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + 'Taskdesk-x86_64.AppImage', desktop: true },
+      linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + (/aarch64|arm64|armv8/i.test(ua + ' ' + pf) ? 'Taskdesk-aarch64.AppImage' : 'Taskdesk-x86_64.AppImage'), desktop: true },
       // iPhone: the App Store on stable, the public TestFlight on beta.
       iphone: CH === 'beta' ? { phone: 1, logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
         : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
@@ -279,14 +291,22 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     [].forEach.call(document.querySelectorAll('[data-ch-cmd]'), function (el) {
       el.textContent = el.getAttribute('data-ch-cmd').replace('| sudo bash', CH === 'beta' ? '| sudo env TASKDESK_UPDATE_CHANNEL=beta bash' : '| sudo bash');
     });
-    var o = mine && OS[mine];
+    // A device we do not know, or a Mac whose chip we do not know: no file, only "Download" to the downloads page.
+    var o = mine && OS[mine] && OS[mine].href ? OS[mine] : null;
     var label = o ? o.label : '';
+    var DIR = LOGOS.replace(/logos\.svg$/, '') + ALL;
     // [data-dl-btn] (the home page's hero) and the top bar's main button on every page: only the button, for this
-    // platform; the bar's says just "Download" with the platform's icon. Without a download here (Android, unknown)
-    // they stay links to the guide. The hero carries both texts: home.js shows the short one while it glides into
+    // platform; the bar's says just "Download" with the platform's icon. Without a known device both say "Download"
+    // and lead to the downloads page. The hero carries both texts: home.js shows the short one while it glides into
     // the bar's slot (.cta-fly.short).
     [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
-      if (!o || !o.href) return;
+      if (!o) {
+        el.href = DIR;
+        el.innerHTML = el.closest('header') ? '<span>Download</span>' : '<span class="dl-long">Download</span><span class="dl-short">Download</span>';
+        el.classList.add('has-dl');
+        el.removeAttribute('aria-current');
+        return;
+      }
       el.href = o.href;
       if (o.phone) { el.innerHTML = badge(o); el.classList.add('has-dl', 'is-badge'); el.setAttribute('aria-label', o.label); el.removeAttribute('aria-current'); return; }
       el.innerHTML = icon(o.logo) + (el.closest('header') ? '<span>' + o.short + '</span>'
@@ -295,27 +315,17 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       el.removeAttribute('aria-current');
     });
     var main = o && o.phone ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
-      : !o ? '<a class="dl-btn" href="' + ALL + '"><span>Download Dreamshift</span></a>'
+      : !o ? '<a class="dl-btn" href="' + DIR + '"><span>Download</span></a>'
       : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
-    var alt = o && o.intel ? '<a class="dl-alt" href="' + o.intel + '">Download for Mac with Intel</a>' : '';
-    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + alt + other;
-    // The hero's line under its button and the closing buttons (Safari and Firefox on a Mac) carry the Intel link too.
-    [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = alt + other; });
-    [].forEach.call(document.querySelectorAll('[data-dl-intel]'), function (el) { el.remove(); });
-    // Right under the download button, like everywhere else: the button and the link share a column.
-    if (alt) [].forEach.call(document.querySelectorAll('.endcta [data-dl-btn]'), function (el) {
-      if (!el.parentNode.classList.contains('dl-col')) {
-        var col = document.createElement('div'); col.className = 'dl-col';
-        el.parentNode.insertBefore(col, el); col.appendChild(el);
-      }
-      el.insertAdjacentHTML('afterend', alt.replace('<a ', '<a data-dl-intel '));
-    });
+    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
+    [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     document.dispatchEvent(new Event('td:dl'));
   }
+  if (mine === 'mac') MAC_CHIP = macChip();
   render();
   // A small arrow next to the top bar's download button: the other platforms, each straight to its place on the downloads page.
   (function () {
@@ -340,17 +350,25 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     document.addEventListener('click', function (e) { if (!menu.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   })();
+  // The downloads page's macOS row: the build of this Mac's chip is the main chip.
+  function markChip() {
+    [].forEach.call(document.querySelectorAll('.dl-os[data-os="mac"] .chip[data-file]'), function (a) {
+      a.classList.toggle('main', /arm64/.test(a.getAttribute('data-file')) === (MAC_CHIP !== 'intel'));
+    });
+  }
   // The downloads page has its own Stable/Beta picker ([data-chan], download.js), which colours the page (body.beta):
   // the top bar's button and menu follow it there, so on beta they hand out the beta builds too.
   if (document.querySelector('[data-chan]')) new MutationObserver(function () {
     var c = document.body.classList.contains('beta') ? 'beta' : 'stable';
     if (c !== CH) { CH = c; render(); }
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  // Chrome and Edge name the chip on request: an Intel Mac then gets the Intel build.
+  markChip();
+  // Chrome and Edge name the chip on request; that wins over WebGL's answer.
   var uad = navigator.userAgentData;
-  if (MAC_SPLIT && mine === 'mac' && uad && uad.getHighEntropyValues) {
+  if (mine === 'mac' && uad && uad.getHighEntropyValues) {
     uad.getHighEntropyValues(['architecture']).then(function (v) {
-      if (v && v.architecture === 'x86') { MAC_ARM = false; render(); }
+      var c = v && v.architecture === 'x86' ? 'intel' : v && v.architecture === 'arm' ? 'arm' : '';
+      if (c && c !== MAC_CHIP) { MAC_CHIP = c; render(); markChip(); }
     }, function () {});
   }
   document.addEventListener('click', function (e) {
