@@ -515,8 +515,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   const watch = () => {
     if (!io) return;
     io.disconnect(); seen.clear(); bar.classList.remove('dl-near'); ghPos();
-    // phones: the closing section's download is the store's badge (a.dl-badge), not a button
-    document.querySelectorAll('main a.dl-btn:not(.cta-fly), main a.dl-badge').forEach(b => { if (b !== hero) io.observe(b); });
+    // phones: the closing section's download is the store's badge (a.dl-badge), not a button. The closings under the
+    // lit horizon ([data-dl-btn], also after </main> on docs, changelog and job pages) count too: one download button on screen.
+    new Set(document.querySelectorAll('main a.dl-btn:not(.cta-fly), main a.dl-badge, a[data-dl-btn]')).forEach(b => { if (b !== hero && !bar.contains(b)) io.observe(b); });
   };
   watch();
   // site.js draws the download boxes again when the channel changes: the buttons are new elements then.
