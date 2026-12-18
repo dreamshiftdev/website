@@ -348,6 +348,8 @@ footer a:hover { color: var(--ink); }
 
 /* Footer: dark, in columns, the same on every page */
 footer.foot { padding: 36px 0 28px; font-size: var(--fs-small); color: var(--dk-muted); border-top: 1px solid var(--dk-line); position: relative; overflow: hidden; }
+/* A page that ends on its horizon (404) needs no line between the planet and the footer. */
+main:has(> .phero:last-child) + footer.foot { border-top: 0; }
 footer.foot .wrap { position: relative; z-index: 1; }
 footer.foot .f-row { display: flex; justify-content: space-between; align-items: center; gap: 20px 32px; flex-wrap: wrap; }
 footer.foot .f-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
@@ -549,7 +551,10 @@ header.top .btn.is-badge img { height: 36px; }
    more, so the rim always runs edge to edge and gets flatter on wide screens. Backgrounds only: nothing is clipped, and the
    hero's flying logo and buttons stay as they are. --rx/--ry are its radii, --rp how far it peeks in. */
 .hero2, .phero { --rx: 82%; --ry: 360px; --rp: 96px; --rc: 50% calc(100% + var(--ry) - var(--rp));
+  /* The first layer fills the last 2px with the planet: a hero whose height ends on a fraction of a pixel otherwise
+     lets the sky glow through there as a thin straight line under the horizon. */
   background:
+    linear-gradient(to top, #090b12 2px, transparent 2px),
     radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffe89e calc(100% - 2px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 164 54 / .55) 92%, rgb(255 164 54 / 0) 100%),
@@ -567,6 +572,7 @@ header.top .btn.is-badge img { height: 36px; }
    section the sphere is obsidian too and only its lit rim shows, like the hero's horizon. */
 .endcta.dk, .closing.dk { --cap: var(--bg); border-top: 0; --rx: 92%; --ry: 340px; --rp: 70px; --rc: 50% calc(var(--rp) - var(--ry));
   background:
+    linear-gradient(var(--cap) 2px, transparent 2px),
     radial-gradient(var(--rx) var(--ry) at var(--rc), var(--cap) calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffe89e calc(100% - 2px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.018) calc(var(--ry) + 22px) at var(--rc), rgb(255 164 54 / .45) 92%, rgb(255 164 54 / 0) 100%),
@@ -575,4 +581,5 @@ header.top .btn.is-badge img { height: 36px; }
 .endcta.dk { padding-top: calc(128px + var(--rp)); }
 .closing.dk { padding-top: calc(clamp(72px, 10vw, 140px) + var(--rp)); }
 .dk + .endcta.dk, .band + .closing.dk, .dk + .closing.dk { --cap: var(--dk); }
+.band + .closing.dk { --cap: var(--band); } /* the band is a shade darker than obsidian in dark mode */
 @media (max-width: 900px) { .endcta.dk, .closing.dk { --rx: 115%; --ry: 220px; --rp: 48px; } .endcta.dk { padding-top: calc(72px + var(--rp)); } }

@@ -1,4 +1,6 @@
 // Beta on the download page: solar flares on the horizon, drawn by one small WebGL shader.
+// Picking Stable lets them burn down: they turn Ember, sink into the limb and break up into tatters until nothing is
+// left. Picking Beta again lets them grow out of the limb, born in Ember and blushing into Flare Rose.
 // The canvas covers only the bottom band of the hero (the horizon and the sky above it), draws at a reduced
 // resolution (the light is soft), and runs only while beta is picked, the hero is on screen and the tab is visible.
 // It measures its own frames and draws smaller if a computer struggles. Reduced motion: one still frame.
@@ -11,7 +13,7 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uScale,uHeroH,uBand,uT,uK;uniform vec2 uC,uR;',
+    'uniform vec2 uRes;uniform float uScale,uHeroH,uBand,uT,uK,uLife,uHue;uniform vec2 uC,uR;',
     'float h1(float n){return fract(sin(n)*43758.5453);}',
     'float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
@@ -23,6 +25,12 @@
     ' c=mix(c,vec3(1.,.31,.55),smoothstep(.3,.75,x));',
     ' c=mix(c,vec3(1.,.80,.87),smoothstep(.75,1.4,x));',
     ' return mix(c,vec3(1.,.97,.98),smoothstep(1.4,2.4,x));}',
+    // the same ramp in Stable's colours: deep ember, Ember, Corona, Solar Gold, warm white
+    'vec3 rampE(float x){',
+    ' vec3 c=mix(vec3(.30,.07,.01),vec3(.76,.25,.05),smoothstep(0.,.35,x));',
+    ' c=mix(c,vec3(.96,.43,.12),smoothstep(.3,.75,x));',
+    ' c=mix(c,vec3(1.,.78,.36),smoothstep(.75,1.4,x));',
+    ' return mix(c,vec3(1.,.97,.9),smoothstep(1.4,2.4,x));}',
     'void main(){',
     ' vec2 p=vec2(gl_FragCoord.x/uScale,uHeroH-gl_FragCoord.y/uScale);',
     ' vec2 d=p-uC;vec2 q=d/uR;float k0=length(q);float k1=length(d/(uR*uR));',
@@ -30,9 +38,11 @@
     ' float s=atan(q.x,-q.y)*uR.x;',      // px along the limb, 0 at the top
     ' float t=uT;',
     ' float I=0.;',
-    ' if(h>-2.){',
+    // life: 1 in full flare, 0 gone. Everything is drawn lower while it grows or dies (it rises out of / sinks into the limb)
+    ' float Le=uLife*uLife*(3.-2.*uLife);float hn0=max(h,0.);',
+    ' if(h>-2.&&uLife>0.){',
     // corona: two soft glows, slowly breathing along the limb
-    '  float hn=max(h,0.);',
+    '  float hn=hn0/mix(.4,1.,Le);',
     '  float br=.7+.6*vn(vec2(s*.003,t*.06));',
     '  I+=(exp(-hn/38.)*.30+exp(-hn/150.)*.10)*br;',
     // chromosphere: a soft, licking fringe of flame right on the limb (warped noise, drifting up)
@@ -72,17 +82,26 @@
     '  }',
     ' }',
 
+    // dissolve: a drifting noise field, highest on the limb, against a threshold that life sweeps through. High,
+    // thin plasma goes first, the limb last; the edge that is burning away glows a moment longer.
+    ' float dv=fbm(vec2(s*.011,hn0*.018-t*.3))*.6+.4*exp(-hn0/140.);',
+    ' float th=1.08-1.3*Le;',
+    ' float m=smoothstep(th-.09,th+.09,dv);',
+    ' float bn=(dv-th)/.07;',
+    ' I*=(m+exp(-bn*bn)*(1.-Le)*Le*3.2)*smoothstep(0.,.12,uLife);',
     // fade the sky out before the band's top edge
     ' float top=uHeroH-uBand;I*=smoothstep(top,top+90.,p.y);',
     ' I*=step(-3.,h);',
     ' float a=1.-exp(-I*1.2);',
-    ' gl_FragColor=vec4(ramp(I*.8)*a,a);',
+    ' gl_FragColor=vec4(mix(rampE(I*.8),ramp(I*.8),uHue)*a,a);',
     '}'
   ].join('\n');
 
-  var cv, gl, prog, U = {}, on = false, vis = false, raf = 0, t0 = 0, tBase = 0, scale = 0, last = 0, frames = 0, slow = 0;
+  var cv, gl, prog, U = {}, on = false, life = 0, hue = 0, sky = [], cover, vis = false, raf = 0, t0 = 0, tBase = 0, scale = 0, last = 0, frames = 0, slow = 0;
   var geo = { w: 0, h: 0, band: 0, cx: 0, cy: 0, rx: 0, ry: 0 };
 
+  // Back to the plain CSS horizon (download.css), e.g. when the graphics driver drops the context.
+  function teardown() { [cv, cover].concat(sky).forEach(function (d) { if (d) d.remove(); }); sky = []; hero.classList.remove('fx'); }
   function build() {
     cv = document.createElement('canvas');
     cv.className = 'flares';
@@ -98,10 +117,13 @@
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uScale', 'uHeroH', 'uBand', 'uT', 'uK', 'uC', 'uR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); cv.remove(); gl = null; });
-    var cover = document.createElement('div'); cover.className = 'flares-planet'; cover.setAttribute('aria-hidden', 'true');
+    ['uRes', 'uScale', 'uHeroH', 'uBand', 'uT', 'uK', 'uC', 'uR', 'uLife', 'uHue'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); gl = null; teardown(); });
+    // Behind the canvas the horizon's glow in both colours, cross-faded with the flares; in front the planet, sharp.
+    cover = document.createElement('div'); cover.className = 'flares-planet'; cover.setAttribute('aria-hidden', 'true');
     hero.insertBefore(cover, hero.firstChild); hero.insertBefore(cv, cover);
+    sky = ['stable', 'beta'].map(function (c) { var d = document.createElement('div'); d.className = 'flares-sky ' + c; d.setAttribute('aria-hidden', 'true'); hero.insertBefore(d, cv); return d; });
+    hero.classList.add('fx');
     return true;
   }
 
@@ -128,34 +150,51 @@
     gl.uniform2f(U.uC, geo.cx, geo.cy - (geo.h - geo.band)); gl.uniform2f(U.uR, geo.rx, geo.ry);
     gl.uniform1f(U.uK, Math.max(.45, Math.min(1, geo.w / 1300))); // smaller arches on narrow screens
   }
+  // The page colours itself at once; the flares follow on their own time. Hue (Ember 0, Flare Rose 1) turns in about
+  // 1.4 s, life (gone 0, full 1) takes about 2.6 s to grow and 3 s to burn down, so the colour has turned before they go.
+  var HUE_S = 1.4, GROW_S = 2.6, DIE_S = 3;
+  function paint() {
+    var e = hue * hue * (3 - 2 * hue);
+    sky[0].style.opacity = 1 - e; sky[1].style.opacity = e;
+    // the planet's bright edge: Solar Gold #ffe89e on stable, pale rose #ffe3ec on beta
+    cover.style.setProperty('--rim', 'rgb(255 ' + Math.round(232 - 5 * e) + ' ' + Math.round(158 + 78 * e) + ')');
+  }
   function draw(t) {
-    gl.uniform1f(U.uT, t);
+    gl.uniform1f(U.uT, t); gl.uniform1f(U.uLife, life); gl.uniform1f(U.uHue, hue);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function step(dt) {
+    var goal = on ? 1 : 0;
+    hue += Math.max(-dt / HUE_S, Math.min(dt / HUE_S, goal - hue));
+    life += Math.max(-dt / DIE_S, Math.min(dt / GROW_S, goal - life));
+    paint();
   }
   function frame(now) {
     raf = 0;
     if (!running()) return;
     if (!t0) t0 = now;
     // A computer that cannot keep up gets a smaller canvas (the light is soft, it hardly shows).
-    if (last) { var dt = now - last; frames++; if (dt > 24) slow++; if (frames >= 90) { if (slow > 30 && scale > .35) { scale *= .78; size(); } frames = 0; slow = 0; } }
+    if (last) { var dt = now - last; frames++; if (dt > 24) slow++; if (frames >= 90) { if (slow > 30 && scale > .35) { scale *= .78; size(); } frames = 0; slow = 0; } step(Math.min(dt, 100) / 1000); }
     last = now;
     draw(tBase + (now - t0) / 1000);
+    if (!on && life <= 0) { stop(); return; } // burnt down: the canvas is empty, nothing more to draw
     raf = requestAnimationFrame(frame);
   }
-  function running() { return gl && on && vis && !document.hidden && !reduce; }
+  function running() { return gl && vis && !document.hidden && !reduce && (on || life > 0); }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (t0) tBase += (last - t0) / 1000; t0 = 0; last = 0; }
   function sync() {
     on = document.body.classList.contains('beta');
-    if (on && !gl && !cv) { if (!build()) { if (cv) cv.remove(); gl = null; return; } measure(); }
+    if (on && !gl && !cv) { if (!build()) { gl = null; teardown(); return; } hue = 1; measure(); }
     if (!gl) return;
-    hero.classList.toggle('flaring', on);
-    if (reduce) { if (on) draw(6.3); return; }
+    // Off screen, in a hidden tab or with reduced motion there is nothing to watch: jump straight to the end.
+    if (reduce || !vis || document.hidden) { life = hue = on ? 1 : 0; paint(); draw(6.3); stop(); return; }
+    paint();
     if (running()) { if (!raf) raf = requestAnimationFrame(frame); } else stop();
   }
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; sync(); }).observe(hero);
   else vis = true;
   document.addEventListener('visibilitychange', sync);
-  if ('ResizeObserver' in window) new ResizeObserver(function () { if (gl) { measure(); if (reduce && on) draw(6.3); } }).observe(hero);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { if (gl) { measure(); if (!raf) draw(6.3); } }).observe(hero);
   sync();
 })();

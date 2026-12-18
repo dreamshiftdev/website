@@ -9,18 +9,28 @@ body, .dl-hero, .dl-row, .chan button, .term-box { transition: background .35s, 
 .dl-hero .wrap { position: relative; z-index: 1; }
 /* Beta: the horizon in Flare Rose (also the fallback without WebGL), and flares.js's canvas over its bottom band. */
 body.beta .dl-hero { background:
+    linear-gradient(to top, #090b12 2px, transparent 2px),
     radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffd1e1 calc(100% - 2px), transparent 100%),
     radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
     radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%),
     var(--dk); }
-.dl-hero .flares { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; opacity: 0; transition: opacity .8s; }
-.dl-hero.flaring .flares { opacity: 1; }
-/* The planet in front of the flares, at full sharpness: the same ellipse as the horizon, with its bright edge. */
-.dl-hero .flares-planet { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s;
-  background: radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
-    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), #ffe3ec calc(100% - 2px), transparent 100%); }
-.dl-hero.flaring .flares-planet { opacity: 1; }
+/* With WebGL (flares.js adds .fx) the horizon comes apart into layers, so the flares can burn down and grow back:
+   the sky glow in both colours (cross-faded by flares.js), the canvas, and the planet in front at full sharpness. */
+.phero.dl-hero.fx { background: var(--dk); }
+.dl-hero .flares-sky { position: absolute; inset: 0; pointer-events: none; }
+.dl-hero .flares-sky.stable { background:
+    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 164 54 / .55) 92%, rgb(255 164 54 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(245 110 30 / .30) 80%, rgb(245 110 30 / 0) 100%),
+    radial-gradient(60% 46% at 50% 100%, rgb(255 194 77 / .10), transparent 70%); }
+.dl-hero .flares-sky.beta { opacity: 0; background:
+    radial-gradient(calc(var(--rx) * 1.02) calc(var(--ry) + 26px) at var(--rc), rgb(255 79 139 / .5) 92%, rgb(255 79 139 / 0) 100%),
+    radial-gradient(calc(var(--rx) * 1.13) calc(var(--ry) + 190px) at var(--rc), rgb(190 24 93 / .32) 80%, rgb(190 24 93 / 0) 100%); }
+.dl-hero .flares { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
+.dl-hero .flares-planet { position: absolute; inset: 0; pointer-events: none; --rim: #ffe89e;
+  background: linear-gradient(to top, #090b12 2px, transparent 2px),
+    radial-gradient(var(--rx) var(--ry) at var(--rc), #090b12 calc(100% - 1.5px), transparent 100%),
+    radial-gradient(calc(var(--rx) * 1.002) calc(var(--ry) + 2px) at var(--rc), var(--rim) calc(100% - 2px), transparent 100%); }
 .dl-hero .wrap { display: flex; flex-direction: column; align-items: center; }
 .dl-title { display: flex; align-items: center; gap: 22px; }
 .dl-logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 1px var(--ch-line), 0 10px 40px -8px var(--ch-soft); }
