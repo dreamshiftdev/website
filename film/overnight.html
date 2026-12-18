@@ -13,7 +13,7 @@
 .mail .tx b { font-variant-numeric: tabular-nums; font-weight: 600; }
 .mail .tx span { color: var(--muted); font-weight: 500; }
 .grid { display: grid; grid-template-columns: repeat(4, 220px); gap: 22px 26px; margin-top: 34px; }
-.tile { height: 124px; border-radius: 22px; background: #1c1917; border: 1px solid var(--line2); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.tile { height: 124px; border-radius: 22px; background: #11141f; border: 1px solid var(--line2); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 .tile .ic { width: 46px; height: 46px; }
 .tile .nm { font: 500 22px var(--sans); color: #d6d3d1; letter-spacing: -0.01em; }
 .tile .st { position: absolute; top: 10px; right: 12px; font: 600 20px var(--mono); color: var(--live); display: flex; align-items: center; gap: 4px; }
@@ -71,7 +71,7 @@ const mins = t => 23 * 60 + (8.5 * 60) * eio(P(t, 0.3, MORN));
 function renderNight(t) {
   const m = Math.floor(mins(t) / 30) * 30 % (24 * 60); /* half-hour steps: calm, no digit blur */ clockEl.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
   const dawn = P(t, MORN - 1.0, MORN);
-  css(sky, { background: `radial-gradient(120% 90% at 50% 110%, rgb(${lerp(20, 120, dawn)} ${lerp(18, 72, dawn)} ${lerp(16, 40, dawn)}) 0%, #141210 70%)` });
+  css(sky, { background: `radial-gradient(120% 90% at 50% 110%, rgb(${lerp(20, 120, dawn)} ${lerp(18, 72, dawn)} ${lerp(16, 40, dawn)}) 0%, #090b12 70%)` });
   css(clockEl, { color: `rgb(${lerp(98, 236, dawn)} ${lerp(93, 236, dawn)} ${lerp(89, 232, dawn)})` });
   you.textContent = t < MORN + 0.6 ? 'You · asleep' : 'You · awake';
   const awake = t >= WAKE && t < SLEEP;
@@ -110,7 +110,7 @@ const intro = el(stage, 'intro', 'Or hand off the whole job.<br><span class="sof
 const SKIP = +(new URLSearchParams(location.search).get("skip") || 0);
 if (SKIP) intro.remove();
 // the loop ends in a short fade to the night's dark instead of a cut
-const fadeEnd = el(stage, 'abs'); css(fadeEnd, { inset: '0', background: '#141210', pointerEvents: 'none', opacity: '0', zIndex: '50' });
+const fadeEnd = el(stage, 'abs'); css(fadeEnd, { inset: '0', background: '#090b12', pointerEvents: 'none', opacity: '0', zIndex: '50' });
 const NIGHT = [sky, clockEl, dayEl, you, panel, fin];
 function render(t) {
   renderNight(Math.max(0, t - INTRO));

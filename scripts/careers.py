@@ -97,7 +97,7 @@ def page(path, title, desc, body, jsonld=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dreamshiftdev">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">

@@ -16,7 +16,7 @@
 .st.wait { color: var(--amber); }
 .bar { position: relative; height: 8px; border-radius: 4px; background: var(--line); margin-top: 22px; overflow: hidden; }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--live); }
-.l .bar i { background: #a8a29e; }
+.l .bar i { background: #a3a8b8; }
 .rows { margin-top: 24px; }
 .row { display: flex; align-items: center; height: 92px; border-top: 1px solid var(--line); gap: 22px; }
 .row .nm { font-size: 31px; font-weight: 500; width: 190px; }
@@ -32,7 +32,7 @@
 .l .met .v { color: var(--amber); } .r .met .v { color: var(--live); }
 .shake { position: absolute; inset: 0; }
 .modal { position: absolute; left: 50%; top: 520px; transform-origin: 50% 50%; }
-.reply { position: absolute; left: 64px; top: 792px; font: 28px var(--mono); color: #e7e5e4; background: #0b0a09; border: 1px solid var(--line2); border-radius: 12px; padding: 12px 20px; }
+.reply { position: absolute; left: 64px; top: 792px; font: 28px var(--mono); color: #e7e5e4; background: #06070c; border: 1px solid var(--line2); border-radius: 12px; padding: 12px 20px; }
 .reply .who { color: var(--faint); margin-right: 14px; }
 .ask { position: absolute; left: 64px; right: 64px; top: 440px; background: var(--surface); border: 1px solid var(--line2); border-radius: 20px; padding: 26px 30px; box-shadow: 0 30px 60px -20px #000; }
 .ask .q { font-size: 32px; font-weight: 550; letter-spacing: -0.02em; }
@@ -94,7 +94,7 @@ function half(side) {
   return { h, sh, clk: lab.querySelector('.clk'), st, bar: bar.firstChild, R, A: met.querySelector('[data-a]'), N: met.querySelector('[data-n]') };
 }
 const L = half('l'), Rt = half('r');
-const vband = el(stage, 'abs'); css(vband, { left: '0', right: '0', top: '250px', height: '560px', background: 'linear-gradient(#14121000, #141210 18%, #141210 82%, #14121000)', opacity: '0' });
+const vband = el(stage, 'abs'); css(vband, { left: '0', right: '0', top: '250px', height: '560px', background: 'linear-gradient(#090b1200, #090b12 18%, #090b12 82%, #090b1200)', opacity: '0' });
 const verdict = el(stage, 'verdict', 'Same task.<br><span class="soft">8 seconds of you.</span>');
 
 const MODALS = {
@@ -180,7 +180,7 @@ const right = t => {
   const dk = P(t, DONE, DONE + 0.45);
   css(done, { display: t >= DONE ? '' : 'none', opacity: dk, transform: `translateY(${lerp(40, 0, eo(dk))}px)` });
 };
-const fadeAll = el(stage, 'abs'); css(fadeAll, { inset: '0', background: '#141210', pointerEvents: 'none' });
+const fadeAll = el(stage, 'abs'); css(fadeAll, { inset: '0', background: '#090b12', pointerEvents: 'none' });
 function render(t) {
   // left alone and centered first, then it moves over and Dreamshift slides in beside it
   const m = eio(P(t, R0 - 0.9, R0 - 0.1));
