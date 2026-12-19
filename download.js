@@ -53,15 +53,10 @@
     document.querySelectorAll('[data-file]').forEach(function (a) {
       a.href = base + (arm && a.getAttribute('data-arm') ? a.getAttribute('data-arm') : a.getAttribute('data-file'));
     });
-    // Phones have no files here: on beta the store badges give way to the beta ones (.badge.tf): TestFlight on iPhone,
-    // Google Play's open testing on Android.
-    // [data-soon]: the store page is not public yet (Google Play until its first production review is through): no link
-    // on Stable, only "Coming soon". Remove data-soon once the store page answers.
-    document.querySelectorAll('[data-store]').forEach(function (a) {
-      if (chan !== 'beta' && a.hasAttribute('data-soon')) a.removeAttribute('href');
-      else a.href = a.getAttribute(chan === 'beta' ? 'data-beta-store' : 'data-store');
-      a.hidden = chan === 'beta';
-    });
+    // Phones have no files here: on beta the store badges ([data-store], their links fixed in the HTML) give way to the
+    // beta ones (.badge.tf): TestFlight on iPhone, Google Play's open testing on Android. A store whose page is not
+    // public yet (Google Play until its first production review is through) has no link, only "Coming soon".
+    document.querySelectorAll('[data-store]').forEach(function (a) { a.hidden = chan === 'beta'; });
     var rel = REPO + '/tag/' + (i ? i.tag : 'desktop');
     // The files sit on the desktop app's own build (desktop-v0.4.130: app 0.4.0, build 130), which can be older than
     // the Dreamshift release it belongs to (v0.4.1): the link names the build, the version note opens the release itself.
