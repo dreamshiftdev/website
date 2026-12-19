@@ -82,10 +82,14 @@
           <a class="badge tf" href="https://testflight.apple.com/join/5MjGPRa6" hidden><span class="tf-badge"><svg aria-hidden="true"><use href="logos.svg#apple"/></svg><span><small>Download on</small>TestFlight</span></span><em>Beta</em></a>
         </div>
         <div class="dl-os" data-os="android">
-          <a class="badge" href="https://play.google.com/store/apps/details?id=dev.taskdesk.mobile"><img src="media/badge-google-play.png" width="168" height="50" alt="Get it on Google Play"></a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=dev.dreamshift.mobile" data-store="https://play.google.com/store/apps/details?id=dev.dreamshift.mobile" data-beta-store="https://play.google.com/apps/testing/dev.dreamshift.mobile"><img src="media/badge-google-play.png" width="168" height="50" alt="Get it on Google Play"></a>
+          <a class="badge tf" href="https://play.google.com/apps/testing/dev.dreamshift.mobile" hidden><span class="tf-badge"><svg aria-hidden="true"><use href="logos.svg#googleplay"/></svg><span><small>Open testing on</small>Google Play</span></span><em>Beta</em></a>
         </div>
       </div>
-      <p class="fine3"><a href="https://testflight.apple.com/join/5MjGPRa6">Beta on TestFlight</a> for the newest iPhone builds. <a href="https://github.com/dreamshiftdev/dreamshift/releases/tag/android-preview">Android APK</a> for phones without Google Play.</p>
+      <div class="chan chan-sm" role="tablist" aria-label="Version">
+        <button type="button" role="tab" aria-selected="true" data-chan="stable">Stable</button>
+        <button type="button" role="tab" aria-selected="false" data-chan="beta" title="TestFlight on iPhone, open testing on Google Play: each release a few days early.">Beta</button>
+      </div>
       <p class="fine3">Free and open source. The app talks only to the Dreamshift you pair it with.</p>
       <div class="phones" aria-hidden="true">
         <div class="phone p0"><img src="media/app-tasks.webp" alt="Dreamshift tasks list on iPhone" loading="lazy"></div>

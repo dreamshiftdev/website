@@ -35,7 +35,7 @@ iPhone, iPad and Android.
 
 Download on TestFlight Beta
 
-Coming soon
+Open testing on Google Play Beta
 
 The phone app pairs with your Dreamshift. More about the apps
 
@@ -51,3 +51,9 @@ Ideally you have a server. Agents keep working when your laptop is closed, and y
 Setup guide
 
 Chrome extension · Source code · All files and checksums
+
+## Next: your own server.
+
+The app walks you through it. The setup guide shows every step, with or without SSH.
+
+Read the setup guide Read the docs

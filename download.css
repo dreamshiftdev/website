@@ -177,3 +177,8 @@ body.beta { --line: #f6d3df; }
 /* The computer downloads on the apps page: the download page's card inside a dark section */
 .app-dl { margin: 40px 0 0; }
 .dk .app-dl .dl-card { color: var(--ink); }
+
+/* The small Stable/Beta switch under the store badges on the apps page (mobile.html): Beta turns the badges into
+   TestFlight and Google Play's open testing (download.js). */
+.chan.chan-sm { margin-top: 22px; padding: 3px; gap: 2px; }
+.chan.chan-sm button { font-size: 14px; padding: 7px 18px; }

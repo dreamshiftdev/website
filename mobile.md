@@ -13,9 +13,10 @@ The same chats on your phone, your computer and in the browser. Pick an option, 
 
 Download on TestFlight Beta
 
-Coming soon
+Open testing on Google Play Beta
 
-Beta on TestFlight for the newest iPhone builds.
+Stable
+Beta
 
 Free and open source. The app talks only to the Dreamshift you pair it with.
 
@@ -85,3 +86,9 @@ Approvals are signed by your phone's secure chip. A hacked server cannot fake th
 The app has a demo with sample chats, so you can look around before you pair it.
 
 Pairing and the phone apps in detail
+
+## Take your agents with you.
+
+Set up Dreamshift on your computer or server first, then open the same chats on your phone.
+
+Download All downloads

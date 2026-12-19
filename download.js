@@ -1,7 +1,7 @@
 // The download page: every way to get Dreamshift in one place. Stable files live on the release `desktop` (fixed links);
 // beta files on the build the pointer release `desktop-beta` names (GitHub's public API). The channel colours the page.
-// mobile.html loads it too for its download rows and store badges: it has no channel picker, terminal or server box,
-// so every element below may be missing.
+// mobile.html loads it too for its download rows, store badges and its small Stable/Beta switch: it has no terminal,
+// server box or channel note, so every element below may be missing.
 (function () {
   var REPO = 'https://github.com/dreamshiftdev/dreamshift/releases';
   var API = 'https://api.github.com/repos/dreamshiftdev/dreamshift/releases/tags/';
@@ -53,7 +53,8 @@
     document.querySelectorAll('[data-file]').forEach(function (a) {
       a.href = base + (arm && a.getAttribute('data-arm') ? a.getAttribute('data-arm') : a.getAttribute('data-file'));
     });
-    // Phones have no files here: the store link flips with the channel (App Store for stable, TestFlight for beta).
+    // Phones have no files here: on beta the store badges give way to the beta ones (.badge.tf): TestFlight on iPhone,
+    // Google Play's open testing on Android.
     document.querySelectorAll('[data-store]').forEach(function (a) {
       a.href = a.getAttribute(chan === 'beta' ? 'data-beta-store' : 'data-store');
       a.hidden = chan === 'beta';
