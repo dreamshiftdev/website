@@ -78,9 +78,10 @@
     fetch(API + 'desktop-' + ch).then(function (r) { return r.json(); }).then(function (j) {
       var m = /(desktop-v[\d.]+)/.exec(j.body || ''), v = /\((?:Taskdesk|Dreamshift) (v[^)\s]+)\)/.exec(j.body || '');
       if (!m) throw new Error('no pointer');
-      // Beta release notes and desktop installers have separate tags. Older pointers use "(Taskdesk v…)".
-      var beta = ch === 'beta' && /\bv\d+\.\d+\.\d+-beta\.\d+\b/.exec(j.body || '');
-      var releaseTag = beta ? beta[0] : '';
+      // Release notes and desktop installers have separate tags: the pointer names the Dreamshift release ("on the
+      // stable channel: v0.6.0.", "beta channel: v0.6.0-beta.3."); older pointers say "(Taskdesk v…)".
+      var rel = ch === 'beta' ? /\bv\d+\.\d+\.\d+-beta\.\d+\b/.exec(j.body || '') : /\bv\d+\.\d+\.\d+(?![\w.-]*\d)\b/.exec(j.body || '');
+      var releaseTag = rel ? rel[0] : '';
       return fetch(API + (releaseTag || m[1])).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (b) {
         info[ch] = { tag: m[1], releaseTag: releaseTag, ver: releaseTag || (v ? v[1] : ''), at: b.published_at || j.published_at };
         if (chan === ch) apply();
