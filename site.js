@@ -282,7 +282,12 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var LOGOS = (document.currentScript && document.currentScript.src || 'site.js').replace(/site\.js(\?.*)?$/, 'logos.svg');
   var MEDIA = LOGOS.replace(/logos\.svg$/, 'media/');
   // The phones' download buttons are the stores' own badges (official artwork).
-  function badge(o, h) { return '<img src="' + MEDIA + (o.logo === 'android' ? 'badge-google-play.png' : 'badge-app-store.svg') + '" alt="' + (o.logo === 'android' ? 'Get it on Google Play' : 'Download on the App Store') + '"' + (h ? ' height="' + h + '"' : '') + '>'; }
+  // On Beta the badge of the beta store instead: TestFlight on iPhone, Google Play's open testing on Android (.tf-badge,
+  // the same as on the downloads and apps pages).
+  function badge(o, h) {
+    if (CH === 'beta') return '<span class="tf-badge">' + icon(o.logo === 'android' ? 'googleplay' : 'apple') + '<span><small>' + (o.logo === 'android' ? 'Open testing on' : 'Download on') + '</small>' + (o.logo === 'android' ? 'Google Play' : 'TestFlight') + '</span></span>';
+    return '<img src="' + MEDIA + (o.logo === 'android' ? 'badge-google-play.png' : 'badge-app-store.svg') + '" alt="' + (o.logo === 'android' ? 'Get it on Google Play' : 'Download on the App Store') + '"' + (h ? ' height="' + h + '"' : '') + '>';
+  }
   function icon(l) { return '<svg aria-hidden="true"><use href="' + LOGOS + '#' + l + '"/></svg>'; }
   function chooser() {
     // The same switch as the downloads page's (.chan in site.css), in its small size.
@@ -314,14 +319,13 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       }
       el.href = o.href;
       el.classList.remove('is-badge'); el.removeAttribute('aria-label');
-      if (o.phone && CH !== 'beta') { el.innerHTML = badge(o); el.classList.add('has-dl', 'is-badge'); el.setAttribute('aria-label', o.label); el.removeAttribute('aria-current'); return; }
+      if (o.phone) { el.innerHTML = badge(o); el.classList.add('has-dl', 'is-badge'); el.setAttribute('aria-label', o.label); el.removeAttribute('aria-current'); return; }
       el.innerHTML = icon(o.logo) + (el.closest('header') ? '<span>' + o.short + '</span>'
         : '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span>');
       el.classList.add('has-dl');
       el.removeAttribute('aria-current');
     });
-    // Phones on Beta get a plain button that names the beta (TestFlight, Google Play's open testing), not the store's badge.
-    var main = o && o.phone && CH !== 'beta' ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
+    var main = o && o.phone ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + (CH === 'beta' ? '<em>Beta</em>' : '') + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
       : !o ? '<a class="dl-btn" href="' + DIR + '"><span>Download</span></a>'
       : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';

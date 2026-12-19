@@ -149,12 +149,7 @@ body.beta { --line: #f6d3df; }
 
 /* Beta: TestFlight button in the store badge's shape */
 .badge[hidden] { display: none; }
-.tf-badge { display: inline-flex; align-items: center; gap: 9px; height: 50px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 9px; background: #000; color: #fff; border: 1px solid #a6a6a6; font-family: inherit; font-size: 21px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
-.tf-badge svg { width: 26px; height: 30px; fill: #fff; }
-.tf-badge > span { display: flex; flex-direction: column; gap: 2px; }
-.tf-badge small { font-size: 11px; font-weight: 500; letter-spacing: 0; }
-.badge.tf:hover .tf-badge { border-color: #fff; }
-@media (max-width: 440px) { .tf-badge { height: 42px; font-size: 17px; } .tf-badge svg { width: 22px; height: 26px; } }
+/* .tf-badge (TestFlight, Google Play open testing) is in site.css: the home page and Get started show it on Beta too. */
 
 
 /* Centered cards: headings, lines of text, store badges; the command and Copy in one line */
