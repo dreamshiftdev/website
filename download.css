@@ -149,7 +149,6 @@ body.beta { --line: #f6d3df; }
 
 /* Beta: TestFlight button in the store badge's shape */
 .badge[hidden] { display: none; }
-/* .tf-badge (TestFlight, Google Play open testing) is in site.css: the home page and Get started show it on Beta too. */
 
 
 /* Centered cards: headings, lines of text, store badges; the command and Copy in one line */

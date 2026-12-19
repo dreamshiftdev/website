@@ -282,10 +282,10 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var LOGOS = (document.currentScript && document.currentScript.src || 'site.js').replace(/site\.js(\?.*)?$/, 'logos.svg');
   var MEDIA = LOGOS.replace(/logos\.svg$/, 'media/');
   // The phones' download buttons are the stores' own badges (official artwork).
-  // On Beta the badge of the beta store instead: TestFlight on iPhone, Google Play's open testing on Android (.tf-badge,
-  // the same as on the downloads and apps pages).
+  // On Beta the beta stores' badges instead, built from the originals (same frame, logo and type): TestFlight on
+  // iPhone, Google Play's open testing on Android.
   function badge(o, h) {
-    if (CH === 'beta') return '<span class="tf-badge">' + icon(o.logo === 'android' ? 'googleplay' : 'apple') + '<span><small>' + (o.logo === 'android' ? 'Open testing on' : 'Download on') + '</small>' + (o.logo === 'android' ? 'Google Play' : 'TestFlight') + '</span></span>';
+    if (CH === 'beta') return '<img src="' + MEDIA + (o.logo === 'android' ? 'badge-google-play-testing.png' : 'badge-testflight.svg') + '" alt="' + (o.logo === 'android' ? 'Open testing on Google Play' : 'Download on TestFlight') + '"' + (h ? ' height="' + h + '"' : '') + '>';
     return '<img src="' + MEDIA + (o.logo === 'android' ? 'badge-google-play.png' : 'badge-app-store.svg') + '" alt="' + (o.logo === 'android' ? 'Get it on Google Play' : 'Download on the App Store') + '"' + (h ? ' height="' + h + '"' : '') + '>';
   }
   function icon(l) { return '<svg aria-hidden="true"><use href="' + LOGOS + '#' + l + '"/></svg>'; }

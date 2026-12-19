@@ -526,15 +526,6 @@ header.top .btn.is-badge img { height: 36px; }
 .dl-badge::after { content: none !important; }
 .dl-badge img { display: block; height: 52px; width: auto; }
 .dl-badge em { font-style: normal; }
-.tf-badge { display: inline-flex; align-items: center; gap: 9px; height: 50px; box-sizing: border-box; padding: 0 16px 0 12px; border-radius: 9px; background: #000; color: #fff; border: 1px solid #a6a6a6; font-family: inherit; font-size: 21px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
-.tf-badge svg { width: 26px; height: 30px; fill: #fff; }
-.tf-badge > span { display: flex; flex-direction: column; gap: 2px; }
-.tf-badge small { font-size: 11px; font-weight: 500; letter-spacing: 0; }
-:is(.badge.tf, .dl-badge, .is-badge):hover .tf-badge { border-color: #fff; }
-@media (max-width: 440px) { .tf-badge { height: 42px; font-size: 17px; } .tf-badge svg { width: 22px; height: 26px; } }
-header.top .tf-badge { height: 36px; padding: 0 11px 0 9px; font-size: 15px; gap: 7px; border-radius: 7px; }
-header.top .tf-badge svg { width: 18px; height: 21px; }
-header.top .tf-badge small { font-size: 9px; }
 .dl-badge.soon img { height: 52px; filter: grayscale(1); opacity: .6; }
 
 /* The store badges stand one above the other */
