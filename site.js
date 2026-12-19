@@ -232,8 +232,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   var q = /[?&]channel=(stable|beta)\b/.exec(location.search);
   if (q) CH = q[1];
   var ALL = 'download.html';
-  // The Mac app comes in one build per chip: Apple silicon (M1 and newer) and Intel (Taskdesk-arm64.dmg,
-  // Taskdesk-x64.dmg; Taskdesk.dmg is only the Apple silicon one, kept for old links). The Apple silicon app does not
+  // The Mac app comes in one build per chip: Apple silicon (M1 and newer) and Intel (Dreamshift-arm64.dmg,
+  // Dreamshift-x64.dmg; Taskdesk.dmg is only the Apple silicon one, kept for old links). The Apple silicon app does not
   // open on an Intel Mac at all (a crossed-out icon), so the Mac button links a disk image only once the chip is known:
   // Chrome and Edge say it on request (below), Safari and Firefox show it through WebGL (macChip). Not known (no
   // WebGL): the plain Download button to the downloads page, where the person picks the chip.
@@ -260,10 +260,10 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     // does not tell what the file is.
     var D = CH === 'beta' ? 'Download beta' : 'Download';
     return {
-      mac: { logo: 'apple', label: D + ' for Mac', short: D, href: MAC_CHIP ? R + (MAC_CHIP === 'arm' ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg') : '', desktop: true },
-      windows: { logo: 'windows', label: D + ' for Windows', short: D, href: R + 'TaskdeskSetup.exe', desktop: true },
+      mac: { logo: 'apple', label: D + ' for Mac', short: D, href: MAC_CHIP ? R + (MAC_CHIP === 'arm' ? 'Dreamshift-arm64.dmg' : 'Dreamshift-x64.dmg') : '', desktop: true },
+      windows: { logo: 'windows', label: D + ' for Windows', short: D, href: R + 'DreamshiftSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
-      linux: { logo: 'linux', label: D + ' for Linux', short: D, href: R + (/aarch64|arm64|armv8/i.test(ua + ' ' + pf) ? 'Taskdesk-aarch64.AppImage' : 'Taskdesk-x86_64.AppImage'), desktop: true },
+      linux: { logo: 'linux', label: D + ' for Linux', short: D, href: R + (/aarch64|arm64|armv8/i.test(ua + ' ' + pf) ? 'Dreamshift-aarch64.AppImage' : 'Dreamshift-x86_64.AppImage'), desktop: true },
       // iPhone: the App Store on stable, the public TestFlight on beta.
       iphone: CH === 'beta' ? { phone: 1, logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
         : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
