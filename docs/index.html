@@ -43,15 +43,16 @@
 <main class="dpage">
   <div class="wrap doc-wrap">
     <h1>Dreamshift docs</h1>
-    <p class="lede">How to install, run and use Dreamshift. These pages describe Dreamshift v0.5.0, the newest stable release. The full docs folder, with developer notes, is <a href="https://github.com/dreamshiftdev/dreamshift/tree/v0.5.0/docs">on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>
+    <p class="lede">How to install, run and use Dreamshift. These pages describe Dreamshift v0.6.0, the newest stable release. The full docs folder, with developer notes, is <a href="https://github.com/dreamshiftdev/dreamshift/tree/v0.6.0/docs">on GitHub</a>. For agents: <a href="../llms.txt">llms.txt</a>.</p>
     <h2>Guides</h2>
     <ul class="doc-list">
       <li><a href="overview.html"><b>Overview and concepts</b><span>Install options, the core ideas (chats, cards, Needs you, places, connectors, server browser) and where to read on.</span></a></li>
       <li><a href="self-host.html"><b>Run Dreamshift on your own server</b><span>Your own Dreamshift server in about 15 minutes: Hetzner, DigitalOcean, Vultr, AWS, Google Cloud, Akamai (Linode) or any Ubuntu machine. The app stays off the public internet.</span></a></li>
       <li><a href="mesh.html"><b>The Dreamshift network</b><span>A private network for your devices built into Dreamshift: no Tailscale account, no VPN app, a one-time join code per device.</span></a></li>
-      <li><a href="iphone.html"><b>iPhone and iPad app</b><span>Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.</span></a></li>
+      <li><a href="iphone.html"><b>iPhone and iPad app</b><span>Install from the App Store or TestFlight, or build the app with Xcode and your own Apple team: pairing, push notifications and troubleshooting.</span></a></li>
       <li><a href="android.html"><b>Android app</b><span>How the native Android app pairs over the Dreamshift network, gets push through FCM or the push relay, and how to build it yourself.</span></a></li>
       <li><a href="security-model.html"><b>Security model</b><span>What Dreamshift protects, what it does not, and what leaves your machine.</span></a></li>
+      <li><a href="server-security.html"><b>Server Security</b><span>Optional server protection: hourly Trivy and CISA KEV scans, a 3-day update safety delay, quiet-window reboots and an allowlisted Server Security Bot.</span></a></li>
       <li><a href="passwords.html"><b>Password manager</b><span>Dreamshift&#x27;s own vaults for logins, cards, passkeys and one-time codes, with levels for what agents may fill and imports from every common manager.</span></a></li>
       <li><a href="logins.html"><b>Website logins for agents</b><span>How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.</span></a></li>
       <li><a href="secrets.html"><b>Secrets</b><span>Where API keys, tokens and bot tokens live: the same vaults as your passwords, on your own server, with levels for what agents may use.</span></a></li>
@@ -61,7 +62,7 @@
       <li><a href="memory.html"><b>Memory</b><span>One memory per person that every model shares: Claude Code, Codex, Antigravity, OpenRouter and local models.</span></a></li>
       <li><a href="todos.html"><b>To-dos</b><span>Your to-dos: a board, groups, reminders on your phone, and an agent that takes over with one click.</span></a></li>
       <li><a href="care.html"><b>Care: self-repair and updates</b><span>How Dreamshift keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.</span></a></li>
-      <li><a href="github-app.html"><b>Your own GitHub App</b><span>How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.</span></a></li>
+      <li><a href="github-app.html"><b>Your own GitHub App</b><span>How agents sign in to GitHub with a device-flow GitHub App, what the default Dreamshift Agents app can see, and how to register your own for production.</span></a></li>
       <li><a href="support.html"><b>Support</b><span>Where to ask for setup help, report bugs, suggest ideas and report security problems.</span></a></li>
     </ul>
     <h2>For contributors and advanced setups</h2>

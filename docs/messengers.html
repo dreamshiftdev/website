@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dreamshiftdev">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Messengers","description":"Use your Dreamshift agent as an assistant in Telegram, Slack, Discord or email.","url":"https://dreamshift.dev/docs/messengers.html","mainEntityOfPage":"https://dreamshift.dev/docs/messengers.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Messengers","item":"https://dreamshift.dev/docs/messengers.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Messengers","description":"Use your Dreamshift agent as an assistant in Telegram, Slack, Discord or email.","url":"https://dreamshift.dev/docs/messengers.html","mainEntityOfPage":"https://dreamshift.dev/docs/messengers.html","dateModified":"2026-12-19","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Messengers","item":"https://dreamshift.dev/docs/messengers.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -46,13 +46,13 @@
     <p class="doc-crumb"><a href="./">Docs</a> / Messengers</p>
     <article class="doc-body">
 <h1 id="messengers">Messengers</h1>
-<p>Your Taskdesk agent can be your assistant in a chat app. There is one assistant chat (the Personal Assistant under Bots); every messenger you link talks to that same chat. You write, send a voice note, a photo or a file, and the agent answers in the messenger you wrote from last.</p>
-<p>These are the personal assistant's own channels: it has the bot, the number or the mailbox for itself, and only you and the people you allow write with it there. They are grouped under <strong>Settings › Chat apps</strong>. Your own accounts (your mail, your Slack), where agents read what other people send you and write drafts, are a different thing: the Inbox (docs/inbox.md), set up in <strong>Inbox › Channels and style</strong>.</p>
+<p>Your Dreamshift agent can be your assistant in a messenger app. There is one assistant chat (the Personal Assistant under Bots); every messenger you link talks to that same chat. You write, send a voice note, a photo or a file, and the agent answers in the messenger you wrote from last.</p>
+<p>These are the personal assistant's own channels: it has the bot, the number or the mailbox for itself, and only you and the people you allow write with it there. They are grouped under <strong>Settings › Messenger apps</strong>. Your own accounts (your mail, your Slack), where agents read what other people send you and write drafts, are a different thing: the Inbox (docs/inbox.md), set up in <strong>Inbox › Channels and style</strong>.</p>
 <table>
 <thead>
 <tr>
 <th>Messenger</th>
-<th>How Taskdesk connects</th>
+<th>How Dreamshift connects</th>
 <th>Guide</th>
 </tr>
 </thead>
@@ -88,12 +88,12 @@
 <h3 id="what-you-need">What you need</h3>
 <ul>
 <li>A Telegram account (on the phone or the desktop app).</li>
-<li><code>ffmpeg</code> on the machine that runs Taskdesk, for voice notes.</li>
+<li><code>ffmpeg</code> on the machine that runs Dreamshift, for voice notes.</li>
 </ul>
 <h3 id="set-it-up">Set it up</h3>
 <ol>
 <li>In Telegram, open <a href="https://t.me/BotFather">@BotFather</a>, send <code>/newbot</code>, give it a name and a username that ends in <code>bot</code>. BotFather answers with a token like <code>123456789:AA…</code>.</li>
-<li>In Taskdesk: Settings › Chat apps › Telegram (⌘K › "Add Telegram"). Paste the token, click <strong>Connect</strong>.</li>
+<li>In Dreamshift: Settings › Messenger apps › Telegram (⌘K › "Add Telegram"). Paste the token, click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Telegram</strong>. Open the link on the device with Telegram and tap <strong>Start</strong> (or send the code <code>TD-…</code> to your bot). The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to your bot.</p>
@@ -102,33 +102,33 @@
 <li>Text with formatting (bold, italic, code, links), long answers in several messages.</li>
 <li>Questions come with buttons; tap one, or answer with a number or in your own words.</li>
 <li>Done reports list the next steps as buttons.</li>
-<li>Voice notes are written down (the same transcription as everywhere in Taskdesk); photos, files and videos reach the agent as files (up to 20 MB, the bot limit).</li>
+<li>Voice notes are written down (the same transcription as everywhere in Dreamshift); photos, files and videos reach the agent as files (up to 20 MB, the bot limit).</li>
 <li>Reply to a message to quote it; the agent sees the quote.</li>
 <li>The agent reacts to your message with an emoji (Telegram's own set) and shows "typing…" while it works.</li>
 <li>Commands: <code>/new</code> starts a fresh chat, <code>/stop</code> stops the agent, <code>/help</code> lists them.</li>
-<li>What you type in the Taskdesk app in the assistant's chat also shows in Telegram ("💻 In Taskdesk: …"), so the chat there stays whole.</li>
+<li>What you type in the Dreamshift app in the assistant's chat also shows in Telegram ("💻 In Dreamshift: …"), so the chat there stays whole.</li>
 <li>Scheduled runs of the chat (a morning briefing) send their message to Telegram.</li>
 </ul>
 <h3 id="who-may-write">Who may write</h3>
 <p>Only accounts you linked with a code (or added by their numeric Telegram user ID under <strong>Who may write to the assistant</strong>) reach your agent. Every other chat, group or channel is ignored. Linking, the allowlist and Disconnect are the person's own: an agent cannot change them (<code>403</code>).</p>
 <h3 id="privacy">Privacy</h3>
-<p>Messages go through Telegram's servers to your bot and from there to Taskdesk. Bot chats are not end-to-end encrypted. The bot token stays in Taskdesk's data folder (<code>&lt;data&gt;/channels/telegram/&lt;person&gt;/secret.json</code>, readable only by the service); the chat log stays where the WhatsApp chat log is. <strong>Disconnect</strong> forgets the token and the allowlist.</p>
+<p>Messages go through Telegram's servers to your bot and from there to Dreamshift. Bot chats are not end-to-end encrypted. The bot token stays in Dreamshift's data folder (<code>&lt;data&gt;/channels/telegram/&lt;person&gt;/secret.json</code>, readable only by the service); the chat log stays where the WhatsApp chat log is. <strong>Disconnect</strong> forgets the token and the allowlist.</p>
 <h3 id="for-admins">For admins</h3>
 <ul>
 <li><code>TASKDESK_TELEGRAM=off</code> turns Telegram off for the whole server.</li>
-<li>One bot can be read by one program only. If you see "Another program reads this bot", stop the other program (a webhook, a second Taskdesk) or make a new bot.</li>
+<li>One bot can be read by one program only. If you see "Another program reads this bot", stop the other program (a webhook, a second Dreamshift) or make a new bot.</li>
 </ul>
 <h2 id="slack">Slack</h2>
 <h3 id="what-you-need_1">What you need</h3>
 <ul>
 <li>A Slack workspace where you may add apps (a free workspace works).</li>
-<li><code>ffmpeg</code> on the machine that runs Taskdesk, for audio clips.</li>
+<li><code>ffmpeg</code> on the machine that runs Dreamshift, for audio clips.</li>
 </ul>
 <h3 id="set-it-up_1">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Chat apps › Slack (⌘K › "Add Slack"). Click <strong>Create the Taskdesk app</strong>: Slack opens with Taskdesk's app manifest. Pick your workspace, then <strong>Next</strong> and <strong>Create</strong>.</li>
-<li>In the app's settings: Basic Information › App-Level Tokens › <strong>Generate Token and Scopes</strong>. Any name, add the scope <code>connections:write</code>, <strong>Generate</strong>. Paste the <code>xapp-…</code> token into Taskdesk.</li>
-<li>Install App › <strong>Install to <your workspace></strong> › <strong>Allow</strong>. Paste the Bot User OAuth Token (<code>xoxb-…</code>) into Taskdesk and click <strong>Connect</strong>.</li>
+<li>In Dreamshift: Settings › Messenger apps › Slack (⌘K › "Add Slack"). Click <strong>Create the Dreamshift app</strong>: Slack opens with Dreamshift's app manifest. Pick your workspace, then <strong>Next</strong> and <strong>Create</strong>.</li>
+<li>In the app's settings: Basic Information › App-Level Tokens › <strong>Generate Token and Scopes</strong>. Any name, add the scope <code>connections:write</code>, <strong>Generate</strong>. Paste the <code>xapp-…</code> token into Dreamshift.</li>
+<li>Install App › <strong>Install to <your workspace></strong> › <strong>Allow</strong>. Paste the Bot User OAuth Token (<code>xoxb-…</code>) into Dreamshift and click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Slack</strong>. Open the app's direct message (the link on the page) and send it the code <code>TD-…</code>. The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to the app in its direct message.</p>
@@ -137,16 +137,16 @@
 <li>Text with formatting (bold, italic, strike, code, links), long answers in several messages.</li>
 <li>Questions come with buttons; tap one, or answer with a number or in your own words. The buttons go once a choice is taken; a button of a question that is closed already answers nothing.</li>
 <li>Done reports list the next steps as buttons.</li>
-<li>Audio clips are written down; photos and files reach the agent as files, and the agent can send pictures and files back.</li>
+<li>Audio clips are written down; photos and files reach the agent as files, and the agent can send pictures and videos back.</li>
 <li>The agent reacts to your message with an emoji.</li>
 <li>Commands: <code>new</code> starts a fresh chat, <code>stop</code> stops the agent, <code>help</code> lists them, as a plain message or as <code>/taskdesk new|stop|help</code> (Slack refuses <code>/new</code>, so the slash command has the app's name).</li>
-<li>What you type in the Taskdesk app in the assistant's chat also shows in Slack ("💻 In Taskdesk: …").</li>
+<li>What you type in the Dreamshift app in the assistant's chat also shows in Slack ("💻 In Dreamshift: …").</li>
 </ul>
 <p>Slack bots cannot show "typing…", so there is no typing line in Slack.</p>
 <h3 id="who-may-write_1">Who may write</h3>
 <p>Only Slack users you linked with a code (or added by their member ID under <strong>Who may write to the assistant</strong>; profile › ⋯ › Copy member ID) reach your agent, and only in the app's direct message. Channels, group messages, other users and other bots are ignored without an answer. Linking, the allowlist and Disconnect are the person's own: an agent cannot change them (<code>403</code>).</p>
 <h3 id="privacy_1">Privacy</h3>
-<p>Messages go through Slack's servers to your app and from there to Taskdesk; your workspace's admins and retention rules apply to the direct message like to any other. Both tokens stay in Taskdesk's data folder (<code>&lt;data&gt;/channels/slack/&lt;person&gt;/secret.json</code>, readable only by the service). <strong>Disconnect</strong> forgets the tokens and the allowlist; delete the app in Slack (Basic Information › Delete App) to remove it there too.</p>
+<p>Messages go through Slack's servers to your app and from there to Dreamshift; your workspace's admins and retention rules apply to the direct message like to any other. Both tokens stay in Dreamshift's data folder (<code>&lt;data&gt;/channels/slack/&lt;person&gt;/secret.json</code>, readable only by the service). <strong>Disconnect</strong> forgets the tokens and the allowlist; delete the app in Slack (Basic Information › Delete App) to remove it there too.</p>
 <h3 id="for-admins_1">For admins</h3>
 <ul>
 <li><code>TASKDESK_SLACK=off</code> turns Slack off for the whole server.</li>
@@ -155,12 +155,12 @@
 <h3 id="what-you-need_2">What you need</h3>
 <ul>
 <li>A Discord account and a server of your own to add the bot to (Discord lets you write to a bot only when you share a server; make a private one with <strong>+</strong> in Discord, it is free).</li>
-<li><code>ffmpeg</code> on the machine that runs Taskdesk, for voice messages.</li>
+<li><code>ffmpeg</code> on the machine that runs Dreamshift, for voice messages.</li>
 </ul>
 <h3 id="set-it-up_2">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Chat apps › Discord (⌘K › "Add Discord"). Open the <strong>Discord developer portal</strong> (the link on the page) and make a <strong>New Application</strong> (any name).</li>
-<li>Bot › turn off <strong>Public Bot</strong> (so nobody else can add your bot to their server), then <strong>Reset Token</strong> › Copy. Paste the token into Taskdesk and click <strong>Connect</strong>.</li>
+<li>In Dreamshift: Settings › Messenger apps › Discord (⌘K › "Add Discord"). Open the <strong>Discord developer portal</strong> (the link on the page) and make a <strong>New Application</strong> (any name).</li>
+<li>Bot › turn off <strong>Public Bot</strong> (so nobody else can add your bot to their server), then <strong>Reset Token</strong> › Copy. Paste the token into Dreamshift and click <strong>Connect</strong>.</li>
 <li>Click <strong>Link my Discord</strong>. Use the link on the page to add the bot to one of your servers, then open the bot's direct message (Direct Messages, or click the bot in the server's member list) and send it the code <code>TD-…</code>. The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to the bot in its direct message. Write there, not in a server channel: when you mention the bot in a server, or write in a small server of your own (three members or fewer), the bot opens the direct message itself and says so there (once every 10 minutes at most).</p>
@@ -169,15 +169,16 @@
 <li>Text with formatting (bold, italic, strike, code, links), long answers in several messages.</li>
 <li>Questions come with buttons; tap one, or answer with a number or in your own words. The buttons go once a choice is taken; a button of a question that is closed already answers nothing.</li>
 <li>Done reports list the next steps as buttons.</li>
-<li>Voice messages are written down; photos and files reach the agent as files, and the agent can send pictures and files back.</li>
+<li>Voice messages are written down; photos and files reach the agent as files, and the agent can send pictures and videos back.</li>
 <li>"typing…" while the agent works, and the agent reacts to your message with an emoji.</li>
 <li>Commands: <code>/new</code> starts a fresh chat, <code>/stop</code> stops the agent, <code>/help</code> lists them (slash commands, or the same words as a plain message).</li>
-<li>What you type in the Taskdesk app in the assistant's chat also shows in Discord ("💻 In Taskdesk: …").</li>
+<li>What you type in the Dreamshift app in the assistant's chat also shows in Discord ("💻 In Dreamshift: …").</li>
+<li>Messages you send while Dreamshift is off, asleep or offline reach the agent once it is back, in the order you sent them. Messages more than 24 hours old do not run, and the bot says so. Slash commands and buttons work only while Dreamshift is connected; write <code>new</code> or <code>stop</code> as a plain message instead.</li>
 </ul>
 <h3 id="who-may-write_2">Who may write</h3>
 <p>Only Discord users you linked with a code (or added by their user ID under <strong>Who may write to the assistant</strong>; turn on Developer Mode in Discord, then profile › Copy User ID) reach your agent, and only in the bot's direct message. Server channels, other users and other bots are ignored (a linked person who writes to the bot in a server only gets the pointer to the direct message). The bot asks Discord for direct messages, its servers and their message events without content (no privileged intent). Linking, the allowlist and Disconnect are the person's own: an agent cannot change them (<code>403</code>).</p>
 <h3 id="privacy_2">Privacy</h3>
-<p>Messages go through Discord's servers to your bot and from there to Taskdesk. The bot token stays in Taskdesk's data folder (<code>&lt;data&gt;/channels/discord/&lt;person&gt;/secret.json</code>, readable only by the service). <strong>Disconnect</strong> forgets the token and the allowlist; delete the application in the developer portal to remove it there too.</p>
+<p>Messages go through Discord's servers to your bot and from there to Dreamshift. The bot token stays in Dreamshift's data folder (<code>&lt;data&gt;/channels/discord/&lt;person&gt;/secret.json</code>, readable only by the service). <strong>Disconnect</strong> forgets the token and the allowlist; delete the application in the developer portal to remove it there too.</p>
 <h3 id="for-admins_2">For admins</h3>
 <ul>
 <li><code>TASKDESK_DISCORD=off</code> turns Discord off for the whole server.</li>
@@ -185,12 +186,12 @@
 <h2 id="email">Email</h2>
 <h3 id="what-you-need_3">What you need</h3>
 <ul>
-<li>A mailbox for the agent: best a new address at Gmail, iCloud, Fastmail, Yahoo, GMX or web.de (Taskdesk knows their servers). Another provider works too with its IMAP and SMTP server. Do not use your main mailbox: the agent reads every mail that comes in.</li>
+<li>A mailbox for the agent: best a new address at Gmail, iCloud, Fastmail, Yahoo, GMX or web.de (Dreamshift knows their servers). Another provider works too with its IMAP and SMTP server. Do not use your main mailbox: the agent reads every mail that comes in.</li>
 <li>An app password of that mailbox (Gmail: Google account › Security › App passwords, needs 2-step verification; iCloud: account.apple.com › Sign-In and Security › App-Specific Passwords). Outlook and Hotmail no longer allow app passwords for mail programs, so they do not work.</li>
 </ul>
 <h3 id="set-it-up_3">Set it up</h3>
 <ol>
-<li>In Taskdesk: Settings › Chat apps › Email (⌘K › "Add Email"). Type the mailbox address and paste the app password. For another provider also type its IMAP and SMTP server (<code>host</code> or <code>host:port</code>; servers on the server's own network are refused, and without TLS from the start the server must offer STARTTLS). Click <strong>Connect</strong>: Taskdesk signs in to both servers first and says what is wrong if one refuses.</li>
+<li>In Dreamshift: Settings › Messenger apps › Email (⌘K › "Add Email"). Type the mailbox address and paste the app password. For another provider also type its IMAP and SMTP server (<code>host</code> or <code>host:port</code>; servers on the server's own network are refused, and without TLS from the start the server must offer STARTTLS). Click <strong>Connect</strong>: Dreamshift signs in to both servers first and says what is wrong if one refuses.</li>
 <li>Click <strong>Link my address</strong>. From your own address, write a mail to the agent's mailbox with the code <code>TD-…</code> as the subject or the text (the page's link opens it). The page turns to <strong>Linked</strong> by itself. The code works for 30 minutes, once.</li>
 </ol>
 <p>Now write to the agent's mailbox, or answer its mails.</p>
@@ -198,27 +199,27 @@
 <ul>
 <li>Your mail goes to the agent; nothing you wrote is cut. Your own words come first; what is below them (a quoted or forwarded mail, a signature, a P.S. after it) follows as one marked block, so the agent knows it is not the message itself. Only a quote of the agent's own mail in the same thread is left out (it wrote it). Commands and link codes read your own words only. The agent answers in the same thread (<code>In-Reply-To</code>, <code>References</code>), as plain text.</li>
 <li>Questions come as a numbered list: answer with the number, or in your own words. Done reports list the next steps the same way.</li>
-<li>Attachments reach the agent as files (voice messages are written down), and the agent can send pictures and files back as attachments.</li>
+<li>Attachments reach the agent as files (voice messages are written down), and the agent can send pictures and videos back as attachments.</li>
 <li>Commands: a mail that only says <code>new</code> starts a fresh chat, <code>stop</code> stops the agent, <code>help</code> lists them.</li>
-<li>Taskdesk watches the mailbox with IMAP IDLE, so a mail reaches the agent within seconds (a server without IDLE: within 30 s).</li>
+<li>Dreamshift watches the mailbox with IMAP IDLE, so a mail reaches the agent within seconds (a server without IDLE: within 30 s).</li>
 </ul>
 <h3 id="who-may-write_3">Who may write</h3>
 <p>Only addresses you linked with a code (or added under <strong>Who may write to the assistant</strong>) reach your agent, and only when the mail provider confirms the sender: an <code>Authentication-Results</code> header that the agent's own provider added (its domain, for example <code>mx.google.com</code> for Gmail; for another provider the domain of its IMAP server) must say DMARC passed, or DKIM or SPF passed, for the sender's domain. Headers from anyone else and text in their comments do not count, and a mail with more than one sender is ignored. A forged sender is ignored. Auto-replies, mailing lists and bounces are ignored too, and the agent's own mails carry <code>Auto-Submitted: auto-replied</code>, so an out-of-office answer does not start a loop. Linking, the allowlist and Disconnect are the person's own: an agent cannot change them (<code>403</code>).</p>
 <h3 id="privacy_3">Privacy</h3>
-<p>Mails go through your mail provider's servers to the agent's mailbox and from there to Taskdesk; Taskdesk leaves them in the mailbox. The app password stays in Taskdesk's data folder (<code>&lt;data&gt;/channels/email/&lt;person&gt;/secret.json</code>, readable only by the service). <strong>Disconnect</strong> forgets it and the allowlist; revoke the app password at your provider to end it there too.</p>
+<p>Mails go through your mail provider's servers to the agent's mailbox and from there to Dreamshift; Dreamshift leaves them in the mailbox. The app password stays in Dreamshift's data folder (<code>&lt;data&gt;/channels/email/&lt;person&gt;/secret.json</code>, readable only by the service). <strong>Disconnect</strong> forgets it and the allowlist; revoke the app password at your provider to end it there too.</p>
 <h3 id="for-admins_3">For admins</h3>
 <ul>
 <li><code>TASKDESK_EMAIL=off</code> turns Email off for the whole server.</li>
 </ul>
 <h2 id="how-it-works-for-developers">How it works (for developers)</h2>
 <ul>
-<li><code>server/channels.ts</code> is the core: the one chat per person (<code>&lt;data&gt;/assistant/&lt;person&gt;.json</code>: its task, the messenger it answers on, the last message number), cards as numbered text (<code>cardAsk</code>, <code>cardDone</code>, <code>outgoingMd</code>), typed or tapped numbers as picks (<code>routeReply</code>), a GitHub card (<code>/api/bug-reports/offer</code>, <code>isDraftCard</code>) says to answer 1 to send it, commands, link codes (<code>linkCode</code>, <code>claimCode</code>), the dispatcher that sends the chat's new events to the messenger (<code>startChannels</code>).</li>
+<li><code>server/channels.ts</code> is the core: the one chat per person (<code>&lt;data&gt;/assistant/&lt;person&gt;.json</code>: its chat, the messenger it answers on, the last message number), cards as numbered text (<code>cardAsk</code>, <code>cardDone</code>, <code>outgoingMd</code>), typed or tapped numbers as picks (<code>routeReply</code>), a GitHub card (<code>/api/bug-reports/offer</code>, <code>isDraftCard</code>) says to answer 1 to send it, commands, link codes (<code>linkCode</code>, <code>claimCode</code>), the dispatcher that sends the chat's new events to the messenger (<code>startChannels</code>).</li>
 <li>Each messenger is an adapter (<code>Channel</code>: <code>send</code>, <code>typing</code>, <code>react</code>, <code>format</code>, <code>maxLen</code>, <code>buttons</code>) that calls <code>inbound()</code> for every message it lets in. WhatsApp is <code>server/whatsapp.ts</code>, Telegram <code>server/telegram.ts</code> (plain <code>fetch</code> to the Bot API, no library), Slack <code>server/slack.ts</code> (the Web API with plain <code>fetch</code>, Socket Mode over Node's own WebSocket, the app made from <code>SLACK_MANIFEST</code>), Discord <code>server/discord.ts</code> (the REST API with plain <code>fetch</code>, the Gateway over Node's own WebSocket with resume, slash commands registered for direct messages), Email <code>server/email.ts</code> (IMAP with <code>imapflow</code>, SMTP with <code>nodemailer</code>, mails read with <code>mailparser</code>).</li>
 <li>The API: <code>GET /api/chat</code> (which messengers, which are linked), <code>POST /api/chat/send|react|new</code> for the agent; <code>GET /api/channels/&lt;id&gt;</code> and <code>POST /api/channels/&lt;id&gt;/setup|link|allow|unlink</code> for the Settings page (<code>server/routes/channels.ts</code>, <code>web/Messenger.tsx</code>).</li>
 <li>Tests: <code>server/telegram.test.ts</code> runs the adapter against a fake Bot API (<code>TASKDESK_TELEGRAM_API</code>), <code>server/slack.test.ts</code> against a fake Slack with a Socket Mode WebSocket (<code>TASKDESK_SLACK_API</code>), <code>server/discord.test.ts</code> against a fake Discord REST API and Gateway (<code>TASKDESK_DISCORD_API</code>, <code>TASKDESK_DISCORD_GATEWAY</code>), <code>server/channels.test.ts</code> the core with a fake messenger.</li>
 </ul>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/channels.md">docs/channels.md</a> on GitHub. Plain text: <a href="messengers.md">messengers.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.6.0, released 2026-12-19. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/channels.md">docs/channels.md</a> on GitHub. Plain text: <a href="messengers.md">messengers.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Server Security | Dreamshift docs</title>
+<meta name="description" content="Optional server protection: hourly Trivy and CISA KEV scans, a 3-day update safety delay, quiet-window reboots and an allowlisted Server Security Bot.">
+<link rel="canonical" href="https://dreamshift.dev/docs/server-security.html">
+<link rel="alternate" type="text/markdown" href="https://dreamshift.dev/docs/server-security.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dreamshift">
+<meta property="og:title" content="Server Security">
+<meta property="og:description" content="Optional server protection: hourly Trivy and CISA KEV scans, a 3-day update safety delay, quiet-window reboots and an allowlisted Server Security Bot.">
+<meta property="og:url" content="https://dreamshift.dev/docs/server-security.html">
+<meta property="og:image" content="https://dreamshift.dev/og/docs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dreamshiftdev">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Server Security","description":"Optional server protection: hourly Trivy and CISA KEV scans, a 3-day update safety delay, quiet-window reboots and an allowlisted Server Security Bot.","url":"https://dreamshift.dev/docs/server-security.html","mainEntityOfPage":"https://dreamshift.dev/docs/server-security.html","dateModified":"2026-12-19","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Server Security","item":"https://dreamshift.dev/docs/server-security.html"}]}]}</script>
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Dreamshift home"><img src="../icon.png" alt="Dreamshift logo"><span>Dreamshift</span></a>
+    <nav aria-label="Main">
+      <a href="../bots.html">Bots</a>
+      <a href="../mobile.html">Mobile Apps</a>
+      <a href="../security.html">Security</a>
+      <a href="../get-started.html">Get started</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift" aria-label="Dreamshift on GitHub"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>GitHub</span><span class="stars" data-stars hidden></span></a>
+    <a class="btn btn-sm btn-primary" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main class="dpage">
+  <div class="wrap doc-wrap">
+    <p class="doc-crumb"><a href="./">Docs</a> / Server Security</p>
+    <article class="doc-body">
+<h1 id="server-security">Server Security</h1>
+<p>Server Security keeps a Dreamshift server up to date and watches what the internet can reach. It is optional and recommended. You turn it on in the server's setup ("Server security": Dreamshift's card with the three choices) or in Settings › Maintenance › Server security, which shows the same on the phones' Server page.</p>
+<blockquote>
+<p><strong>No guarantee.</strong> Server Security lowers the risk; it does not make a server secure. You stay responsible for your server and should check that what it does fits you. It never looks at your own projects, your keys or your cloud accounts.</p>
+</blockquote>
+<h2 id="what-it-does">What it does</h2>
+<p>Two layers, both on the server itself:</p>
+<ol>
+<li><strong>The base layer</strong> (no AI, no tokens, works without a model account): the firewall and SSH rules of the hardening (<code>scripts/server/harden.sh</code>), updates with a safety delay (below), reboots only in a quiet window, and an hourly scan.</li>
+<li><strong>The Server Security bot</strong> (optional): woken only when the scan finds something new. It judges what really matters on this server and fixes it through a fixed list of allowed actions. It never gets root.</li>
+</ol>
+<p>The three choices in the setup:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Base layer</th>
+<th>Bot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dreamshift takes care of it (recommended)</td>
+<td>on</td>
+<td>on</td>
+</tr>
+<tr>
+<td>Base layer only</td>
+<td>on</td>
+<td>off</td>
+</tr>
+<tr>
+<td>I'll take care of it myself</td>
+<td>off</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-scan">The scan</h2>
+<p><code>scripts/server/scan.sh</code>, run as root every hour by <code>taskdesk-security-scan.timer</code> (a random minute per server). It changes nothing and does nothing while Server Security is off. It looks at:</p>
+<ul>
+<li>Ubuntu's pending updates (security ones marked), the running kernel and whether a reboot is pending.</li>
+<li>Trivy (pinned in <code>scripts/server/trivy.sh</code>, checksum checked, installed on first use) on the host's packages and binaries, and on the images of every running container (system Docker and each person's rootless Docker).</li>
+<li>Which program listens on a port the internet reaches (the same check as the port table of the hardening, <code>scripts/server/secure.mjs</code>), and which package it belongs to.</li>
+<li>The CISA list of known exploited vulnerabilities (KEV), once a day.</li>
+</ul>
+<p><code>scripts/server/scan.mjs</code> turns this into <code>/var/lib/taskdesk-security/scan.json</code> (readable by the service; it names packages and ports, never a secret). <code>sudo scripts/server/scan.sh --show</code> prints a summary.</p>
+<h3 id="what-a-finding-means-here">What a finding means here</h3>
+<p>One finding is one package at one version in one place (the host, one image, the running kernel) with all its CVEs. Its <code>level</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>act</code></td>
+<td>in KEV (known exploited); or a fix exists and the internet reaches it (HIGH or CRITICAL); or a CRITICAL host package with a fix; or the running kernel has a CRITICAL issue that a reboot into the installed newer kernel fixes</td>
+</tr>
+<tr>
+<td><code>watch</code></td>
+<td>a fix exists but nothing reaches it from the internet; or CRITICAL without a fix yet</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>the rest, and whatever an ignore entry covers</td>
+</tr>
+</tbody>
+</table>
+<p><code>exposed</code> is a fact, not a guess: a host package owns a program that listens on a port the internet reaches, or a container publishes a port on a public address (Docker's published ports bypass ufw). Most findings on a typical server are <code>watch</code> or <code>info</code>: libraries in images whose containers only listen on 127.0.0.1, tools that never listen. That is the point of the levels: only <code>act</code> is worth anyone's time now.</p>
+<p>Ignore entries: <code>/etc/taskdesk/security-ignore</code> (one line <code>&lt;target regex&gt; &lt;package regex&gt;  # why</code>, for an admin) and the bot's own entries (30 days, with a reason). A KEV finding is never ignored.</p>
+<h2 id="updates">Updates</h2>
+<p>Who signs and curates an update decides how long it waits:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Delay</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubuntu's security pocket (<code>noble-security</code>)</td>
+<td>none: unattended-upgrades installs it at once</td>
+<td>Canonical builds and signs it; waiting is the bigger risk</td>
+</tr>
+<tr>
+<td>Everything else unattended-upgrades installs: Ubuntu's <code>-updates</code>, Docker, Tailscale, GitHub CLI, Node, Chrome</td>
+<td>3 days after the version first showed up (1 or 7 in Settings)</td>
+<td>the window in which hijacked releases are usually found and pulled</td>
+</tr>
+<tr>
+<td>What Dreamshift itself installs from npm, PyPI or GitHub (Claude Code, connectors, Trivy)</td>
+<td>pinned in this repository, at least 3 days old (CLAUDE.md, "Supply chain"; Trivy 7 days)</td>
+<td>goes through review here</td>
+</tr>
+<tr>
+<td>Your own projects, containers and images</td>
+<td>never touched</td>
+<td>they are yours: the scan only reports them</td>
+</tr>
+</tbody>
+</table>
+<p>The server installer applies npm's <code>--before</code> cutoff to the pinned pnpm bootstrap. The app, Codex and shared Claude Code use the pnpm lockfile and repository release-age policy.</p>
+<p>How: each hourly run asks apt what a full upgrade would install without Dreamshift's pins, remembers when it first saw each new version (<code>/var/lib/taskdesk-security/first-seen.json</code>) and writes <code>/etc/apt/preferences.d/90-taskdesk-security-delay</code>: one pin per update that must still wait, holding the package at its installed version. The <code>apt-daily-upgrade.service</code> hook recalculates the pins immediately before unattended-upgrades. If that calculation fails, systemd skips the install and retries at the next scheduled run. Nothing new is ever added as a package source. What waits and what may go in: <code>/var/lib/taskdesk-security/updates.json</code>. With Server Security off, the pin file is removed and updates go in as before.</p>
+<p><strong>Reboots</strong> happen only inside the reboot window (Settings, 03:00–05:00 by default), only when no chat works and nobody is logged in (<code>scripts/server/auto-reboot.sh</code>, set up by the first run). None while Server Security is paused.</p>
+<p><strong>Emergency:</strong> a fix for a vulnerability in the CISA KEV list that the internet reaches does not wait (<a href="#the-broker">the broker</a>).</p>
+<h2 id="settings">Settings</h2>
+<p><code>&lt;data&gt;/security/settings.json</code>, written by the app (an admin); the root side checks and clamps every value (<code>scripts/server/securitysettings.mjs</code>) and reads anything odd as the safe default (off):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>off</code>, <code>basic</code> (base layer only), <code>full</code> (with the bot)</td>
+<td><code>off</code></td>
+</tr>
+<tr>
+<td><code>delayDays</code></td>
+<td>1, 3, 7</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>rebootWindow</code></td>
+<td><code>HH:MM-HH:MM</code>, server time, may wrap past midnight</td>
+<td><code>03:00-05:00</code></td>
+</tr>
+<tr>
+<td><code>emergency</code></td>
+<td>act at once on a known exploited vulnerability the internet reaches</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>pausedUntil</code></td>
+<td>ms; no reboots and no actions until then, at most 7 days</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-broker">The broker</h2>
+<p>The only way the Server Security bot, or the app, changes anything. The service leaves one request per file in <code>&lt;data&gt;/security/requests/</code>. <code>taskdesk-security-broker.path</code> then starts <code>scripts/server/broker.mjs</code> as root, which checks each request against a fixed list, the settings and <strong>its own</strong> fresh scan, never against what the request claims. Every request, done or refused, goes into <code>/var/lib/taskdesk-security/actions.jsonl</code> with who asked, the reason and how to undo it.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>The bot may</th>
+<th>The person may</th>
+<th>Root checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upgrade</code> a package</td>
+<td>yes</td>
+<td>yes</td>
+<td>installed, offered by the server's own sources, past the delay; within the delay only in an emergency</td>
+</tr>
+<tr>
+<td><code>rescan</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>restart-service</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>only Dreamshift's own units</td>
+</tr>
+<tr>
+<td><code>ignore</code> a finding (30 days)</td>
+<td>yes</td>
+<td>yes</td>
+<td>in the last scan, a reason, never a KEV finding</td>
+</tr>
+<tr>
+<td><code>reboot</code></td>
+<td>only for a known exploited kernel (in 10 min)</td>
+<td>when a reboot is pending (in 1 min)</td>
+<td>a reboot is pending; else the window does it</td>
+</tr>
+<tr>
+<td><code>close-port</code></td>
+<td>only in an emergency</td>
+<td>yes</td>
+<td>open to the internet; never SSH (22) or the Dreamshift network's ports</td>
+</tr>
+<tr>
+<td><code>stop-container</code></td>
+<td>only in an emergency</td>
+<td>yes</td>
+<td>running; system or rootless Docker</td>
+</tr>
+<tr>
+<td><code>open-port</code>, <code>start-container</code>, <code>unignore</code></td>
+<td>no (except <code>unignore</code>)</td>
+<td>yes</td>
+<td>undo the broker's own steps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Emergency</strong> means: root finds, in a successful scan of the last 3 hours, a finding in the CISA KEV list that the internet reaches, and the action fixes exactly that (an upgrade of that package, the port it listens on, the container of that image). Emergency on/off is a setting (on by default). Off, paused or base layer only: the bot can do nothing but ask for a new scan.</p>
+<p>Never, from anyone through the broker: opening the firewall beyond undoing its own block, anything about SSH (that stays in the hardening's own flow with its lock-out guard), removing software, adding a package source.</p>
+<p>Who asked (<code>by</code>) is set by the service from the caller. On a server with several people the agents run as their own Linux users and cannot write requests themselves. On a single-user server they share the service's user (<a href="security-model.html">security-model.md</a>): the broker applies the agent's policy to every queued request. Actions that need a separate admin identity require an admin with shell access on that server.</p>
+<h2 id="the-bot">The bot</h2>
+<p>With "Dreamshift takes care of it" (mode <code>full</code>) Dreamshift makes one Bot, <strong>Server Security</strong>, owned by the admin who chose it. It runs on a cheap model and is never on a schedule: every few minutes the service compares the last scan with what the bot already saw, and wakes it only when there is something new that matters: a new <code>act</code> finding, a port newly open to the internet, new scan errors, or a scan older than 3 hours (once). Nothing new, no model call. Its instructions are <code>bot.md</code> in its folder; you can change them like any Bot's.</p>
+<p>It works only through the API, as any admin's agent could:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/server-security</code></td>
+<td>the hardening, and <code>guard</code>: settings, the last scan in short (act and watch findings), updates that wait, the last actions, the bot</td>
+</tr>
+<tr>
+<td><code>GET /api/server-security/findings</code></td>
+<td>every finding</td>
+</tr>
+<tr>
+<td><code>POST /api/server-security/action</code> <code>{action, args, reason}</code></td>
+<td>a request for the broker; from an agent it counts as the bot's (its narrower rules)</td>
+</tr>
+<tr>
+<td><code>GET /api/server-security/action/&lt;id&gt;</code></td>
+<td>root's answer: done or refused, why, how to undo</td>
+</tr>
+<tr>
+<td><code>POST /api/server-security/settings</code> <code>{mode, delayDays, rebootWindow, emergency, pauseHours}</code></td>
+<td>the person's own click only; from an agent it puts up Dreamshift's card with the three choices (the setup does this)</td>
+</tr>
+</tbody>
+</table>
+<p><code>open-port</code> and <code>start-container</code> asked by an agent put a card up instead; the person's click sends them as the person's.</p>
+<h2 id="shadow-runs">Shadow runs</h2>
+<p><code>sudo env TASKDESK_TRIVY=/path/to/trivy ./scripts/server/scan.sh --shadow</code> runs the scan and simulates the update plan. It uses the apt indexes already on disk and writes the report and the proposed pins under <code>/var/lib/taskdesk-security-shadow</code>. Its scan cache lives under <code>/var/cache/taskdesk-security-shadow</code>. The command does not apply the proposed pins or reboot settings, install the scanner, queue broker requests or wake the built-in bot. Use a scanner whose version and checksum match <code>scripts/server/trivy.sh</code>.</p>
+<h2 id="what-leaves-the-server">What leaves the server</h2>
+<p>The scanner downloads Trivy's vulnerability database (mirror.gcr.io, once a day), the KEV list (cisa.gov, once a day; when cisa.gov refuses the server, as it does for some hosting networks, CISA's own copy on GitHub, <code>cisagov/kev-data</code>) and the pinned Trivy binary (github.com). It also refreshes the configured apt mirrors during regular scans. Host and container scan results are evaluated locally. If you enable the bot, the selected model provider receives the findings and API results used in its chat. These can include package names and versions, container image names, listener ports and scan errors. See <a href="security-model.html">security-model.md</a>.</p>
+    </article>
+    <p class="doc-meta">Dreamshift v0.6.0, released 2026-12-19. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/server-security.md">docs/server-security.md</a> on GitHub. Plain text: <a href="server-security.md">server-security.md</a>.</p>
+  </div>
+</main>
+  <section class="endcta dk">
+    <div class="wrap">
+      <h2>Start with Dreamshift tonight.</h2>
+      <p>Free and open source. Install it on your own server or computer in about 15 minutes.</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href="../download.html" data-dl-btn>Download</a><a class="btn btn-ghost btn-lg" href="https://github.com/dreamshiftdev/dreamshift">Read the code</a></div>
+    </div>
+  </section>
+<footer class="foot dk">
+  <div class="wrap">
+    <div class="f-row">
+      <nav class="f-links" aria-label="Footer"><a href="../download.html">Downloads</a><a href="../docs/">Docs</a><a href="../faq.html">FAQ</a><a href="../changelog/">Changelog</a><a href="../privacy.html">Privacy</a><a href="../brand.html">Brand</a><a href="../legal.html">Legal notice</a><a href="../careers.html">Careers</a><a href="../team.html">Team</a></nav>
+      <div class="f-right"><nav class="f-social" aria-label="Dreamshift on other platforms"><a href="https://x.com/dreamshiftdev" aria-label="Dreamshift on X" title="X"><svg aria-hidden="true"><use href="../logos.svg#x"/></svg></a><a href="https://bsky.app/profile/dreamshift.dev" aria-label="Dreamshift on Bluesky" title="Bluesky"><svg aria-hidden="true"><use href="../logos.svg#bluesky"/></svg></a><a href="https://www.linkedin.com/company/taskdeskapp" aria-label="Dreamshift on LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="../logos.svg#linkedin"/></svg></a><a href="https://www.youtube.com/@dreamshiftdev" aria-label="Dreamshift on YouTube" title="YouTube"><svg aria-hidden="true"><use href="../logos.svg#youtube"/></svg></a><a href="https://www.instagram.com/dreamshiftdev" aria-label="Dreamshift on Instagram" title="Instagram"><svg aria-hidden="true"><use href="../logos.svg#instagram"/></svg></a><a href="https://www.threads.com/@dreamshiftdev" aria-label="Dreamshift on Threads" title="Threads"><svg aria-hidden="true"><use href="../logos.svg#threads"/></svg></a><a href="https://www.tiktok.com/@taskdeskapp" aria-label="Dreamshift on TikTok" title="TikTok"><svg aria-hidden="true"><use href="../logos.svg#tiktok"/></svg></a><a href="https://discord.gg/2MFMbFEd" aria-label="Dreamshift on Discord" title="Discord"><svg aria-hidden="true"><use href="../logos.svg#discord"/></svg></a></nav><a class="btn btn-sm btn-ghost gh" href="https://github.com/dreamshiftdev/dreamshift"><svg class="lg" aria-hidden="true"><use href="../logos.svg#github"/></svg><span>Star on GitHub</span><span class="stars" data-stars hidden></span></a></div>
+    </div>
+    <div class="f-fine"><span>Open source, MIT. Agents act with your real accounts.</span><span>Dreamshift and its logo are our trademarks: <a href="../brand.html">how to use them</a>. Other logos belong to their owners.</span></div>
+  </div>
+  <div class="wm" aria-hidden="true"><span>Dreamshift</span></div>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

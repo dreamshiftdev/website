@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dreamshiftdev">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Care: self-repair and updates","description":"How Dreamshift keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.","url":"https://dreamshift.dev/docs/care.html","mainEntityOfPage":"https://dreamshift.dev/docs/care.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Care: self-repair and updates","item":"https://dreamshift.dev/docs/care.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Care: self-repair and updates","description":"How Dreamshift keeps itself healthy: failures repaired at once, a nightly care run, updates and optional reports to the project.","url":"https://dreamshift.dev/docs/care.html","mainEntityOfPage":"https://dreamshift.dev/docs/care.html","dateModified":"2026-12-19","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Care: self-repair and updates","item":"https://dreamshift.dev/docs/care.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -45,10 +45,10 @@
   <div class="wrap doc-wrap">
     <p class="doc-crumb"><a href="./">Docs</a> / Care: self-repair and updates</p>
     <article class="doc-body">
-<h1 id="care-taskdesk-keeps-itself-healthy">Care: Taskdesk keeps itself healthy</h1>
+<h1 id="care-dreamshift-keeps-itself-healthy">Care: Dreamshift keeps itself healthy</h1>
 <p>Every install, for every person, looks after itself in the background through one process, managed in one place:
 <strong>Settings › Maintenance</strong> (⌘K "Care"). It finds what fails, repairs it at once, runs a nightly care pass and reports
-problems in Taskdesk itself to the Taskdesk project. Code: <code>server/care.ts</code> (the failure log, pure rules),
+problems in Dreamshift itself to the Dreamshift project. Code: <code>server/care.ts</code> (the failure log, pure rules),
 <code>server/routes/care.ts</code> (the API), <code>startRepairs</code>/<code>careSweep</code> in <code>server/runner.ts</code>, <code>server/retro.ts</code> (the nightly
 job), <code>careRepairPrompt</code>/<code>careNightlyNote</code> in <code>server/prompts.ts</code>, <code>web/care.ts</code> + the section in <code>web/App.tsx</code>.
 Tests <code>server/care.test.ts</code>, <code>server/schedgate.test.ts</code>, <code>server/retro.test.ts</code>, <code>web/care.test.ts</code>.</p>
@@ -73,7 +73,7 @@ Tests <code>server/care.test.ts</code>, <code>server/schedgate.test.ts</code>, <
 </tr>
 <tr>
 <td><code>paused</code></td>
-<td>Taskdesk paused a job after 3 failed runs in a row</td>
+<td>Dreamshift paused a job after 3 failed runs in a row</td>
 </tr>
 <tr>
 <td><code>stuck</code></td>
@@ -85,31 +85,31 @@ Tests <code>server/care.test.ts</code>, <code>server/schedgate.test.ts</code>, <
 </tr>
 </tbody>
 </table>
-<p>A later run of the same job that ends well marks its open failures fixed. Incognito tasks are never logged.</p>
+<p>A later run of the same job that ends well marks its open failures fixed. Incognito chats are never logged.</p>
 <h2 id="2-repair-at-once">2. Repair at once</h2>
-<p>At the <strong>first</strong> failure of a scheduled job (any kind but <code>stuck</code>, and a turn error only in a scheduled run), Taskdesk
-starts a repair turn in that task, without a card (<code>startRepairs</code>, every 30 s from the timer): the failure, the job's
-cron, gate and prompt, and the instruction to find the cause, fix it within the task's (or Bot's) level on this machine
-(its folder, scripts, gate and schedule, the person's own installed Taskdesk; never other people's things, production,
-money or messages to others; never a looser limit), run it again, resume a paused job, tell Taskdesk what it found
+<p>At the <strong>first</strong> failure of a scheduled job (any kind but <code>stuck</code>, and a turn error only in a scheduled run), Dreamshift
+starts a repair turn in that chat, without a card (<code>startRepairs</code>, every 30 s from the timer): the failure, the job's
+cron, gate and prompt, and the instruction to find the cause, fix it within the chat's (or Bot's) level on this machine
+(its folder, scripts, gate and schedule, the person's own installed Dreamshift; never other people's things, production,
+money or messages to others; never a looser limit), run it again, resume a paused job, tell Dreamshift what it found
 (<code>POST /api/care/failures/&lt;id&gt;</code>) and ask the person only when only they can fix it. It ends like a scheduled run: a
-<code>Quiet: repaired …</code> end keeps the task in Workflows.</p>
+<code>Quiet: repaired …</code> end keeps the chat in Scheduled.</p>
 <ul>
 <li>At most one repair per job per day, and at most 3 per person per day (<code>REPAIRS_PER_DAY</code>; <code>repairs</code> in the log).
   More failures than that wait for the nightly run, which handles them all in one turn.</li>
-<li>It waits while the task works, waits for a gate, is limited, put away with a reminder or waits for room; after 2 hours
+<li>It waits while the chat works, waits for a gate, is limited, put away with a reminder or waits for room; after 2 hours
   without a free moment it is dropped and the nightly run picks it up.</li>
 <li>Usage limits and a Bot's budget apply as for every turn.</li>
 <li>Setting <strong>Repair failures at once</strong> (<code>careRepair</code>, each person's own, on by default); <code>TASKDESK_CARE_REPAIR=off</code>
   turns it off for everyone.</li>
 </ul>
 <h2 id="3-nightly-care">3. Nightly care</h2>
-<p>The nightly retro became the nightly care run: one "Nightly care" task per person with one job at 03:30
-(<code>server/retro.ts</code>; on servers and on computers alike, except a computer's private side while it is linked to a server).
-Its runs follow <code>kit/retro/NIGHTLY.md</code> as before, and Taskdesk adds the care steps to the prompt when the run starts
+<p>The nightly retro became the nightly care run: one "Nightly care" chat per person with one job at 03:30
+(<code>server/retro.ts</code>; on servers and on computers alike, except a computer linked to a server, whose server runs it).
+Its runs follow <code>kit/retro/NIGHTLY.md</code> as before, and Dreamshift adds the care steps to the prompt when the run starts
 (<code>careNightlyNote</code>):</p>
-<p>Cost: it runs on Sonnet on Claude (<code>NIGHTLY_MODEL</code>; a task Taskdesk had put on Opus moves once, <code>sonnetFix</code>; a model
-the person picks stays). A quiet night costs no model call: before the run Taskdesk checks in code (<code>nightSignals</code>,
+<p>Cost: it runs on Sonnet on Claude (<code>NIGHTLY_MODEL</code>; a chat Dreamshift had put on Opus moves once, <code>sonnetFix</code>; a model
+the person picks stays). A quiet night costs no model call: before the run Dreamshift checks in code (<code>nightSignals</code>,
 <code>nightWork</code> in <code>server/retro.ts</code>, <code>quietNight</code> in <code>runner.ts</code>) whether there is anything since the last run:
 interruptions, the person's messages (for the memory step), open failures, a failed or clearly late update. With none,
 the run is skipped and counted like a gate's no; it still runs once a week (<code>NIGHTLY_MAX_GAP</code>).
@@ -120,42 +120,42 @@ the run is skipped and counted like a gate's no; it still runs once a week (<cod
   update path (<code>server/serverupdate.ts</code>, <code>scripts/update-server.sh</code>). Automatic updates that are off are never switched
   on by the agent; the morning card offers it. Computer: <code>GET /api/version</code> and <code>~/.taskdesk/update.log</code> →
   <code>scripts/update-mac.sh --now</code> (a checkout developed live with <code>TASKDESK_INSTALL_HERE</code> is left alone). The kit updates
-  with Taskdesk (<code>kit/lib/update.mjs</code>).</li>
+  with Dreamshift (<code>kit/lib/update.mjs</code>).</li>
 <li><strong>B. Failures.</strong> Every open failure of the log is checked again, repaired when still broken, paused jobs are resumed and
   run once, and each row gets its <code>cause</code> (<code>taskdesk</code>, <code>own</code>, <code>outside</code>, <code>unknown</code>).</li>
 <li><strong>C. Upstream reports</strong> (below).</li>
 <li><strong>D.</strong> <code>POST /api/care/nightly {summary}</code>: Settings › Maintenance shows what the last run did.</li>
 </ul>
-<p>Everything that needs the person goes on the same one morning card as the retro. Existing tasks move over without a
-duplicate: a task Taskdesk named "Nightly retro" is renamed "Nightly care", and any job whose prompt runs
+<p>Everything that needs the person goes on the same one morning card as the retro. Existing chats move over without a
+duplicate: a chat Dreamshift named "Nightly retro" is renamed "Nightly care", and any job whose prompt runs
 <code>kit/retro/NIGHTLY.md</code> (also one scheduled by hand) gets the care steps, unless it runs the retro for another person
 (<code>person id "…"</code> of someone else: care is always the job owner's own, <code>careForJob</code>).</p>
-<p>Setting <strong>Nightly care</strong>: off pauses the person's own nightly job(s) (the task and its other jobs stay), on resumes them,
-or makes the task again. Ending the workflow still turns it off for good (<code>retro.json</code> <code>off</code>), and <code>TASKDESK_RETRO=off</code>
+<p>Setting <strong>Nightly care</strong>: off pauses the person's own nightly job(s) (the chat and its other jobs stay), on resumes them,
+or makes the chat again. Ending its schedule still turns it off for good (<code>retro.json</code> <code>off</code>), and <code>TASKDESK_RETRO=off</code>
 for everyone.</p>
 <h2 id="4-report-upstream">4. Report upstream</h2>
-<p>When the cause of a failure is in Taskdesk itself (its code, prompts, kit or an update; not the person's own job or
-script, not a service outside), the nightly run reports it to the Taskdesk project, <strong>on by default</strong>, without a click.
-This is the one exception to "nothing leaves without a click" (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a>); the manual flows stay as they are.</p>
-<p><strong>In short</strong> (the summaries in <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/bug-reports.md">bug-reports.md</a> and <a href="security-model.html">security-model.md</a> point here):</p>
+<p>When the cause of a failure is in Dreamshift itself (its code, prompts, kit or an update; not the person's own job or
+script, not a service outside), the nightly run reports it to the Dreamshift project, <strong>on by default</strong>, without a click.
+This is the one exception to "nothing leaves without a click" (<a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/bug-reports.md">bug-reports.md</a>); the manual flows stay as they are.</p>
+<p><strong>In short</strong> (the summaries in <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/bug-reports.md">bug-reports.md</a> and <a href="security-model.html">security-model.md</a> point here):</p>
 <ul>
 <li><strong>Default:</strong> on (<code>issue</code>) for every person, on servers and computers alike.</li>
-<li><strong>What goes without a click:</strong> only the nightly care run's reports of failures whose cause is in Taskdesk itself. The
+<li><strong>What goes without a click:</strong> only the nightly care run's reports of failures whose cause is in Dreamshift itself. The
   immediate repair turns report nothing (they only mark the cause for the nightly run). Report a bug (⇧Q), the offer
   cards and an agent's draft card still wait for the person's click.</li>
 <li><strong>Public or private:</strong> with the person's own GitHub login, a <strong>public</strong> issue in <code>dreamshiftdev/dreamshift</code> (or a comment
   on the same one) under that login. Without a GitHub login,
-  <strong>privately</strong> to the Taskdesk team's report endpoint (<code>TASKDESK_REPORT_URL</code>); with <code>TASKDESK_REPORT_URL=off</code> nothing
+  <strong>privately</strong> to the Dreamshift team's report endpoint (<code>TASKDESK_REPORT_URL</code>); with <code>TASKDESK_REPORT_URL=off</code> nothing
   goes that way and the failure stays unreported.</li>
-<li><strong>Who changes it:</strong> the person, or their own sessions (their agents, through <code>POST /api/care/settings</code>, like
+<li><strong>Who changes it:</strong> the person, or their own chats (their agents, through <code>POST /api/care/settings</code>, like
   <code>/api/settings</code> and <code>/api/memory</code>); never another person of a shared server (403).</li>
-<li><strong>Switch it off:</strong> Settings › Maintenance › Send problems to the Taskdesk team › Off (web, desktop app, phone app). Then nothing
+<li><strong>Switch it off:</strong> Settings › Maintenance › Send problems to the Dreamshift team › Off (web, desktop app, phone app). Then nothing
   leaves by itself, neither the issue nor the private report (<code>POST /api/care/failures/&lt;id&gt;/send</code> answers 403).
   Settings › Maintenance › Nightly check-up off pauses the whole nightly run, its reports too. For a whole install:
   <code>TASKDESK_RETRO=off</code> (no nightly care for anyone, so no reports); <code>TASKDESK_REPORT_URL=off</code> stops only the private
   way (manual reports too), not issues posted with a person's own GitHub login.</li>
 </ul>
-<p>Setting <strong>Report problems in Taskdesk</strong> (<code>careReports</code>, each person's own):</p>
+<p>Setting <strong>Report problems in Dreamshift</strong> (<code>careReports</code>, each person's own):</p>
 <table>
 <thead>
 <tr>
@@ -176,28 +176,30 @@ This is the one exception to "nothing leaves without a click" (<a href="https://
 </table>
 <p>Existing <code>issue+pr</code> settings are treated as <code>issue</code>.</p>
 <p><strong>What is sent:</strong> the masked bug report of the failure (<code>GET /api/care/failures/&lt;id&gt;/report</code>, schema
-<code>taskdesk.bug-report/1</code>): versions (Taskdesk, Claude Code, Node, OS), the error and the summary of the failure, the
-task's technical steps (tool names, failed steps, errors; never what the person or the agent wrote), no screenshot. The
+<code>taskdesk.bug-report/1</code>): versions (Dreamshift, Claude Code, Node, OS), the error and the summary of the failure, the
+chat's technical steps (tool names, failed steps, errors; never what the person or the agent wrote), no screenshot. The
 agent writes the issue from it and leaves out what does not help. <strong>Masked</strong> before anything leaves: keys and tokens,
 <code>key=value</code> secrets, email addresses, phone numbers, IP addresses, home folders, the people's names, logins and Linux
 users, this machine's host and tailnet names (<code>mask</code> in <code>server/bugreport.ts</code>). <strong>Switch it off:</strong> Settings › Maintenance ›
-Report problems in Taskdesk › Off.</p>
+Report problems in Dreamshift › Off.</p>
 <h2 id="on-the-phone">On the phone</h2>
 <p>The iPhone and Android apps have the same page, Settings › Maintenance (<code>ios/Taskdesk/CareView.swift</code>, Android
 <code>ui/CarePage.kt</code>): the update line (a tap opens the Server page with Update now), Repair failures at once, Nightly care,
-Report problems in Taskdesk, the last nightly run (a tap opens its task), Bug reports and the failures of the last 7 days
-(a tap opens the task, a long press the upstream report). Their words come from the same rules as the web's
+Report problems in Dreamshift, the last nightly run (a tap opens its chat), Bug reports and the failures of the last 7 days
+(a tap opens the chat, a long press the upstream report). Their words come from the same rules as the web's
 (<code>web/care.ts</code>), checked by the shared cases in <code>web/care.cases.json</code>.</p>
 <p>Like the web, Update settings also has:</p>
 <ul>
-<li><strong>Versions:</strong> the Taskdesk version and update channel of each of the person's devices heard from in 30 days
+<li><strong>Versions:</strong> the Dreamshift version and update channel of each of the person's devices heard from in 30 days
   (<code>GET /api/devices</code>, the rows of <code>deviceRows</code> in <code>web/devices.ts</code>; cases <code>devices</code>).</li>
-<li><strong>Your computers</strong> (on a server): the update channel of Taskdesk on each paired computer, picked here and switched by
-  the computer itself (<code>POST /api/mac/update-channel {channel, mac?}</code>, below). Offline or too old a computer says so.</li>
+<li><strong>Your computers</strong> (on a server): the update channel of Dreamshift on each paired computer, picked here and switched by
+  the computer itself (<code>POST /api/mac/update-channel {channel, mac?}</code>, below). Offline or too old a computer says so.
+  Each also has <strong>Update now</strong> (below), with the computer's own steps under it; off while it runs, when the computer
+  says it is up to date, and offline.</li>
 <li><strong>Update progress:</strong> Update now shows the update's steps, a progress bar, what happens now and the time, read every
   2 s from <code>GET /api/server-update</code> (<code>updateView</code> and <code>serverFeed</code> of <code>web/updateprogress.ts</code>; cases <code>progress</code> and
   <code>feed</code>). A failure stays with Try again; an end goes after 2 s.</li>
-<li><strong>Bug reports › Sending reports:</strong> "Off on your Taskdesk" when <code>TASKDESK_REPORT_URL=off</code> (also on the web).</li>
+<li><strong>Bug reports › Sending reports:</strong> "Off on your Dreamshift" when <code>TASKDESK_REPORT_URL=off</code> (also on the web).</li>
 </ul>
 <h2 id="a-computers-own-update-channel">A computer's own update channel</h2>
 <p>A paired computer (a Mac's service, the desktop app on Windows and Linux) says its channel and the cap <code>update-channel</code>
@@ -206,6 +208,26 @@ in its hello and stats. <code>POST /api/mac/update-channel {channel: stable|beta
 itself (<code>channelHere</code> in <code>server/macagent.ts</code>, <code>channelAnswer</code> in <code>electron/computeragent.cjs</code>) and follows it from its
 next update. It is no job, so the computer guard asks nothing. 409 when the computer is offline or too old; a computer
 that runs a checkout by hand (no channel file) refuses. The phone listener allows it and <code>GET /api/devices</code>.</p>
+<h2 id="update-now-on-a-paired-computer">Update now on a paired computer</h2>
+<p>Web, iPhone and Android, Settings › Maintenance › Your computers (on a server): <code>POST /api/mac/update {mac?}</code> (the
+person's own click only, 403 for agents; the phone listener allows it) sends the named action <code>taskdesk.update</code>
+(<code>server/macactions.ts</code>, no argument, no shell) over the computer channel (<code>updateComputerNow</code> in
+<code>server/macchannel.ts</code>, rules in <code>server/computerupdate.ts</code>). The computer updates its own install the way its own
+Update Now does:</p>
+<ul>
+<li>a Mac that runs <code>~/.taskdesk/app</code>: <code>scripts/update-mac.sh --now</code> (<code>updateHere</code> in <code>server/macagent.ts</code>);</li>
+<li>the Mac app that carries the service: the service leaves <code>~/.taskdesk/update-request.json</code>, the app takes it within
+  2 s and runs its updater (<code>watchUpdateRequests</code> in <code>electron/main.cjs</code>); a closed app says so;</li>
+<li>the desktop app on Windows and the Linux AppImage: its updater (<code>remoteUpdate</code> in <code>electron/main.cjs</code>, through
+  <code>electron/computeragent.cjs</code>); a Linux .deb or .rpm answers <code>package</code>: the system's package manager updates it;</li>
+<li>a checkout run by hand has no cap <code>update-now</code> and refuses.</li>
+</ul>
+<p>The answer is <code>{state: started|latest|package}</code>. The steps come back as <code>info.update</code> of <code>GET /api/mac</code> (a Mac's
+service reads <code>~/.taskdesk/update-progress.json</code>, which update-mac.sh and the Mac app write; the desktop app sends its
+updater's steps; <code>update-progress</code> on the channel), shown with <code>updateView</code>; <code>info.available</code> says whether a newer
+version is out (false: the button reads Up to date). With the computer guard on, it needs an approval like a command
+(scope <code>shell</code>, request of task <code>update</code>); the Windows and Linux desktop app asks nothing locally, since no command of
+the server runs there, only its own updater with the newest signed release of its channel.</p>
 <h2 id="api-serverroutescarets-the-phone-listener-allows-the-status-and-the-settings">API (<code>server/routes/care.ts</code>; the phone listener allows the status and the settings)</h2>
 <table>
 <thead>
@@ -221,7 +243,7 @@ that runs a checkout by hand (no channel file) refuses. The phone listener allow
 </tr>
 <tr>
 <td><code>POST /api/care/settings</code></td>
-<td><code>{repair?: boolean, reports?: 'issue'|'off', nightly?: boolean}</code> → the status (the person or their own sessions)</td>
+<td><code>{repair?: boolean, reports?: 'issue'|'off', nightly?: boolean}</code> → the status (the person or their own chats)</td>
 </tr>
 <tr>
 <td><code>POST /api/care/failures/&lt;id&gt;</code></td>
@@ -242,7 +264,7 @@ that runs a checkout by hand (no channel file) refuses. The phone listener allow
 </tbody>
 </table>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/care.md">docs/care.md</a> on GitHub. Plain text: <a href="care.md">care.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.6.0, released 2026-12-19. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/care.md">docs/care.md</a> on GitHub. Plain text: <a href="care.md">care.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">

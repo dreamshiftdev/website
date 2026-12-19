@@ -47,7 +47,7 @@ PAGES = [
 
 # Docs that are for maintainers and advanced setups, not for a new user: the hub lists them in their own group.
 # The hub's order: first steps first. Pages not named here follow in the order of docs-published.txt.
-ORDER = ['overview', 'self-host', 'mesh', 'iphone', 'android', 'security-model', 'passwords', 'logins', 'secrets',
+ORDER = ['overview', 'self-host', 'mesh', 'iphone', 'android', 'security-model', 'server-security', 'passwords', 'logins', 'secrets',
          'inbox', 'messengers', 'whatsapp', 'memory', 'todos', 'care', 'github-app', 'support', 'contributing', 'connectors']
 ADVANCED = {'contributing', 'connectors'}
 

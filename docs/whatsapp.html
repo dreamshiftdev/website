@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dreamshiftdev">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"WhatsApp","description":"Talk to your Dreamshift agent from WhatsApp: write or send a voice note, and it answers there.","url":"https://dreamshift.dev/docs/whatsapp.html","mainEntityOfPage":"https://dreamshift.dev/docs/whatsapp.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"WhatsApp","item":"https://dreamshift.dev/docs/whatsapp.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"WhatsApp","description":"Talk to your Dreamshift agent from WhatsApp: write or send a voice note, and it answers there.","url":"https://dreamshift.dev/docs/whatsapp.html","mainEntityOfPage":"https://dreamshift.dev/docs/whatsapp.html","dateModified":"2026-12-19","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"WhatsApp","item":"https://dreamshift.dev/docs/whatsapp.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -46,36 +46,37 @@
     <p class="doc-crumb"><a href="./">Docs</a> / WhatsApp</p>
     <article class="doc-body">
 <h1 id="whatsapp">WhatsApp</h1>
-<p>Talk to your Taskdesk agent from WhatsApp, like to an assistant in a chat. You write (or send a voice note) to a WhatsApp number, and your agent answers there. It has the same access as your other Taskdesk tasks: the same connectors, the browser, schedules and files.</p>
+<p>Talk to your Dreamshift agent from WhatsApp, like to an assistant in a chat. You write (or send a voice note) to a WhatsApp number, and your agent answers there. It has the same access as your other Dreamshift chats: the same connectors, the browser, schedules and files.</p>
 <h2 id="what-you-need">What you need</h2>
 <ul>
-<li>A second WhatsApp account with a number of its own for Taskdesk. Never link your own WhatsApp: a WhatsApp account cannot chat with itself, and you write to the assistant from your own one. The easiest way: install <strong>WhatsApp Business</strong> as a second app on your phone and register it with a second number (a second SIM, an eSIM or a prepaid number).</li>
+<li>A second WhatsApp account with a number of its own for Dreamshift. Never link your own WhatsApp: a WhatsApp account cannot chat with itself, and you write to the assistant from your own one. The easiest way: install <strong>WhatsApp Business</strong> as a second app on your phone and register it with a second number (a second SIM, an eSIM or a prepaid number).</li>
 <li>A phone with that second WhatsApp, for the link step only.</li>
-<li><code>ffmpeg</code> on the machine that runs Taskdesk, for voice notes.</li>
+<li><code>ffmpeg</code> on the machine that runs Dreamshift, for voice notes.</li>
 </ul>
 <h2 id="link-a-number">Link a number</h2>
 <ol>
-<li>Open Taskdesk › Settings › Chat apps › WhatsApp (key <code>⇧H</code>, or ⌘K › "Add WhatsApp").</li>
+<li>Open Dreamshift › Settings › Messenger apps › WhatsApp (key <code>⇧H</code>, or ⌘K › "Add WhatsApp").</li>
 <li><strong>Step 1:</strong> type your own WhatsApp number with its country code (e.g. <code>+1 555 0100</code>). It goes on <strong>Who may write to the assistant</strong> and is never linked.</li>
 <li><strong>Step 2:</strong> set up the second WhatsApp (WhatsApp Business with a second number) and tick that you did.</li>
 <li><strong>Step 3:</strong> choose <strong>QR code</strong> (or <strong>Code by phone number</strong> when you cannot scan this screen). In the second WhatsApp: Settings › Linked devices › Link a device. Scan the QR code, or tap "Link with phone number instead" and type the 8-character code.</li>
 <li>The page turns to <strong>Linked</strong>, and the WhatsApp row in Settings shows the same state.</li>
 </ol>
-<p>Taskdesk refuses your own number as the linked one: a pairing code for it is not made, and a QR code scanned with your own WhatsApp is logged out again at once, with a note what to do instead.</p>
-<p>Now write to the Taskdesk number from your own WhatsApp.</p>
+<p>Dreamshift refuses your own number as the linked one: a pairing code for it is not made, and a QR code scanned with your own WhatsApp is logged out again at once, with a note what to do instead.</p>
+<p>Now write to the Dreamshift number from your own WhatsApp.</p>
 <h2 id="in-the-chat">In the chat</h2>
 <ul>
 <li>Write or speak as in any chat. Voice notes are transcribed; photos and files reach the agent.</li>
 <li>Questions come with numbered choices: answer <code>2</code>, or <code>1, 3</code>, or in words.</li>
 <li><code>/new</code> starts a fresh chat, <code>/stop</code> stops the agent, <code>/help</code> lists the commands.</li>
-<li>The agent can set up routines with you (a morning briefing, reminders before appointments). They are ordinary Taskdesk schedules of the chat task; you can end them there.</li>
-<li>The chat task does not show in the task lists or in Needs you. In the app it is the Personal Assistant under Bots (the sidebar's Bots list and All Bots); a click opens its chat, and what you type there goes to WhatsApp too.</li>
+<li>Messages you send while Dreamshift is off, asleep or offline reach the agent once it is back, in the order you sent them. Messages more than 24 hours old do not run, and one line in the chat says so. Commands and numbers follow the same rule.</li>
+<li>The agent can set up routines with you (a morning briefing, reminders before appointments). They are ordinary Dreamshift schedules of that chat; you can end them there.</li>
+<li>That chat does not show in the chat lists or in Needs you. In the app it is the Personal Assistant under Bots (the sidebar's Bots list and All Bots); a click opens its chat, and what you type there goes to WhatsApp too.</li>
 </ul>
 <h2 id="who-can-reach-your-agent">Who can reach your agent</h2>
 <p>Only the numbers on your allowlist. Every other sender, every group, status and channel is ignored without an answer. Only you change the allowlist, in the app (Settings › WhatsApp); an agent can only suggest a number to you on a card. On a shared server another person can share your number: you make a one-time code in Settings › WhatsApp › Share this number (<code>POST /api/whatsapp/invite {person}</code>, valid 24 h; only you, never an agent) that they send from their WhatsApp; from then on their messages go to their own agent, never to yours.</p>
 <h2 id="where-the-data-is">Where the data is</h2>
 <ul>
-<li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/config.json</code>: the allowlist, the chat task, settings.</li>
+<li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/config.json</code>: the allowlist, the chat, settings.</li>
 <li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/auth/</code>: the linked-device keys (folder mode 0700). Whoever has these can read the number's chats.</li>
 <li><code>&lt;data&gt;/whatsapp/&lt;person&gt;/chat/YYYY-MM.jsonl</code>: every message in and out, so the agent can look up older messages.</li>
 <li>The chat's own folder in your home (default <code>~/.claude/wa</code>): the agent's notes for the chat (<code>threads.md</code>, reminder lists). To use another folder, set <code>"notes": "assistant/wa"</code> (relative to your home, or <code>~/…</code>) in <code>config.json</code>. A path outside your home is ignored.</li>
@@ -83,13 +84,13 @@
 <p><code>&lt;data&gt;</code> is <code>~/.taskdesk</code> on a Mac, or the server's <code>TASKDESK_DATA</code>.</p>
 <h2 id="risks">Risks</h2>
 <ul>
-<li>Taskdesk links through the WhatsApp Web protocol with an open-source library (<a href="https://github.com/WhiskeySockets/Baileys">Baileys</a>). This is not WhatsApp's official Business API, and WhatsApp's terms do not allow automated clients. WhatsApp may limit or ban a number that acts like a bot. Use a number you can lose.</li>
-<li>The linked device can read every chat of that number. Taskdesk passes on only the allowlisted 1:1 chats, but the keys on disk give full access: keep the data folder private.</li>
+<li>Dreamshift links through the WhatsApp Web protocol with an open-source library (<a href="https://github.com/WhiskeySockets/Baileys">Baileys</a>). This is not WhatsApp's official Business API, and WhatsApp's terms do not allow automated clients. WhatsApp may limit or ban a number that acts like a bot. Use a number you can lose.</li>
+<li>The linked device can read every chat of that number. Dreamshift passes on only the allowlisted 1:1 chats, but the keys on disk give full access: keep the data folder private.</li>
 <li>Your agent acts with your access. Anyone who can write from an allowlisted number (for example with your unlocked phone) can ask your agent to do things.</li>
 </ul>
 <h2 id="unlink-or-turn-it-off">Unlink or turn it off</h2>
 <ul>
-<li>Unlink: Settings › WhatsApp › Unlink. Or on the phone: WhatsApp › Settings › Linked devices › Taskdesk › Log out. Taskdesk then forgets the keys.</li>
+<li>Unlink: Settings › WhatsApp › Unlink. Or on the phone: WhatsApp › Settings › Linked devices › Dreamshift › Log out. Dreamshift then forgets the keys.</li>
 <li>Turn it off for everyone on a server: start the service with <code>TASKDESK_WHATSAPP=off</code>. The app then hides WhatsApp, and no link connects.</li>
 </ul>
 <h2 id="api">API</h2>
@@ -99,7 +100,7 @@
 <li><code>POST /api/whatsapp/link {phone?}</code>, <code>/unlink</code>, <code>/allow {numbers}</code>, <code>/new</code>, <code>/send {text}</code>, <code>/react {emoji, to?}</code>, <code>/invite {person}</code>: see <code>server/routes/whatsapp.ts</code>.</li>
 </ul>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/whatsapp.md">docs/whatsapp.md</a> on GitHub. Plain text: <a href="whatsapp.md">whatsapp.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.6.0, released 2026-12-19. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/whatsapp.md">docs/whatsapp.md</a> on GitHub. Plain text: <a href="whatsapp.md">whatsapp.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">

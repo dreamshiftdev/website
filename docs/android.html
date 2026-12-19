@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@dreamshiftdev">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Android app","description":"How the native Android app pairs over the Dreamshift network, gets push through FCM or the push relay, and how to build it yourself.","url":"https://dreamshift.dev/docs/android.html","mainEntityOfPage":"https://dreamshift.dev/docs/android.html","dateModified":"2026-12-15","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Android app","item":"https://dreamshift.dev/docs/android.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Android app","description":"How the native Android app pairs over the Dreamshift network, gets push through FCM or the push relay, and how to build it yourself.","url":"https://dreamshift.dev/docs/android.html","mainEntityOfPage":"https://dreamshift.dev/docs/android.html","dateModified":"2026-12-19","inLanguage":"en","image":"https://dreamshift.dev/film/poster.jpg","author":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/"},"publisher":{"@type":"Organization","name":"Dreamshift","url":"https://dreamshift.dev/","logo":"https://dreamshift.dev/icon.png"},"about":{"@type":"SoftwareApplication","name":"Dreamshift","url":"https://dreamshift.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dreamshift","item":"https://dreamshift.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dreamshift.dev/docs/"},{"@type":"ListItem","position":3,"name":"Android app","item":"https://dreamshift.dev/docs/android.html"}]}]}</script>
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icon.png" type="image/png">
@@ -46,16 +46,16 @@
     <p class="doc-crumb"><a href="./">Docs</a> / Android app</p>
     <article class="doc-body">
 <h1 id="the-android-app">The Android app</h1>
-<p>Fully supported: every feature of the iPhone app. Google Play (<code>dev.taskdesk.mobile</code>) is coming soon; until then testers get it through our internal test on Google Play (ask us in an <a href="https://github.com/dreamshiftdev/dreamshift/issues">issue</a>), or build it yourself (below). Install and pair: SETUP.md,
+<p>Fully supported: every feature of the iPhone app. Google Play (<code>dev.dreamshift.mobile</code>) is coming soon; until then testers get it through our internal test on Google Play (ask us in an <a href="https://github.com/dreamshiftdev/dreamshift/issues">issue</a>), or build it yourself (below). Install and pair: SETUP.md,
 "6b1. Android app". This page is for people who build, pair or host it.</p>
 <p>Maintainers: the plan it was built by, the decisions, the security review and how it is released (signing, Google Play)
-are in <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/maintainers/android.md">maintainers/android.md</a>.</p>
+are in <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/maintainers/android.md">maintainers/android.md</a>.</p>
 <p>A native Android app (Kotlin + Jetpack Compose) with the features and design of the iPhone app (<code>ios/</code>). It talks to
-the same phone listener (<code>server/mobile.ts</code>: Tailscale only, bearer token, the same allowlist) and gets push through
+the same phone listener of a Dreamshift server (<code>server/mobile.ts</code>: 127.0.0.1 behind the server's Dreamshift network node, bearer token, the same allowlist) and gets push through
 Firebase Cloud Messaging (FCM) next to APNs in <code>server/push.ts</code>. Nothing new on the server's API: whatever the iPhone
 may call, Android may call, and nothing more.</p>
 <p>The app lives in <code>android/</code> (Gradle, its own build; no Node in it). Shared rules stay where they are and are tested on
-every platform: <code>web/view.cases.json</code> (which list a task is in) runs in <code>android/app/src/test</code> too, like
+every platform: <code>web/view.cases.json</code> (which list a chat is in) runs in <code>android/app/src/test</code> too, like
 <code>ios/TaskdeskTests/ViewTests.swift</code>.</p>
 <h2 id="server-fcm-next-to-apns">Server: FCM next to APNs</h2>
 <ul>
@@ -70,20 +70,19 @@ every platform: <code>web/view.cases.json</code> (which list a task is in) runs 
 <li><code>pushConfigured()</code> is true with either key; the setup item is "Phone app" for both phones.</li>
 </ul>
 <h2 id="build-and-try-it">Build and try it</h2>
-<pre><code class="language-bash">./scripts/mesh-android.sh                      # the Taskdesk network's .aar (Go of mesh/go.mod; installs the pinned NDK)
+<pre><code class="language-bash">./scripts/mesh-android.sh                      # the Dreamshift network's .aar (Go of mesh/go.mod; installs the pinned NDK)
 cd android
 ./gradlew assembleDebug testDebugUnitTest      # needs JDK 17 and the Android SDK (ANDROID_HOME or local.properties)
 adb install app/build/outputs/apk/debug/app-debug.apk
 </code></pre>
-<p>Or take the <code>taskdesk-android-debug</code> artifact of the "Android" workflow run of a pull request. On the computer press
-⇧I in Taskdesk and scan the QR code on the app's pairing screen (Tailscale on the phone; on a server with the
-Taskdesk network ⇧I shows the phone invite link instead, below). With
+<p>Or take the <code>taskdesk-android-debug</code> artifact of the "Android" workflow run of a pull request. Press
+⇧I in your server's Dreamshift and scan the phone code on the app's pairing screen (below; the phone app needs a server). With
 push: set the four <code>taskdesk.fcm.*</code> values (android/gradle.properties says where) and the server's
 <code>TASKDESK_SECRET_FCM_KEY</code>.</p>
-<h2 id="the-taskdesk-network-no-tailscale-on-the-phone">The Taskdesk network (no Tailscale on the phone)</h2>
-<p>A server that runs its own network (docs/mesh.md) pairs the phone with the code of Settings › Environments › Taskdesk network › Add a
+<h2 id="the-dreamshift-network">The Dreamshift network</h2>
+<p>The server's own network (docs/mesh.md) is the phone's only way in: it pairs the phone with the code of Settings › Environments › Add › Add
 phone: <code>taskdesk://join?control=…&amp;target=&lt;name&gt;:5272&amp;key=…&amp;token=…</code>, scanned or pasted on the pairing screen (or opened
-as a link). The app then needs neither the Tailscale app nor a VPN. When the camera cannot scan, "Type the code
+as a link). The app needs no other app and no VPN. When the camera cannot scan, "Type the code
 instead" takes the server's address and the short code shown under the QR code (docs/phone-setup.md, "Type the code").</p>
 <ul>
 <li>The node is the Go package <code>mesh/mobile</code>, built by <code>scripts/mesh-android.sh</code> with gomobile (pinned in
@@ -94,21 +93,21 @@ instead" takes the server's address and the short code shown under the QR code (
   and the build tag <code>ts_omit_logtail</code> (tsnet's log uploader wants a log folder Android does not have and panics;
   <code>meshclient</code> switches uploads to Tailscale's log service off on every platform anyway).</li>
 <li><code>Pairing.parseJoin</code> takes the code (https control URL only, a plain host name and port as the target, the token
-  as for <code>taskdesk://pair</code>). The control URL and target go into the preferences, the token into the Keystore file as
-  before; the join key is used for the first start only and never stored. Pairing counts only once the node is up
+  kept as before). An old Tailscale link <code>taskdesk://pair?…</code> no longer pairs and shows <code>Pairing.OLD_CODE</code>. The control URL
+  and target go into the preferences, the token into the Keystore file as before; the join key is used for the first start only and never stored. Pairing counts only once the node is up
   and <code>/api/me</code> answers; a code that failed is not tried again by the scanner (codes work once, for 30 minutes).</li>
 <li><code>MeshNode.kt</code>: one state folder per server (hash of the control URL) in the no-backup files; the node starts when
-  the app comes to the front and stops in the background (<code>ProcessLifecycleOwner</code> in <code>TaskdeskApp</code>), once the requests
+  the app comes to the front and stops in the background (<code>ProcessLifecycleOwner</code> in <code>DreamshiftApp</code>), once the requests
   on their way are done (<code>began</code>/<code>ended</code>). Every request that waits for it waits for one shared start (<code>ensure</code>). A
   call from the background (a notification's action, the push token) starts it and it stops again after 30 s without
   a call. Requests wait, go out again and carry an Idempotency-Key by the rule of docs/mesh.md "Requests and the
   connection" (<code>api/ConnectionRules.kt</code>, <code>SendKeys</code>, <code>Api.sendRaw</code>).
   Disconnect (or connecting to another server) stops it and deletes its keys; the device stays listed under Settings ›
-  Places › Taskdesk network until the person removes it there (on the web or in the phone apps).</li>
+  Environments until the person removes it there (on the web or in the phone apps).</li>
 <li><code>Api</code> sends every call, <code>/media</code> and the live view's WebSocket to the node's proxy <code>http://127.0.0.1:&lt;port&gt;</code> with
   <code>X-Taskdesk-Net: &lt;secret&gt;</code> next to the bearer token (<code>base()</code>, <code>authorized()</code>); the proxy forwards to the phone
-  listener on the server, which checks the token as always. The network security config names 127.0.0.1 for
-  cleartext (the base config still allows the tailnet's IPs, which cannot be listed).</li>
+  listener on the server, which checks the token as always. The network security config allows plain http only
+  to 127.0.0.1, the node's proxy.</li>
 <li>Tests: <code>PairingTest</code> (invite links), <code>MeshNodeTest</code> (a fake node: start once, no key on later starts, another server,
   forget, only a loopback answer, host names, one shared start, a bounded wait, the background stop after a send),
   <code>ConnectionRulesTest</code> (every case of <code>web/connection.cases.json</code>, the send keys).</li>
@@ -116,19 +115,22 @@ instead" takes the server's address and the short code shown under the QR code (
 <h2 id="connectors-that-ask-you">Connectors that ask you</h2>
 <p>Settings › Connectors › Connectors that ask you lists the person's connectors at the level "Asks you" and approves their
 requests with the fingerprint or face. Nothing is added there: every connector, Google and Microsoft too, is added in
-Taskdesk › Connectors, and its sign-in stays on the server. A Google or Microsoft account added on the phone earlier
+Dreamshift › Connectors, and its sign-in stays on the server. A Google or Microsoft account added on the phone earlier
 (its refresh token in the Android Keystore) keeps working until 2027-06-30 (<code>PHONE_ACCOUNTS_UNTIL</code>, server/vault.ts):
 each approval still mints one access token for that mode (<code>vault/OAuth.kt</code> <code>token</code>, <code>GET /api/vault?platform=android</code>
-gives the app its client). Its row says "sign in again on the server: Taskdesk › Connectors"; there "Sign in again on
+gives the app its client). Its row says "sign in again on the server: Dreamshift › Connectors"; there "Sign in again on
 the server" moves it to the server under the same name, at "Asks you".</p>
 <h2 id="the-demo-push-and-privacy">The demo, push and privacy</h2>
 <ul>
-<li>The demo: "Try the demo" on the pairing screen (<code>Demo.kt</code>, tested in <code>DemoTest</code>): sample tasks answered inside the
+<li>The demo: "Try the demo" on the pairing screen (<code>Demo.kt</code>, tested in <code>DemoTest</code>): sample chats answered inside the
   app (<code>Api</code> hands every call of the demo pairing to <code>Demo.handle</code>; nothing leaves the phone), so people without a
-  Taskdesk and the Play review can use every screen. A reply or a picked step sets the task to work and it comes back
-  with a done card after a few seconds. Settings › Leave the demo goes back to pairing.</li>
+  Dreamshift and the Play review can use every screen. A reply or a picked step sets the chat to work and it comes back
+  with a done card after a few seconds. Settings › Leave the demo goes back to pairing. It shows the same sample
+  chats and to-dos as the other apps: <code>web/demo.json</code>, which the build copies alone into the app's assets
+  (<code>demoAssets</code> in <code>app/build.gradle.kts</code>); Android's own samples (the server browser's cards, a chat waiting for room,
+  the Bots) come on top in <code>Demo.kt</code>.</li>
 <li>Push without the project's key on the server: a self-hosted server has no service account of the Play app's Firebase project,
-  so the Play build's notifications go through the push relay (<code>push-relay/README.md</code>), like the TestFlight app's. The
+  so the Play build's notifications go through the push relay (<code>push-relay/README.md</code>), like the App Store app's. The
   app sends its Firebase project (<code>project</code>, from <code>FCM_PROJECT_ID</code>) and a random AES-256 key of its own (<code>key</code>,
   <code>push/PushSeal.kt</code>, kept like the pairing token) with its token; the server seals the FCM data map with it and the
   relay sends a data message with only <code>e</code>. Google sees no text. A fork with its own Firebase project and key never
@@ -136,7 +138,7 @@ the server" moves it to the server under the same name, at "Asks you".</p>
 <li>The app links the privacy policy (pairing screen and the list's ⋮ menu, <code>ui/Privacy.kt</code>), as Play requires.</li>
 </ul>
     </article>
-    <p class="doc-meta">Dreamshift v0.5.0, released 2026-12-15. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.5.0/docs/android.md">docs/android.md</a> on GitHub. Plain text: <a href="android.md">android.md</a>.</p>
+    <p class="doc-meta">Dreamshift v0.6.0, released 2026-12-19. Source: <a href="https://github.com/dreamshiftdev/dreamshift/blob/v0.6.0/docs/android.md">docs/android.md</a> on GitHub. Plain text: <a href="android.md">android.md</a>.</p>
   </div>
 </main>
   <section class="endcta dk">

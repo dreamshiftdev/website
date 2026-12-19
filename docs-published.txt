@@ -19,10 +19,12 @@ connectors | kit/docs/connectors.md | Connectors | Find and add MCP connectors w
 contributing | CONTRIBUTING.md | Contributing | Report bugs and ideas (with your agent if you like), develop locally and open pull requests.
 support | SUPPORT.md | Support | Where to ask for setup help, report bugs, suggest ideas and report security problems.
 
-iphone | docs/iphone.md | iPhone and iPad app | Join the TestFlight beta, or build the app with Xcode and your own Apple team: pairing, push notifications and fixes for common problems.
+iphone | docs/iphone.md | iPhone and iPad app | Install from the App Store or TestFlight, or build the app with Xcode and your own Apple team: pairing, push notifications and troubleshooting.
 android | docs/android.md | Android app | How the native Android app pairs over the Dreamshift network, gets push through FCM or the push relay, and how to build it yourself.
 logins | docs/logins.md | Website logins for agents | How agents sign in with logins from 1Password, Bitwarden or KeePassXC without seeing them: approvals with Face ID or Touch ID, threat model.
 
-github-app | docs/github-app.md | Your own GitHub App | How agents sign in to GitHub with a device-flow GitHub App, what the default Taskdesk Agents app can see, and how to register your own for production.
+github-app | docs/github-app.md | Your own GitHub App | How agents sign in to GitHub with a device-flow GitHub App, what the default Dreamshift Agents app can see, and how to register your own for production.
 
 secrets | docs/secrets.md | Secrets | Where API keys, tokens and bot tokens live: the same vaults as your passwords, on your own server, with levels for what agents may use.
+
+server-security | docs/server-security.md | Server Security | Optional server protection: hourly Trivy and CISA KEV scans, a 3-day update safety delay, quiet-window reboots and an allowlisted Server Security Bot.
