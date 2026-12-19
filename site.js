@@ -268,7 +268,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       iphone: CH === 'beta' ? { phone: 1, logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
         : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
       // Android: Google Play on stable, its open testing (the public beta) on beta.
-      android: CH === 'beta' ? { phone: 1, logo: 'android', label: 'Get the Android beta', short: 'Get the beta', href: 'https://play.google.com/apps/testing/dev.dreamshift.mobile' }
+      // Open testing is not open yet either (Play shows only internal testing): Coming soon until Google's review is
+      // through; then href https://play.google.com/apps/testing/dev.dreamshift.mobile again.
+      android: CH === 'beta' ? { phone: 1, logo: 'android', label: 'Get the Android beta', short: 'Get the beta', href: '' }
         // Coming soon until Google approves the first production release (the store page answers 404 until then);
         // put https://play.google.com/store/apps/details?id=dev.dreamshift.mobile back in href then.
         : { phone: 1, logo: 'android', label: 'Get it on Google Play', short: 'Google Play', href: '' }
