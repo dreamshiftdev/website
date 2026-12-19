@@ -256,11 +256,14 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   }
   function links() {
     var R = BASE + (CH === 'beta' ? 'desktop-beta/' : 'desktop/');
+    // On Beta every desktop button says so ("Download beta for Mac", in the bar "Download beta"): the colour alone
+    // does not tell what the file is.
+    var D = CH === 'beta' ? 'Download beta' : 'Download';
     return {
-      mac: { logo: 'apple', label: 'Download for Mac', short: 'Download', href: MAC_CHIP ? R + (MAC_CHIP === 'arm' ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg') : '', desktop: true },
-      windows: { logo: 'windows', label: 'Download for Windows', short: 'Download', href: R + 'TaskdeskSetup.exe', desktop: true },
+      mac: { logo: 'apple', label: D + ' for Mac', short: D, href: MAC_CHIP ? R + (MAC_CHIP === 'arm' ? 'Taskdesk-arm64.dmg' : 'Taskdesk-x64.dmg') : '', desktop: true },
+      windows: { logo: 'windows', label: D + ' for Windows', short: D, href: R + 'TaskdeskSetup.exe', desktop: true },
       // Linux: the AppImage (it updates itself on its channel); .deb, .rpm, apt and dnf are on the downloads page.
-      linux: { logo: 'linux', label: 'Download for Linux', short: 'Download', href: R + (/aarch64|arm64|armv8/i.test(ua + ' ' + pf) ? 'Taskdesk-aarch64.AppImage' : 'Taskdesk-x86_64.AppImage'), desktop: true },
+      linux: { logo: 'linux', label: D + ' for Linux', short: D, href: R + (/aarch64|arm64|armv8/i.test(ua + ' ' + pf) ? 'Taskdesk-aarch64.AppImage' : 'Taskdesk-x86_64.AppImage'), desktop: true },
       // iPhone: the App Store on stable, the public TestFlight on beta.
       iphone: CH === 'beta' ? { phone: 1, logo: 'apple', label: 'Get the iPhone beta', short: 'Get the beta', href: 'https://testflight.apple.com/join/5MjGPRa6' }
         : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
@@ -282,8 +285,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
   function badge(o, h) { return '<img src="' + MEDIA + (o.logo === 'android' ? 'badge-google-play.png' : 'badge-app-store.svg') + '" alt="' + (o.logo === 'android' ? 'Get it on Google Play' : 'Download on the App Store') + '"' + (h ? ' height="' + h + '"' : '') + '>'; }
   function icon(l) { return '<svg aria-hidden="true"><use href="' + LOGOS + '#' + l + '"/></svg>'; }
   function chooser() {
-    return '<div class="dl-ch" role="group" aria-label="Release channel">' + ['stable', 'beta'].map(function (c) {
-      return '<button type="button" data-ch="' + c + '" aria-pressed="' + (c === CH) + '"' + (c === 'beta' ? ' title="Each release a few days early. Switch any time in the app: Settings › Care › Channel."' : '') + '>' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
+    // The same switch as the downloads page's (.chan in site.css), in its small size.
+    return '<div class="chan chan-sm dl-ch" role="tablist" aria-label="Version">' + ['stable', 'beta'].map(function (c) {
+      return '<button type="button" role="tab" data-ch="' + c + '" aria-selected="' + (c === CH) + '"' + (c === 'beta' ? ' title="Each release a few days early. Switch any time in the app: Settings › Care › Channel."' : '') + '>' + (c === 'beta' ? 'Beta' : 'Stable') + '</button>';
     }).join('') + '</div>';
   }
   function render() {
@@ -301,6 +305,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     // the bar's slot (.cta-fly.short).
     [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
       if (!o) {
+        el.classList.remove('is-badge'); el.removeAttribute('aria-label');
         el.href = DIR;
         el.innerHTML = el.closest('header') ? '<span>Download</span>' : '<span class="dl-long">Download</span><span class="dl-short">Download</span>';
         el.classList.add('has-dl');
@@ -308,19 +313,21 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
         return;
       }
       el.href = o.href;
-      if (o.phone) { el.innerHTML = badge(o); el.classList.add('has-dl', 'is-badge'); el.setAttribute('aria-label', o.label); el.removeAttribute('aria-current'); return; }
+      el.classList.remove('is-badge'); el.removeAttribute('aria-label');
+      if (o.phone && CH !== 'beta') { el.innerHTML = badge(o); el.classList.add('has-dl', 'is-badge'); el.setAttribute('aria-label', o.label); el.removeAttribute('aria-current'); return; }
       el.innerHTML = icon(o.logo) + (el.closest('header') ? '<span>' + o.short + '</span>'
         : '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span>');
       el.classList.add('has-dl');
       el.removeAttribute('aria-current');
     });
-    var main = o && o.phone ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
+    // Phones on Beta get a plain button that names the beta (TestFlight, Google Play's open testing), not the store's badge.
+    var main = o && o.phone && CH !== 'beta' ? (o.href ? '<a class="dl-badge" href="' + o.href + '" aria-label="' + o.label + '">' + badge(o) + '</a>' : '<span class="dl-badge soon" aria-disabled="true">' + badge(o) + '<em>Coming soon</em></span>')
       : !o ? '<a class="dl-btn" href="' + DIR + '"><span>Download</span></a>'
       : o.href ? '<a class="dl-btn has-dl" href="' + o.href + '">' + icon(o.logo) + '<span class="dl-long">' + label + '</span><span class="dl-short">' + o.short + '</span></a>'
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
-    var html = '<div class="dl-line">' + main + (o && o.desktop ? chooser() : '') + '</div>' + other;
+    var html = '<div class="dl-line">' + main + (o && o.href ? chooser() : '') + '</div>' + other;
     [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     // A page with the Stable/Beta switch colours itself in Flare Rose while Beta is picked (site.css), with solar flares
@@ -375,6 +382,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     var b = e.target.closest && e.target.closest('[data-ch]');
     if (!b) return;
     CH = b.getAttribute('data-ch');
+    // The choice goes into the address like on the downloads page, so a reload or a shared link keeps it.
+    if (history.replaceState) history.replaceState(null, '', (CH === 'beta' ? '?channel=beta' : location.pathname) + location.hash);
     render();
     var again = document.querySelector('[data-ch="' + CH + '"]');
     if (again) again.focus();

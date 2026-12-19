@@ -456,19 +456,25 @@ footer.foot .logo { color: var(--dk-ink); }
 .dl-also { margin-top: 12px !important; font-size: var(--fs-small); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .dl-also a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
 .dl-also svg { width: 15px; height: 15px; fill: currentColor; }
-/* Release channel under the downloads: Stable (default) or Beta, one quiet line */
-.dl-ch { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-xs); color: inherit; }
-.dl-ch button { font: inherit; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; opacity: .65; cursor: pointer; }
-.dl-ch button[aria-pressed="true"] { opacity: 1; font-weight: 600; background: color-mix(in srgb, currentColor 14%, transparent); }
-.dl-ch button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.dl-ch-note { opacity: .8; flex-basis: 100%; }
+/* The Stable/Beta switch: one look on every page that has it (the home page's closing, Get started, the downloads
+   page, the apps page). site.js draws it next to a download button (.dl-ch), download.js drives the ones in the HTML
+   ([data-chan]). The picked channel fills in its colour: Ember on Stable, Flare Rose on Beta. */
+body { --ch-fill: #c2410c; --ch-on: #ffffff; }
+body.beta { --ch-fill: #ff4f8b; --ch-on: #1a0610; }
+.chan { display: inline-flex; gap: 4px; margin-top: 30px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .14); }
+.chan button { font: 500 16px/1 inherit; font-family: inherit; color: var(--dk-muted); background: none; border: 0; border-radius: 999px; padding: 11px 26px; cursor: pointer; transition: background .35s, color .35s; }
+.chan button:not([aria-selected="true"]):hover { color: var(--dk-ink); }
+.chan button[aria-selected="true"] { background: var(--ch-fill); color: var(--ch-on); }
+.chan button:focus-visible { outline: 2px solid var(--ch-fill); outline-offset: 2px; }
+.chan.chan-sm { margin-top: 22px; padding: 3px; gap: 2px; }
+.chan.chan-sm button { font-size: 14px; padding: 7px 18px; }
 .dl-phones { margin-top: 18px; }
 .dl-phones .store { height: 50px; }
 .dlbox > .dl-phones:first-child { margin-top: 0; }
 
 /* Download block: one button for this platform, Stable/Beta, one link to the rest */
 .dl-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.dl-line .dl-ch { margin-top: 0; }
+.dl-line .chan { margin-top: 0; }
 .dl-btn.soon { opacity: .55; cursor: default; }
 .dl-btn.soon:hover { opacity: .55; }
 .dl-alt { display: block; width: fit-content; margin-top: 12px; font-size: var(--fs-small); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
@@ -588,18 +594,16 @@ header.top .btn.is-badge img { height: 36px; }
 .band + .closing.dk { --cap: var(--band); } /* the band is a shade darker than obsidian in dark mode */
 @media (max-width: 900px) { .endcta.dk, .closing.dk { --rx: 115%; --ry: 220px; --rp: 48px; } .endcta.dk { padding-top: calc(72px + var(--rp)); } }
 
-/* Beta (Flare Rose). Every page with the Stable/Beta switch (the downloads page, Get started and the home page's
-   closing) colours itself while Beta is picked (body.beta, set by site.js or download.js): the main buttons and links
+/* Beta (Flare Rose). Every page with the Stable/Beta switch (the downloads page, the apps page, Get started and the
+   home page's closing) colours itself while Beta is picked (body.beta, set by site.js or download.js): the main buttons and links
    turn Flare Rose, and the hero's horizon and the closing's rim turn rose with solar flares on them (flares.js). */
 body.beta { --primary: #ff4f8b; --primary-hv: #ff6b9e; --on-primary: #1a0610; --link: #be185d; }
 body.beta .dk, body.beta .top { --go: #ff4f8b; --go-ink: #ff7aa8; }
 body.beta .dl-chev { border-left-color: rgb(26 6 16 / .22); }
 @media (prefers-color-scheme: dark) { body.beta { --link: #ff7aa8; } }
-.btn-primary, .dl-btn, .dl-chev, .dl-ch button { transition: background .35s, color .35s, border-color .35s; }
+.btn-primary, .dl-btn, .dl-chev { transition: background .35s, color .35s, border-color .35s; }
 .phero .kick i { transition: background .35s; }
 body.beta .phero .kick i { box-shadow: 0 0 0 4px rgb(255 79 139 / .28); }
-/* The switch itself: the picked Beta in Flare Rose. */
-body.beta .dl-ch button[data-ch="beta"][aria-pressed="true"] { background: #ff4f8b; border-color: #ff4f8b; color: #1a0610; opacity: 1; }
 /* The horizons in Flare Rose: what shows without WebGL. */
 body.beta :is(.phero, .hero2).dk:not(.fx) { background:
     linear-gradient(to top, var(--planet) 2px, transparent 2px),

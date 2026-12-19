@@ -524,8 +524,6 @@ a.hb { color: inherit; text-decoration: none; }
 .gs-dl .dl-other:hover { color: var(--dk-ink); }
 .gs-dl .dl-alt { color: var(--dk-muted); text-decoration-color: var(--dk-line); }
 .gs-dl .dl-alt:hover { color: var(--dk-ink); }
-.gs-dl .dl-ch button { color: var(--dk-muted); border-color: var(--dk-line); }
-.gs-dl .dl-ch button[aria-pressed="true"] { color: var(--dk); background: var(--dk-ink); border-color: var(--dk-ink); }
 .gs-pop { width: min(420px, calc(100vw - 32px)); }
 .gs-pop-h { display: flex; align-items: center; gap: 10px; }
 .gs-pop-h > svg { width: 22px; height: 22px; fill: currentColor; flex: none; }

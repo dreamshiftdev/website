@@ -152,10 +152,8 @@
 .closing .go { margin-top: 24px; }
 @media (max-width: 640px) { .closing .ways2 { grid-template-columns: 1fr; } }
 .closing .dl-more { border-color: var(--dk-line); color: var(--dk-ink); }
-.closing .dl-also, .closing .dl-ch, .closing .dl-ch-note { color: var(--dk-muted); }
+.closing .dl-also { color: var(--dk-muted); }
 .closing .dl-also a { color: var(--dk-ink); }
-.closing .dl-ch button { color: var(--dk-muted); border-color: var(--dk-line); background: none; }
-.closing .dl-ch button[aria-pressed="true"] { color: var(--dk); background: var(--dk-ink); border-color: var(--dk-ink); }
 .top[data-dark-top]:not(.scrolled) { background: #090b12; }
 .hero2 .dl-other, .closing .dl-other { color: var(--dk-muted); }
 .hero2 .dl-other:hover, .closing .dl-other:hover { color: var(--dk-ink); }

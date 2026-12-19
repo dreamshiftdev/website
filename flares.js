@@ -1,5 +1,5 @@
 // Beta: solar flares on the horizon, drawn by one small WebGL shader. Every page with the Stable/Beta switch loads it
-// (the downloads page, Get started, the home page); it follows body.beta, which download.js or site.js set.
+// (the downloads page, the apps page, Get started, the home page); it follows body.beta, which download.js or site.js set.
 // Picking Stable lets them burn down: they turn Ember, sink into the limb and break up into tatters until nothing is
 // left. Picking Beta again lets them grow out of the limb, born in Ember and blushing into Flare Rose.
 // The canvas covers only the bottom band of the hero (the horizon and the sky above it), draws at a reduced

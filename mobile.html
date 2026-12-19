@@ -127,6 +127,10 @@
       <p class="kicker">Desktop</p>
       <h2 class="h2x">A desktop app with a key for every action</h2>
       <p class="sec-lede">The desktop app shows your Dreamshift in its own window and updates itself.</p>
+      <div class="chan chan-sm" role="tablist" aria-label="Version">
+        <button type="button" role="tab" aria-selected="true" data-chan="stable">Stable</button>
+        <button type="button" role="tab" aria-selected="false" data-chan="beta" title="Each release a few days early. Switch any time in the app: Settings › Care › Channel.">Beta</button>
+      </div>
       <div class="dl-cards app-dl">
         <div class="dl-card" data-card="computer">
           <div class="dl-lines">
@@ -135,7 +139,7 @@
             <div class="dl-os dl-line" data-os="windows" id="windows"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#windows"/></svg><b>Windows</b><span class="dl-chips"><a class="chip main" href="https://github.com/dreamshiftdev/dreamshift/releases/download/desktop/TaskdeskSetup.exe" data-file="TaskdeskSetup.exe">Windows 10, 11<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
             <div class="dl-os dl-line" data-os="linux" id="linux"><svg class="dl-os-ic" aria-hidden="true"><use href="logos.svg#linux"/></svg><b>Linux</b><span class="dl-chips"><a class="chip main" href="https://github.com/dreamshiftdev/dreamshift/releases/download/desktop/taskdesk_amd64.deb" data-file="taskdesk_amd64.deb" data-arm="taskdesk_arm64.deb">Ubuntu, Debian<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" href="https://github.com/dreamshiftdev/dreamshift/releases/download/desktop/taskdesk-x86_64.rpm" data-file="taskdesk-x86_64.rpm" data-arm="taskdesk-aarch64.rpm">Fedora<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a><a class="chip" href="https://github.com/dreamshiftdev/dreamshift/releases/download/desktop/Taskdesk-x86_64.AppImage" data-file="Taskdesk-x86_64.AppImage" data-arm="Taskdesk-aarch64.AppImage">AppImage<svg class="dl-get" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg></a></span></div>
           </div>
-          <p class="dl-note">Signed, and it updates itself. Beta, a terminal install and the server: <a href="download.html">Downloads</a></p>
+          <p class="dl-note">Signed, and it updates itself. A terminal install and the server: <a href="download.html">Downloads</a></p>
         </div>
       </div>
     </div>
@@ -173,6 +177,7 @@
   <div class="wm" aria-hidden="true"><span>Dreamshift</span></div>
 </footer>
 <script src="download.js" defer></script>
+<script src="flares.js" defer></script>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics: counts visits without cookies and without storing IP addresses (privacy.html, "This website") -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f52cab6391064dd7bb67197fee58fb61"}'></script><!-- gitleaks:allow (public site token, sent to every visitor) -->
