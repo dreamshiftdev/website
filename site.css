@@ -335,7 +335,8 @@ footer a:hover { color: var(--ink); }
 .top .gh > span:not(.stars) { display: none; }
 .top .gh .stars { margin: 0; padding: 0; border: 0; color: inherit; }
 .top.ondark .gh { color: var(--band-muted); }
-.top .gh:is(:hover, :focus-visible), .top.ondark .gh:is(:hover, :focus-visible) { color: var(--live); background: transparent; }
+.top .gh:is(:hover, :focus-visible) { color: var(--ink); background: transparent; }
+.top.ondark .gh:is(:hover, :focus-visible) { color: #fafaf8; }
 .dk .gh .stars { border-left-color: var(--dk-line); color: var(--dk-muted); }
 /* Phones: GitHub with the stars stays in the bar, next to the menu button (the logo alone, without the word, below 640 px).
    Below 480 px there is no room for GitHub and Download side by side: GitHub sits in Download's place until that button glides in (site.js), and again while it steps aside for a download button on the page (.dl-near). */
