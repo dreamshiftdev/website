@@ -269,7 +269,9 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
         : { phone: 1, logo: 'apple', label: 'Download on the App Store', short: 'App Store', href: 'https://apps.apple.com/app/id6838464799' },
       // Android: Google Play on stable, its open testing (the public beta) on beta.
       android: CH === 'beta' ? { phone: 1, logo: 'android', label: 'Get the Android beta', short: 'Get the beta', href: 'https://play.google.com/apps/testing/dev.dreamshift.mobile' }
-        : { phone: 1, logo: 'android', label: 'Get it on Google Play', short: 'Google Play', href: 'https://play.google.com/store/apps/details?id=dev.dreamshift.mobile' }
+        // Coming soon until Google approves the first production release (the store page answers 404 until then);
+        // put https://play.google.com/store/apps/details?id=dev.dreamshift.mobile back in href then.
+        : { phone: 1, logo: 'android', label: 'Get it on Google Play', short: 'Google Play', href: '' }
     };
   }
   var ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
@@ -301,7 +303,8 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       el.textContent = el.getAttribute('data-ch-cmd').replace('| sudo bash', CH === 'beta' ? '| sudo env TASKDESK_UPDATE_CHANNEL=beta bash' : '| sudo bash');
     });
     // A device we do not know, or a Mac whose chip we do not know: no file, only "Download" to the downloads page.
-    var o = mine && OS[mine] && OS[mine].href ? OS[mine] : null;
+    // A phone whose store is not public yet keeps its (Coming soon) badge and the switch, so Beta stays reachable.
+    var o = mine && OS[mine] && (OS[mine].href || OS[mine].phone) ? OS[mine] : null;
     var label = o ? o.label : '';
     var DIR = LOGOS.replace(/logos\.svg$/, '') + ALL;
     // [data-dl-btn] (the home page's hero) and the top bar's main button on every page: only the button, for this
@@ -309,7 +312,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
     // and lead to the downloads page. The hero carries both texts: home.js shows the short one while it glides into
     // the bar's slot (.cta-fly.short).
     [].forEach.call(document.querySelectorAll('[data-dl-btn], header.top a.btn-primary'), function (el) {
-      if (!o) {
+      if (!o || !o.href) {
         el.classList.remove('is-badge'); el.removeAttribute('aria-label');
         el.href = DIR;
         el.innerHTML = el.closest('header') ? '<span>Download</span>' : '<span class="dl-long">Download</span><span class="dl-short">Download</span>';
@@ -331,7 +334,7 @@ window.tdAtRest = function () { return !window.tdTouched && scrollY > 0; };
       : '<span class="dl-btn soon" aria-disabled="true">' + icon(o.logo) + '<span>' + o.label + '</span></span>';
     var others = ICONS.filter(function (l) { return !o || l !== o.logo || (mine === 'mac' || mine === 'iphone'); });
     var other = '<a class="dl-other" href="' + ALL + '"><span class="dl-icons">' + others.map(icon).join('') + '</span>' + (o ? 'Other platforms' : 'All platforms') + '</a>';
-    var html = '<div class="dl-line">' + main + (o && o.href ? chooser() : '') + '</div>' + other;
+    var html = '<div class="dl-line">' + main + (o && (o.href || o.phone) ? chooser() : '') + '</div>' + other;
     [].forEach.call(document.querySelectorAll('[data-dl-other]'), function (el) { el.innerHTML = other; });
     [].forEach.call(document.querySelectorAll('[data-dl]'), function (el) { el.innerHTML = html; });
     // A page with the Stable/Beta switch colours itself in Flare Rose while Beta is picked (site.css), with solar flares
